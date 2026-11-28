@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="dark"] {
+  /* High-energy Deep-Tech Startup Palette (Dark — Titanium Obsidian + Signal Orange + Litho Cyan) */
+  --color-obsidian-mask: #06070a;
+  --color-carbon-die: #0e1117;
+  --color-trace-hairline: #1f2532;
+  --color-silkscreen-white: #f8fafc;
+  --color-silicon-ash: #94a0b4;
+  --color-copper-trace: #ff5c1a;
+  --color-litho-ice: #1ff0d0;
+  --color-thermal-red: #ff4554;
+
+  /* CAD / SVG viewport surface tokens (Dark) */
+  --cad-surface: #090c11;
+  --cad-panel: #0f131b;
+  --cad-subpanel: #131823;
+  --cad-stroke: #242c3b;
+  --cad-stroke-strong: #3a455c;
+  --cad-ink: #f8fafc;
+  --cad-muted: #94a0b4;
+  --cad-faint: #626e84;
+  --cad-grid-line: rgba(45, 56, 78, 0.34);
+  --cad-dot: rgba(148, 160, 180, 0.2);
+  --cad-void-bg: #170b0f;
+  --cad-void-hatch: #591d28;
+  --cad-depop-hatch: #1d2433;
+  --cad-thermal-fill: #291117;
+  --cad-litho-fill: #092120;
+  --cad-copper-fill: #26140c;
+  --cad-stage-shadow: rgba(0, 0, 0, 0.78);
+  --studio-glow-primary: rgba(255, 92, 26, 0.13);
+  --studio-glow-secondary: rgba(31, 240, 208, 0.08);
+}
+
+html[data-theme="light"] {
+  /* Bright Studio Hardware Launch Palette (Light — Cleanroom White + Vivid Signal Orange + Teal) */
+  --color-obsidian-mask: #f7f8fa;
+  --color-carbon-die: #ffffff;
+  --color-trace-hairline: #dfe4ee;
+  --color-silkscreen-white: #0a0d14;
+  --color-silicon-ash: #525d70;
+  --color-copper-trace: #e8490e;
+  --color-litho-ice: #009c86;
+  --color-thermal-red: #e02838;
+
+  /* CAD / SVG viewport surface tokens (Light) */
+  --cad-surface: #f4f6fa;
+  --cad-panel: #ffffff;
+  --cad-subpanel: #edf1f7;
+  --cad-stroke: #d2d8e4;
+  --cad-stroke-strong: #9aa5b8;
+  --cad-ink: #0a0d14;
+  --cad-muted: #525d70;
+  --cad-faint: #7c879b;
+  --cad-grid-line: rgba(154, 166, 188, 0.28);
+  --cad-dot: rgba(82, 93, 112, 0.2);
+  --cad-void-bg: #fff1f2;
+  --cad-void-hatch: #f0b4bc;
+  --cad-depop-hatch: #dce1ec;
+  --cad-thermal-fill: #ffe8eb;
+  --cad-litho-fill: #e4f8f4;
+  --cad-copper-fill: #fff0e8;
+  --cad-stage-shadow: rgba(10, 13, 20, 0.2);
+  --studio-glow-primary: rgba(232, 73, 14, 0.09);
+  --studio-glow-secondary: rgba(0, 156, 134, 0.08);
+}
+
+@theme inline {
+  --color-obsidian: var(--color-obsidian-mask);
+  --color-carbon: var(--color-carbon-die);
+  --color-hairline: var(--color-trace-hairline);
+  --color-silkscreen: var(--color-silkscreen-white);
+  --color-ash: var(--color-silicon-ash);
+  --color-copper: var(--color-copper-trace);
+  --color-litho: var(--color-litho-ice);
+  --color-thermal: var(--color-thermal-red);
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-obsidian-mask);
+  color: var(--color-silkscreen-white);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-obsidian-mask);
+  color: var(--color-silkscreen-white);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* Crisp architectural blueprint grid */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, var(--cad-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cad-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Precision CAD substrate dot matrix */
+.bg-cad-dot {
+  background-image: radial-gradient(var(--cad-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Refined directional hardware studio ambient lighting (Zero blur bloat) */
+.hero-studio-glow {
+  background-image:
+    radial-gradient(640px 380px at 78% 26%, var(--studio-glow-primary), transparent 72%),
+    radial-gradient(520px 340px at 18% 18%, var(--studio-glow-secondary), transparent 70%);
+}
+
+.chip-stage-glow {
+  background-image:
+    radial-gradient(280px 210px at 50% 48%, var(--studio-glow-primary), transparent 72%),
+    radial-gradient(220px 180px at 66% 36%, var(--studio-glow-secondary), transparent 70%);
+}
+
+/* Hardware-accelerated 3D CAD Stage */
+.chip-3d-scene {
+  perspective: 1150px;
+  perspective-origin: 50% 48%;
+}
+
+.chip-3d-world {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.chip-3d-layer {
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+}
+
+/* Focus ring tailored to datasheet geometry */
+:focus-visible {
+  outline: 1px solid var(--color-copper-trace);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: rgba(255, 92, 26, 0.25);
+  color: var(--color-silkscreen-white);
+}
+
+/* Restrained, surgical hardware telemetry animations */
+@keyframes signal-sweep {
+  0% {
+    stroke-dashoffset: 220;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bus-contention {
+  0%,
+  100% {
+    stroke-dashoffset: 56;
+    opacity: 0.45;
+  }
+  38% {
+    stroke-dashoffset: 36;
+    opacity: 0.92;
+  }
+  58% {
+    stroke-dashoffset: 33;
+    opacity: 0.3;
+  }
+  82% {
+    stroke-dashoffset: 10;
+    opacity: 0.88;
+  }
+}
+
+@keyframes reticle-breathe {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes status-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes inference-ripple {
+  0% {
+    transform: translateZ(18px) scale(0.82);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateZ(26px) scale(1.38);
+    opacity: 0;
+  }
+}
+
+.animate-inference-ripple {
+  animation: inference-ripple 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-signal-sweep {
+  stroke-dasharray: 26 194;
+  animation: signal-sweep 4.2s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+.animate-signal-fast {
+  stroke-dasharray: 18 92;
+  animation: signal-sweep 1.8s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+.animate-bus-contention {
+  stroke-dasharray: 9 19;
+  animation: bus-contention 3.1s ease-in-out infinite;
+  will-change: stroke-dashoffset, opacity;
+}
+
+.animate-reticle-breathe {
+  animation: reticle-breathe 3.8s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.animate-status-blink {
+  animation: status-blink 2.4s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-signal-sweep,
+  .animate-signal-fast,
+  .animate-bus-contention,
+  .animate-reticle-breathe,
+  .animate-status-blink {
+    animation: none !important;
+  }
+}
