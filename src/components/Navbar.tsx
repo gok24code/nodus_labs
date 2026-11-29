@@ -1,66 +1,93 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { BrandLogo } from "./BrandMark";
 import { ThemeToggle } from "./ThemeToggle";
 
-const NAV_LINKS = [
-  { href: "#architecture", code: "01", label: "ARCHITECTURE" },
-  { href: "#ecosystem", code: "02", label: "ECOSYSTEM" },
-  { href: "#hardware", code: "03", label: "HARDWARE" },
-  { href: "#initiate", code: "04", label: "MANIFESTO" },
+const HOME_LINKS = [
+  { href: "/#overview", label: "Why Basaltium" },
+  { href: "/#basaltium", label: "Capabilities" },
+  { href: "/#applications", label: "Applications" },
+  { href: "/technical", label: "Technical Details", isTechnical: true },
+];
+
+const TECHNICAL_LINKS = [
+  { href: "/", label: "Overview" },
+  { href: "/technical#compiler-lab", label: "Compiler Lab" },
+  { href: "/technical#architecture", label: "Architecture" },
+  { href: "/technical#hardware", label: "BSL-01 Specs" },
 ];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const isTechnicalPage = pathname?.startsWith("/technical");
+  const navLinks = isTechnicalPage ? TECHNICAL_LINKS : HOME_LINKS;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline bg-obsidian/95">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a
-          href="#top"
-          className="inline-flex items-center focus-visible:outline-1 focus-visible:outline-copper"
+    <header className="sticky top-0 z-40 border-b border-hairline/80 bg-obsidian/78 backdrop-blur-2xl">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-8 px-5 sm:px-8 lg:px-10">
+        {/* Left: Clean Brand Wordmark with Breathing Room */}
+        <Link
+          href="/"
+          className="inline-flex shrink-0 items-center rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-copper"
           aria-label="Nodus Labs Home"
           onClick={() => setMobileOpen(false)}
         >
-          <BrandLogo size={28} />
-        </a>
+          <BrandLogo size={26} />
+        </Link>
 
-        {/* Center Monospace Navigation */}
-        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="group inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.12em] text-ash transition-colors hover:text-silkscreen"
-            >
-              <span className="text-[10px] text-ash/55 transition-colors group-hover:text-copper">
-                {item.code}
-              </span>
-              <span>{item.label}</span>
-            </a>
-          ))}
+        {/* Center: Spacious, Uncluttered Navigation */}
+        <nav
+          aria-label="Primary"
+          className="hidden items-center gap-9 lg:flex xl:gap-11"
+        >
+          {navLinks.map((item) => {
+            const highlighted = Boolean("isTechnical" in item && item.isTechnical);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`whitespace-nowrap text-[14px] font-medium tracking-[-0.01em] transition-colors ${
+                  highlighted
+                    ? "inline-flex items-center gap-1.5 text-copper hover:opacity-80"
+                    : "text-ash hover:text-silkscreen"
+                }`}
+              >
+                <span>{item.label}</span>
+                {highlighted && (
+                  <span aria-hidden="true" className="text-xs">
+                    →
+                  </span>
+                )}
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* Right Controls: Theme Switcher + Sharp Bordered CTAs */}
-        <div className="hidden items-center gap-2.5 md:flex">
-          <ThemeToggle />
-          <a
-            href="#hardware"
-            className="border border-hairline bg-carbon px-3.5 py-2 font-mono text-[11px] font-medium tracking-[0.12em] text-silkscreen transition-colors hover:border-copper hover:text-copper"
+        {/* Right: Minimal Airy Actions (Zero Crowding) */}
+        <div className="hidden shrink-0 items-center gap-3.5 md:flex">
+          <ThemeToggle compact />
+          {!isTechnicalPage && (
+            <Link
+              href="/technical"
+              className="rounded-full border border-hairline bg-carbon px-4 py-2 text-[13px] font-medium text-silkscreen transition-colors hover:border-copper/50 hover:text-copper lg:hidden"
+            >
+              Technical
+            </Link>
+          )}
+          <Link
+            href={isTechnicalPage ? "/technical#initiate" : "/#contact"}
+            className="whitespace-nowrap rounded-full bg-copper px-5 py-2 text-[13px] font-medium text-white shadow-xs transition-all hover:brightness-110"
           >
-            SPEC SHEET
-          </a>
-          <a
-            href="#initiate"
-            className="border border-copper bg-copper/10 px-3.5 py-2 font-mono text-[11px] font-semibold tracking-[0.12em] text-copper transition-colors hover:bg-copper hover:text-white"
-          >
-            PARTNER
-          </a>
+            Partner With Us
+          </Link>
         </div>
 
         {/* Mobile Controls */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2.5 md:hidden">
           <ThemeToggle compact />
           <button
             type="button"
@@ -68,30 +95,30 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-panel"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex items-center gap-2 border border-hairline bg-carbon px-3 py-2 font-mono text-[11px] tracking-[0.12em] text-silkscreen transition-colors hover:border-copper"
+            className="inline-flex items-center gap-2 rounded-full border border-hairline bg-carbon px-3.5 py-2 text-xs font-medium text-silkscreen transition-colors hover:bg-subtle"
           >
-            <span>{mobileOpen ? "CLOSE" : "MENU"}</span>
+            <span>{mobileOpen ? "Close" : "Menu"}</span>
             <svg
               width="14"
               height="14"
               viewBox="0 0 14 14"
               fill="none"
               aria-hidden="true"
-              className="text-copper"
+              className="text-ash"
             >
               {mobileOpen ? (
                 <path
-                  d="M2 2L12 12M12 2L2 12"
+                  d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5"
                   stroke="currentColor"
                   strokeWidth="1.5"
-                  strokeLinecap="square"
+                  strokeLinecap="round"
                 />
               ) : (
                 <path
-                  d="M1 3.5H13M1 7H13M1 10.5H13"
+                  d="M2 4H12M2 7H12M2 10H12"
                   stroke="currentColor"
                   strokeWidth="1.5"
-                  strokeLinecap="square"
+                  strokeLinecap="round"
                 />
               )}
             </svg>
@@ -99,45 +126,42 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Instant Slide-Down Mobile Menu (Zero Lag) */}
+      {/* Spacious Mobile Menu */}
       <div
         id="mobile-nav-panel"
-        className={`overflow-hidden border-t border-hairline bg-carbon md:hidden ${
+        className={`border-t border-hairline bg-carbon/95 backdrop-blur-xl md:hidden ${
           mobileOpen ? "block" : "hidden"
         }`}
       >
-        <nav aria-label="Mobile" className="mx-auto max-w-7xl divide-y divide-hairline px-4">
-          {NAV_LINKS.map((item) => (
-            <a
+        <nav aria-label="Mobile" className="mx-auto max-w-7xl divide-y divide-hairline px-5 py-1">
+          {navLinks.map((item) => (
+            <Link
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between py-3.5 font-mono text-xs tracking-[0.12em] text-silkscreen transition-colors hover:text-copper"
+              className="flex items-center justify-between py-4 text-sm font-medium text-silkscreen transition-colors hover:text-copper"
             >
-              <span>
-                <span className="mr-2.5 text-ash">{item.code} {"//"}</span>
-                {item.label}
-              </span>
+              <span>{item.label}</span>
               <span className="text-ash" aria-hidden="true">
-                -&gt;
+                →
               </span>
-            </a>
+            </Link>
           ))}
-          <div className="grid grid-cols-2 gap-2.5 py-4">
-            <a
-              href="#hardware"
+          <div className="grid grid-cols-2 gap-3 py-5">
+            <Link
+              href={isTechnicalPage ? "/" : "/technical"}
               onClick={() => setMobileOpen(false)}
-              className="border border-hairline bg-obsidian px-3 py-2.5 text-center font-mono text-[11px] tracking-[0.12em] text-silkscreen"
+              className="rounded-full border border-hairline bg-subtle px-4 py-2.5 text-center text-xs font-medium text-silkscreen"
             >
-              SPEC SHEET
-            </a>
-            <a
-              href="#initiate"
+              {isTechnicalPage ? "Overview" : "Technical Details"}
+            </Link>
+            <Link
+              href={isTechnicalPage ? "/technical#initiate" : "/#contact"}
               onClick={() => setMobileOpen(false)}
-              className="border border-copper bg-copper px-3 py-2.5 text-center font-mono text-[11px] font-semibold tracking-[0.12em] text-white"
+              className="rounded-full bg-copper px-4 py-2.5 text-center text-xs font-medium text-white"
             >
-              PARTNER
-            </a>
+              Partner With Us
+            </Link>
           </div>
         </nav>
       </div>

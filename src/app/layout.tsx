@@ -1,55 +1,163 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono, Inter } from "next/font/google";
+import { WebMcpProvider } from "@/components/WebMcpProvider";
+import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "600"],
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  title: "Nodus Labs — Hardwired Edge AI Silicon & Embedded Systems",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Nodus Labs | Basaltium (BSL-01) Edge AI Silicon",
+    template: "%s | Nodus Labs",
+  },
   description:
-    "Breaking the Memory Wall in Edge AI. Application-specific trained models hardwired directly into silicon with 0 MB external VRAM, sub-millisecond latency, and vertically integrated embedded systems.",
+    "Nodus Labs designs Basaltium (BSL-01), an Edge AI chip with trained models built directly into silicon. Zero external memory, sub-millisecond latency, and fanless power under 2.5 W.",
   keywords: [
     "Nodus Labs",
     "Basaltium",
-    "Klast-E1",
+    "BSL-01",
     "Hardwired Silicon",
     "Edge AI ASIC",
     "Zero VRAM AI",
     "Embedded Systems",
     "Custom PCB Design",
     "FPGA to ASIC",
+    "Deterministic Edge AI",
   ],
+  authors: [{ name: "Nodus Labs" }],
+  creator: "Nodus Labs",
+  publisher: "Nodus Labs",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteUrl,
+    siteName: "Nodus Labs",
+    title: "Nodus Labs | Basaltium (BSL-01) Edge AI Silicon",
+    description:
+      "Trained AI models built directly into silicon. 0 MB external VRAM, sub-millisecond latency, and passive cooling under 2.5 W.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nodus Labs | Basaltium (BSL-01) Edge AI Silicon",
+    description:
+      "Trained AI models built directly into silicon. 0 MB external VRAM, sub-millisecond latency, and fanless operation.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#06070A" },
-    { media: "(prefers-color-scheme: light)", color: "#F7F8FA" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0B" },
   ],
   width: "device-width",
   initialScale: 1,
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('nodus-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme='dark';}}catch(e){document.documentElement.dataset.theme='dark';}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('nodus-theme-v2');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme='light';}}catch(e){document.documentElement.dataset.theme='light';}})();`;
+
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "Nodus Labs",
+      url: siteUrl,
+      description:
+        "Hardware company designing hardwired Edge AI silicon (Basaltium BSL-01) and vertically integrated PCB, SoM, firmware, and embedded systems.",
+      knowsAbout: [
+        "Hardwired Edge AI Silicon",
+        "Application-Specific Integrated Circuits (ASIC)",
+        "FPGA Prototyping",
+        "High-Speed Multi-Layer PCB Engineering",
+        "Bare-Metal Embedded Firmware",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Nodus Labs",
+      publisher: { "@id": `${siteUrl}/#organization` },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "Product",
+      "@id": `${siteUrl}/technical#bsl-01`,
+      name: "Basaltium (BSL-01)",
+      sku: "BSL-01",
+      mpn: "BSL-01",
+      category: "Edge AI Semiconductor / ASIC",
+      brand: {
+        "@type": "Brand",
+        name: "Nodus Labs",
+      },
+      manufacturer: { "@id": `${siteUrl}/#organization` },
+      description:
+        "Application-specific hardwired Edge AI silicon with quantized neural network weights built directly into metal-layer logic. 0 MB external VRAM, sub-millisecond deterministic latency, and 0.8 to 2.5 W passive cooling in a 9x9 mm QFN-64 package.",
+      url: `${siteUrl}/technical`,
+      additionalProperty: [
+        { "@type": "PropertyValue", name: "External VRAM", value: "0 MB" },
+        { "@type": "PropertyValue", name: "Inference Latency", value: "< 1.0 ms deterministic" },
+        { "@type": "PropertyValue", name: "Power Envelope", value: "0.8 W to 2.5 W passive" },
+        { "@type": "PropertyValue", name: "Package", value: "QFN-64 (9x9 mm)" },
+        { "@type": "PropertyValue", name: "Numeric Precision", value: "INT4 / INT8 / Binary-Ternary" },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${siteUrl}/#faq`,
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is Nodus Labs Basaltium (BSL-01)?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Basaltium (BSL-01) is a hardwired Edge AI silicon chip designed by Nodus Labs that builds trained neural network weights into on-die logic, removing external VRAM for sub-millisecond deterministic inference under 2.5 W passive cooling.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Why does BSL-01 require 0 MB of external VRAM?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Instead of fetching model weights from off-die LPDDR memory over a power-hungry bus, BSL-01 bakes quantized weights directly into metal-layer silicon gates via the NODUS-CC compiler, eliminating over 80% of data-movement energy overhead.",
+          },
+        },
+      ],
+    },
+  ],
+};
 
 export default function RootLayout({
   children,
@@ -59,14 +167,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${ibmPlexMono.variable}`}
     >
       <head>
+        <link rel="webmcp" href="/.well-known/webmcp.json" />
+        <link rel="alternate" type="text/plain" title="LLMs Index" href="/llms.txt" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+        />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="bg-obsidian text-silkscreen font-sans antialiased selection:bg-copper/30 selection:text-silkscreen">
+      <body className="bg-obsidian text-silkscreen font-sans antialiased selection:bg-copper/15 selection:text-silkscreen">
+        <WebMcpProvider />
         {children}
       </body>
     </html>

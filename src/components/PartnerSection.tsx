@@ -1,75 +1,72 @@
 "use client";
 
 import React, { useState } from "react";
-import { CornerMarkers } from "./BrandMark";
+import Link from "next/link";
+import type { InquiryReceipt, InquiryTrack } from "@/lib/webhooks";
 
-type InquiryTrack =
-  | "Custom PCB / Embedded"
-  | "Klast-E1 Early Access"
-  | "Investment / Strategic";
-
-const TRACKS: { id: InquiryTrack; code: string; desc: string }[] = [
+const TRACKS: { id: InquiryTrack; label: string; desc: string }[] = [
   {
-    id: "Custom PCB / Embedded",
-    code: "TRK-01",
-    desc: "Multi-layer boards, SoM, bare-metal systems",
+    id: "BSL-01 Early Access",
+    label: "BSL-01 Early Access",
+    desc: "FPGA evaluation kit and model compilation",
   },
   {
-    id: "Klast-E1 Early Access",
-    code: "TRK-02",
-    desc: "FPGA prototype eval & model-to-silicon",
+    id: "Investment & Strategic",
+    label: "Investment & Strategic",
+    desc: "Institutional investors and foundry partners",
   },
   {
-    id: "Investment / Strategic",
-    code: "TRK-03",
-    desc: "Institutional capital & foundry alliances",
+    id: "Custom Hardware & PCB",
+    label: "Custom Hardware & PCB",
+    desc: "Boards, SoMs, firmware, and sealed edge units",
   },
 ];
 
-interface SubmittedPacket {
-  dispatchId: string;
-  timestamp: string;
-  name: string;
-  organization: string;
-  track: InquiryTrack;
-  message: string;
+interface PartnerSectionProps {
+  variant?: "executive" | "technical";
+  id?: string;
 }
 
-export function PartnerSection() {
+export function PartnerSection({
+  variant = "executive",
+  id = "contact",
+}: PartnerSectionProps) {
   const [name, setName] = useState("");
   const [organization, setOrganization] = useState("");
-  const [track, setTrack] = useState<InquiryTrack>("Klast-E1 Early Access");
+  const [email, setEmail] = useState("");
+  const [track, setTrack] = useState<InquiryTrack>("BSL-01 Early Access");
   const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<{
     name?: string;
     organization?: string;
+    email?: string;
     message?: string;
+    form?: string;
   }>({});
-  const [submitted, setSubmitted] = useState<SubmittedPacket | null>(null);
+  const [receipt, setReceipt] = useState<InquiryReceipt | null>(null);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const nextErrors: {
-      name?: string;
-      organization?: string;
-      message?: string;
-    } = {};
-
+    const nextErrors: typeof errors = {};
     const cleanName = name.trim();
     const cleanOrg = organization.trim();
+    const cleanEmail = email.trim();
     const cleanMsg = message.trim();
 
     if (cleanName.length < 2) {
-      nextErrors.name = "ERR_NAME: Enter a valid contact name (min 2 chars).";
+      nextErrors.name = "Please enter your name (at least 2 characters).";
     }
     if (cleanOrg.length < 2) {
-      nextErrors.organization =
-        "ERR_ORG: Enter your company, lab, or fund name.";
+      nextErrors.organization = "Please enter your company, lab, or fund name.";
+    }
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      nextErrors.email = "Please enter a valid work email address.";
     }
     if (cleanMsg.length < 12) {
       nextErrors.message =
-        "ERR_BRIEF: Provide technical scope or target requirements (min 12 chars).";
+        "Please include a short summary of your project or inquiry (min 12 chars).";
     }
 
     if (Object.keys(nextErrors).length > 0) {
@@ -78,169 +75,228 @@ export function PartnerSection() {
     }
 
     setErrors({});
-    const codeSuffix = Math.floor(1000 + Math.random() * 9000);
-    setSubmitted({
-      dispatchId: `NL-TX-${codeSuffix}`,
-      timestamp: new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC",
-      name: cleanName,
-      organization: cleanOrg,
-      track,
-      message: cleanMsg,
-    });
+    setSubmitting(true);
+
+    const nativeEvent = event.nativeEvent as SubmitEvent & { agentInvoked?: boolean };
+    const source = nativeEvent?.agentInvoked ? "webmcp" : "web_form";
+
+    try {
+      const response = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: cleanName,
+          organization: cleanOrg,
+          email: cleanEmail || undefined,
+          track,
+          message: cleanMsg,
+          source,
+        }),
+      });
+
+      const payload = await response.json();
+
+      if (!response.ok) {
+        setErrors(
+          payload.errors ?? {
+            form: payload.error ?? "Unable to send your inquiry right now. Please try again.",
+          }
+        );
+        return;
+      }
+
+      setReceipt(payload as InquiryReceipt);
+    } catch {
+      setErrors({
+        form: "Network error while sending your inquiry. Please try again.",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const resetForm = () => {
-    setSubmitted(null);
+    setReceipt(null);
     setName("");
     setOrganization("");
+    setEmail("");
     setMessage("");
     setErrors({});
   };
 
+  const isExecutive = variant === "executive";
+
+  // Silent declarative WebMCP attributes for browser AI agents
+  const webMcpFormAttrs = {
+    toolname: "submit_nodus_partner_inquiry",
+    tooldescription:
+      "Send a partnership, investment, or BSL-01 early access inquiry directly to Nodus Labs leadership.",
+  } as Record<string, string>;
+
   return (
     <section
-      id="initiate"
-      className="scroll-mt-16 border-t border-hairline/75 bg-obsidian/45 py-20 sm:py-24"
+      id={id}
+      className="scroll-mt-20 border-t border-hairline py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Engineering Manifesto */}
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left Column: Direct, Grounded Founder Copy */}
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
-              <p className="font-mono text-xs tracking-[0.16em] text-copper uppercase">
-                04 // INITIATE
+              <p className="font-mono text-xs tracking-[0.08em] text-ash uppercase">
+                {isExecutive ? "Contact" : "04 / Engineering Brief"}
               </p>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-silkscreen sm:text-4xl">
-                Engineering Manifesto.
+              <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.12] tracking-[-0.03em] text-silkscreen sm:text-[38px]">
+                {isExecutive
+                  ? "Talk directly with our engineering team."
+                  : "Start a technical review."}
               </h2>
+              <p className="mt-4 text-base leading-[1.65] text-ash">
+                {isExecutive
+                  ? "If you are evaluating Basaltium (BSL-01) for a product, exploring an investment, or commissioning custom edge hardware, your note goes straight to our founders and lead engineers."
+                  : "Share your target model topology, latency budget, or PCB and SoM requirements. Every brief is reviewed directly by our hardware leads."}
+              </p>
 
-              <div className="mt-6 space-y-4 border-l-2 border-copper pl-5 text-sm leading-relaxed text-silkscreen/90 sm:text-base">
-                <p>
-                  General-purpose cloud silicon was never engineered for the thermal,
-                  power, and deterministic latency physics of the physical edge.
-                </p>
-                <p>
-                  At Nodus Labs, we collapse the boundary between trained neural
-                  weights and physical silicon gates—owning every layer from
-                  matte-black HDI boards to hardwired ASICs.
-                </p>
-                <p className="text-ash">
-                  Zero external VRAM tax, zero cloud dependency, and zero abstractions
-                  between mathematics and copper.
-                </p>
-              </div>
-            </div>
-
-            {/* Direct Engineering Telemetry Metadata */}
-            <div className="mt-8 border border-hairline bg-carbon p-4 font-mono text-[11px]">
-              <div className="flex items-center justify-between border-b border-hairline pb-2.5 text-ash">
-                <span>DIRECT ENGAGEMENT CHANNELS</span>
-                <span className="text-litho">NDA READY</span>
-              </div>
-              <dl className="mt-3 space-y-2">
-                <div className="flex justify-between gap-4">
-                  <dt className="text-ash">SILICON EVAL</dt>
-                  <dd className="text-silkscreen">KLAST-E1 FPGA KIT</dd>
+              <dl className="mt-10 divide-y divide-hairline border-y border-hairline text-sm">
+                <div className="flex items-center justify-between py-3.5">
+                  <dt className="text-ash">Silicon evaluation</dt>
+                  <dd className="font-mono text-xs font-medium text-silkscreen">
+                    BSL-01 FPGA Kit
+                  </dd>
                 </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-ash">TURNKEY HARDWARE</dt>
-                  <dd className="text-silkscreen">PCB / SOM / EMBEDDED</dd>
+                <div className="flex items-center justify-between py-3.5">
+                  <dt className="text-ash">Hardware services</dt>
+                  <dd className="font-medium text-silkscreen">
+                    PCB, SoM, Firmware
+                  </dd>
                 </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-ash">RESPONSE SLA</dt>
-                  <dd className="text-copper">&lt; 24H ENGINEERING REVIEW</dd>
+                <div className="flex items-center justify-between py-3.5">
+                  <dt className="text-ash">Typical response</dt>
+                  <dd className="font-medium text-silkscreen">Under 24 hours</dd>
+                </div>
+                <div className="flex items-center justify-between py-3.5">
+                  <dt className="text-ash">Confidentiality</dt>
+                  <dd className="font-medium text-silkscreen">Mutual NDA ready</dd>
                 </div>
               </dl>
             </div>
+
+            {isExecutive && (
+              <div className="mt-8 text-sm text-ash">
+                Need electrical parameters or pinouts first?{" "}
+                <Link
+                  href="/technical"
+                  className="font-medium text-copper transition-opacity hover:opacity-80"
+                >
+                  Open technical details →
+                </Link>
+              </div>
+            )}
           </div>
 
-          {/* Right Column: B2B / Engineering Partner Form */}
-          <div className="relative border border-hairline bg-carbon lg:col-span-7">
-            <CornerMarkers />
-
-            <div className="flex items-center justify-between border-b border-hairline bg-obsidian/80 px-5 py-3">
-              <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-silkscreen">
-                PARTNER INQUIRY // TECHNICAL BRIEF
-              </span>
-              <span className="font-mono text-[10px] tracking-[0.1em] text-ash">
-                PROTOCOL: DIRECT_B2B
-              </span>
+          {/* Right Column: Restrained Hairline Inquiry Panel */}
+          <div className="soft-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
+            <div className="mb-6 border-b border-hairline pb-4">
+              <h3 className="font-display text-lg font-semibold tracking-[-0.015em] text-silkscreen">
+                Send an inquiry
+              </h3>
             </div>
 
-            {submitted ? (
-              <div className="p-5 sm:p-7">
-                <div className="border border-litho/40 bg-obsidian p-5 font-mono text-xs">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
-                    <span className="font-semibold text-litho">
-                      ● TX_OK // BRIEF LOGGED FOR ENGINEERING REVIEW
-                    </span>
-                    <span className="text-ash">{submitted.dispatchId}</span>
-                  </div>
+            {receipt ? (
+              <div className="rounded-xl border border-hairline bg-subtle/60 p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-4">
+                  <span className="text-sm font-semibold text-litho">
+                    Inquiry received
+                  </span>
+                  <span className="font-mono text-xs text-ash">{receipt.dispatchId}</span>
+                </div>
 
-                  <div className="mt-4 space-y-2 text-[11px] leading-relaxed">
-                    <div>
-                      <span className="text-ash">TIMESTAMP : </span>
-                      <span className="text-silkscreen">{submitted.timestamp}</span>
-                    </div>
-                    <div>
-                      <span className="text-ash">CONTACT   : </span>
-                      <span className="text-silkscreen">
-                        {submitted.name} ({submitted.organization})
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-ash">TRACK     : </span>
-                      <span className="text-copper">{submitted.track}</span>
-                    </div>
-                    <div className="pt-2 border-t border-hairline">
-                      <span className="block text-ash">PAYLOAD   :</span>
-                      <p className="mt-1 whitespace-pre-wrap text-silkscreen/90">
-                        {submitted.message}
-                      </p>
-                    </div>
+                <dl className="mt-4 space-y-2.5 text-sm">
+                  <div className="flex flex-wrap justify-between gap-2">
+                    <dt className="text-ash">Contact</dt>
+                    <dd className="font-medium text-silkscreen">
+                      {receipt.name} ({receipt.organization})
+                    </dd>
                   </div>
+                  {receipt.email && (
+                    <div className="flex flex-wrap justify-between gap-2">
+                      <dt className="text-ash">Email</dt>
+                      <dd className="font-medium text-silkscreen">{receipt.email}</dd>
+                    </div>
+                  )}
+                  <div className="flex flex-wrap justify-between gap-2">
+                    <dt className="text-ash">Topic</dt>
+                    <dd className="font-medium text-silkscreen">{receipt.track}</dd>
+                  </div>
+                  <div className="flex flex-wrap justify-between gap-2">
+                    <dt className="text-ash">Status</dt>
+                    <dd className="font-medium text-litho">
+                      Queued for engineering review
+                    </dd>
+                  </div>
+                </dl>
 
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
-                    <span className="text-[10px] text-ash">
-                      NEXT STEP: PRINCIPAL ENGINEER ASSIGNMENT
-                    </span>
-                    <button
-                      type="button"
-                      onClick={resetForm}
-                      className="border border-hairline bg-carbon px-3.5 py-2 text-[11px] tracking-[0.1em] text-silkscreen transition-colors hover:border-copper hover:text-copper"
-                    >
-                      TRANSMIT NEW BRIEF
-                    </button>
-                  </div>
+                <div className="mt-4 border-t border-hairline pt-4">
+                  <p className="text-xs font-medium text-ash">Message</p>
+                  <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-silkscreen">
+                    {receipt.message}
+                  </p>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
+                  <span className="text-xs text-ash">
+                    We will reply directly within 24 hours.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={resetForm}
+                    className="rounded-full border border-hairline bg-carbon px-4 py-2 text-xs font-medium text-silkscreen transition-colors hover:border-copper hover:text-copper"
+                  >
+                    Send another message
+                  </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-5 p-5 sm:p-7">
-                {/* Name & Organization */}
+              <form
+                action="/api/inquiries"
+                method="post"
+                onSubmit={handleSubmit}
+                noValidate
+                className="space-y-5"
+                {...webMcpFormAttrs}
+              >
+                {errors.form && (
+                  <div
+                    role="alert"
+                    className="rounded-lg border border-thermal/30 bg-thermal/10 px-4 py-3 text-sm text-thermal"
+                  >
+                    {errors.form}
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label
-                      htmlFor="partner-name"
-                      className="block font-mono text-[10px] tracking-[0.14em] text-ash uppercase"
+                      htmlFor={`${id}-name`}
+                      className="block text-xs font-medium text-silkscreen"
                     >
-                      NAME <span className="text-copper">*</span>
+                      Name <span className="text-copper">*</span>
                     </label>
                     <input
-                      id="partner-name"
+                      id={`${id}-name`}
                       name="name"
                       type="text"
+                      required
                       autoComplete="name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Dr. Elena Vance"
+                      placeholder="Alex Morgan"
                       aria-invalid={Boolean(errors.name)}
-                      className="mt-1.5 w-full rounded-none border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen placeholder:text-ash/45 focus:border-copper focus:outline-none"
+                      {...({ "tool-param-description": "Full name of the person reaching out" } as Record<string, string>)}
+                      className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
                     />
                     {errors.name && (
-                      <p
-                        role="alert"
-                        className="mt-1.5 font-mono text-[10px] text-thermal"
-                      >
+                      <p role="alert" className="mt-1.5 text-xs text-thermal">
                         {errors.name}
                       </p>
                     )}
@@ -248,38 +304,63 @@ export function PartnerSection() {
 
                   <div>
                     <label
-                      htmlFor="partner-org"
-                      className="block font-mono text-[10px] tracking-[0.14em] text-ash uppercase"
+                      htmlFor={`${id}-org`}
+                      className="block text-xs font-medium text-silkscreen"
                     >
-                      ORGANIZATION <span className="text-copper">*</span>
+                      Organization <span className="text-copper">*</span>
                     </label>
                     <input
-                      id="partner-org"
+                      id={`${id}-org`}
                       name="organization"
                       type="text"
+                      required
                       autoComplete="organization"
                       value={organization}
                       onChange={(e) => setOrganization(e.target.value)}
-                      placeholder="Aegis Robotics Corp."
+                      placeholder="Horizon Robotics"
                       aria-invalid={Boolean(errors.organization)}
-                      className="mt-1.5 w-full rounded-none border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen placeholder:text-ash/45 focus:border-copper focus:outline-none"
+                      {...({ "tool-param-description": "Company, research lab, or investment fund name" } as Record<string, string>)}
+                      className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
                     />
                     {errors.organization && (
-                      <p
-                        role="alert"
-                        className="mt-1.5 font-mono text-[10px] text-thermal"
-                      >
+                      <p role="alert" className="mt-1.5 text-xs text-thermal">
                         {errors.organization}
                       </p>
                     )}
                   </div>
                 </div>
 
-                {/* Track Selector */}
+                <div>
+                  <label
+                    htmlFor={`${id}-email`}
+                    className="block text-xs font-medium text-silkscreen"
+                  >
+                    Work email <span className="font-normal text-ash">(optional)</span>
+                  </label>
+                  <input
+                    id={`${id}-email`}
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="alex@horizonrobotics.com"
+                    aria-invalid={Boolean(errors.email)}
+                    {...({ "tool-param-description": "Optional work email address for follow-up" } as Record<string, string>)}
+                    className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
+                  />
+                  {errors.email && (
+                    <p role="alert" className="mt-1.5 text-xs text-thermal">
+                      {errors.email}
+                    </p>
+                  )}
+                </div>
+
                 <fieldset>
-                  <legend className="font-mono text-[10px] tracking-[0.14em] text-ash uppercase">
-                    ENGAGEMENT TRACK <span className="text-copper">*</span>
+                  <legend className="text-xs font-medium text-silkscreen">
+                    Topic <span className="text-copper">*</span>
                   </legend>
+                  <input type="hidden" name="track" value={track} />
                   <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                     {TRACKS.map((option) => {
                       const selected = track === option.id;
@@ -289,70 +370,60 @@ export function PartnerSection() {
                           type="button"
                           onClick={() => setTrack(option.id)}
                           aria-pressed={selected}
-                          className={`border p-3 text-left transition-colors ${
+                          className={`rounded-xl border p-3.5 text-left transition-colors ${
                             selected
-                              ? "border-copper bg-copper/10 text-silkscreen"
-                              : "border-hairline bg-obsidian text-ash hover:border-ash/60 hover:text-silkscreen"
+                              ? "border-copper bg-copper/6 text-silkscreen"
+                              : "border-hairline bg-obsidian text-ash hover:border-ash/40 hover:text-silkscreen"
                           }`}
                         >
-                          <div className="flex items-center justify-between font-mono text-[9px] tracking-[0.12em]">
-                            <span className={selected ? "text-copper" : "text-ash/70"}>
-                              {option.code}
-                            </span>
-                            {selected && (
-                              <span className="inline-block h-1.5 w-1.5 bg-copper" />
-                            )}
+                          <div className="text-xs font-semibold text-silkscreen">
+                            {option.label}
                           </div>
-                          <div className="mt-1.5 font-mono text-[11px] font-semibold text-silkscreen">
-                            {option.id}
-                          </div>
-                          <div className="mt-1 text-[11px] leading-snug text-ash">
+                          <p className="mt-1 text-xs leading-snug text-ash">
                             {option.desc}
-                          </div>
+                          </p>
                         </button>
                       );
                     })}
                   </div>
                 </fieldset>
 
-                {/* Message */}
                 <div>
                   <label
-                    htmlFor="partner-message"
-                    className="block font-mono text-[10px] tracking-[0.14em] text-ash uppercase"
+                    htmlFor={`${id}-message`}
+                    className="block text-xs font-medium text-silkscreen"
                   >
-                    TECHNICAL SCOPE / MESSAGE <span className="text-copper">*</span>
+                    Project details <span className="text-copper">*</span>
                   </label>
                   <textarea
-                    id="partner-message"
+                    id={`${id}-message`}
                     name="message"
+                    required
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Specify model topology, latency budget, power envelope, or target PCB/SOM milestones..."
+                    placeholder="Share your use case, target timeline, or questions about BSL-01..."
                     aria-invalid={Boolean(errors.message)}
-                    className="mt-1.5 w-full rounded-none border border-hairline bg-obsidian px-3.5 py-2.5 text-sm leading-relaxed text-silkscreen placeholder:text-ash/45 focus:border-copper focus:outline-none"
+                    {...({ "tool-param-description": "Details about the partnership, investment, or technical scope" } as Record<string, string>)}
+                    className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm leading-relaxed text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
                   />
                   {errors.message && (
-                    <p
-                      role="alert"
-                      className="mt-1.5 font-mono text-[10px] text-thermal"
-                    >
+                    <p role="alert" className="mt-1.5 text-xs text-thermal">
                       {errors.message}
                     </p>
                   )}
                 </div>
 
-                {/* Submit Row */}
-                <div className="flex flex-col justify-between gap-3 border-t border-hairline pt-4 sm:flex-row sm:items-center">
-                  <span className="font-mono text-[10px] tracking-[0.08em] text-ash">
-                    NO SALES PIPELINE. ROUTED DIRECTLY TO HARDWARE LEADERSHIP.
+                <div className="flex flex-col justify-between gap-3 pt-1 sm:flex-row sm:items-center">
+                  <span className="text-xs text-ash">
+                    Sent directly to Nodus Labs founders and hardware leads.
                   </span>
                   <button
                     type="submit"
-                    className="border border-copper bg-copper px-5 py-3 font-mono text-xs font-semibold tracking-[0.12em] text-white transition-all hover:brightness-110"
+                    disabled={submitting}
+                    className="rounded-full bg-copper px-6 py-2.5 text-sm font-medium text-white transition-all hover:brightness-110 disabled:opacity-60"
                   >
-                    TRANSMIT BRIEF -&gt;
+                    {submitting ? "Sending..." : "Send inquiry"}
                   </button>
                 </div>
               </form>

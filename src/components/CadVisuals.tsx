@@ -20,10 +20,10 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
             </pattern>
           </defs>
 
-          <text x="12" y="16" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7.5" letterSpacing="1.1">
+          <text x="12" y="16" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.5" letterSpacing="1.1">
             FIG 01 // 6-LAYER HDI STACKUP CROSS-SECTION (1.60 MM)
           </text>
-          <text x="408" y="16" textAnchor="end" fill="var(--color-copper-trace)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7.5">
+          <text x="408" y="16" textAnchor="end" fill="var(--color-copper-trace)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.5">
             ENIG // TG170
           </text>
 
@@ -48,11 +48,11 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
                 />
               )}
               <rect x="118" y={layer.y} width="224" height={layer.h} fill={layer.fill} opacity={layer.opacity} />
-              <text x="12" y={layer.y + layer.h - 0.5} fill="var(--cad-ink)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7.2">
+              <text x="12" y={layer.y + layer.h - 0.5} fill="var(--cad-ink)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.2">
                 {layer.label}
               </text>
               <line x1="98" y1={layer.y + layer.h / 2} x2="114" y2={layer.y + layer.h / 2} stroke="var(--cad-stroke-strong)" strokeWidth="0.8" />
-              <text x="352" y={layer.y + layer.h - 0.5} fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7">
+              <text x="352" y={layer.y + layer.h - 0.5} fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7">
                 {layer.thick}
               </text>
             </g>
@@ -73,14 +73,14 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
             y="84"
             textAnchor="middle"
             fill="var(--cad-muted)"
-            fontFamily="var(--font-jetbrains-mono), monospace"
+            fontFamily="var(--font-ibm-plex-mono), monospace"
             fontSize="7"
             transform="rotate(-90 404 84)"
           >
             1.60 MM ±8%
           </text>
 
-          <text x="118" y="147" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.8">
+          <text x="118" y="147" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.8">
             MICRO-VIA (L1-L2)   |   BURIED (L2-L5)   |   PTH (L1-L6)
           </text>
         </svg>
@@ -94,10 +94,10 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
           role="img"
           aria-label="45 by 45 millimeter SOM mechanical outline with dual 120-pin mezzanine connectors"
         >
-          <text x="12" y="16" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7.5" letterSpacing="1.1">
+          <text x="12" y="16" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.5" letterSpacing="1.1">
             FIG 02 // NODUS SOM-01 MECHANICAL TOPOLOGY (45 × 45 MM)
           </text>
-          <text x="408" y="16" textAnchor="end" fill="var(--color-litho-ice)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7.5">
+          <text x="408" y="16" textAnchor="end" fill="var(--color-litho-ice)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.5">
             240-PIN B2B
           </text>
 
@@ -117,10 +117,10 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
 
             <rect x="31" y="29" width="52" height="52" fill="var(--cad-subpanel)" stroke="var(--color-copper-trace)" strokeWidth="1" />
             <polygon points="31,37 39,29 31,29" fill="var(--color-copper-trace)" />
-            <text x="57" y="53" textAnchor="middle" fill="var(--cad-ink)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7.5" fontWeight="600">
+            <text x="57" y="53" textAnchor="middle" fill="var(--cad-ink)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.5" fontWeight="600">
               U1: SILICON
             </text>
-            <text x="57" y="64" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.3">
+            <text x="57" y="64" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.3">
               ASIC / FPGA
             </text>
 
@@ -132,32 +132,32 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
           </g>
 
           <g transform="translate(184 44)">
-            <text x="0" y="-8" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7">
+            <text x="0" y="-8" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7">
               SIDE ELEVATION // CONDUCTION STACK
             </text>
             <rect x="0" y="8" width="196" height="10" fill="var(--cad-copper-fill)" stroke="var(--color-copper-trace)" strokeWidth="1" />
-            <text x="98" y="15.5" textAnchor="middle" fill="var(--color-copper-trace)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.5">
+            <text x="98" y="15.5" textAnchor="middle" fill="var(--color-copper-trace)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.5">
               NICKEL-PLATED COPPER SPREADER
             </text>
             <rect x="52" y="18" width="92" height="14" fill="var(--cad-subpanel)" stroke="var(--cad-stroke-strong)" strokeWidth="1" />
-            <text x="98" y="27.5" textAnchor="middle" fill="var(--cad-ink)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.5">
+            <text x="98" y="27.5" textAnchor="middle" fill="var(--cad-ink)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.5">
               HARDWIRED SILICON PACKAGE
             </text>
             <rect x="0" y="32" width="196" height="9" fill="var(--cad-panel)" stroke="var(--cad-muted)" strokeWidth="1" />
-            <text x="98" y="39" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.3">
+            <text x="98" y="39" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.3">
               6-LAYER ENIG SOM SUBSTRATE
             </text>
             <rect x="22" y="41" width="46" height="12" fill="var(--cad-litho-fill)" stroke="var(--color-litho-ice)" strokeWidth="0.9" />
             <rect x="128" y="41" width="46" height="12" fill="var(--cad-litho-fill)" stroke="var(--color-litho-ice)" strokeWidth="0.9" />
-            <text x="45" y="49" textAnchor="middle" fill="var(--color-litho-ice)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6">
+            <text x="45" y="49" textAnchor="middle" fill="var(--color-litho-ice)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6">
               J1: 120P
             </text>
-            <text x="151" y="49" textAnchor="middle" fill="var(--color-litho-ice)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6">
+            <text x="151" y="49" textAnchor="middle" fill="var(--color-litho-ice)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6">
               J2: 120P
             </text>
 
             <line x1="-10" y1="53" x2="206" y2="53" stroke="var(--cad-stroke-strong)" strokeWidth="1" strokeDasharray="3 2" />
-            <text x="98" y="66" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.5">
+            <text x="98" y="66" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.5">
               CARRIER MATING PLANE (5.2 MM TOTAL Z-HEIGHT)
             </text>
           </g>
@@ -172,16 +172,16 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
           role="img"
           aria-label="FPGA prototype to hardwired ASIC silicon collapse schematic"
         >
-          <text x="12" y="16" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7.5" letterSpacing="1.1">
+          <text x="12" y="16" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.5" letterSpacing="1.1">
             FIG 03 // FPGA-TO-HARDWIRED SILICON GATE COLLAPSE
           </text>
-          <text x="408" y="16" textAnchor="end" fill="var(--color-copper-trace)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7.5">
+          <text x="408" y="16" textAnchor="end" fill="var(--color-copper-trace)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.5">
             RTL -&gt; GDSII
           </text>
 
           <g transform="translate(14 32)">
             <rect x="0" y="0" width="144" height="94" fill="var(--cad-panel)" stroke="var(--cad-stroke-strong)" strokeWidth="1" />
-            <text x="72" y="14" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7">
+            <text x="72" y="14" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7">
               STAGE A // FPGA EMULATION
             </text>
             {Array.from({ length: 24 }, (_, idx) => {
@@ -200,7 +200,7 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
                 />
               );
             })}
-            <text x="72" y="88" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.4">
+            <text x="72" y="88" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.4">
               PROGRAMMABLE LUT + ROUTING OVERHEAD
             </text>
           </g>
@@ -209,16 +209,16 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
             <line x1="168" y1="79" x2="226" y2="79" />
             <polyline points="220,74 226,79 220,84" fill="none" />
           </g>
-          <text x="197" y="69" textAnchor="middle" fill="var(--color-copper-trace)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.8">
+          <text x="197" y="69" textAnchor="middle" fill="var(--color-copper-trace)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.8">
             WEIGHT
           </text>
-          <text x="197" y="93" textAnchor="middle" fill="var(--color-litho-ice)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.8">
+          <text x="197" y="93" textAnchor="middle" fill="var(--color-litho-ice)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.8">
             BAKING
           </text>
 
           <g transform="translate(238 32)">
             <rect x="0" y="0" width="168" height="94" fill="var(--cad-panel)" stroke="var(--color-copper-trace)" strokeWidth="1.2" />
-            <text x="84" y="14" textAnchor="middle" fill="var(--cad-ink)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7" fontWeight="600">
+            <text x="84" y="14" textAnchor="middle" fill="var(--cad-ink)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7" fontWeight="600">
               STAGE B // HARDWIRED METAL MASK
             </text>
             {Array.from({ length: 32 }, (_, idx) => {
@@ -239,12 +239,12 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
               );
             })}
             <rect x="14" y="70" width="140" height="16" fill="var(--cad-void-bg)" stroke="var(--color-thermal-red)" strokeWidth="0.8" strokeDasharray="2 2" />
-            <text x="84" y="80.5" textAnchor="middle" fill="var(--color-thermal-red)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.4">
+            <text x="84" y="80.5" textAnchor="middle" fill="var(--color-thermal-red)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.4">
               DRAM PHY: REMOVED (0 MB EXT VRAM)
             </text>
           </g>
 
-          <text x="14" y="143" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.8">
+          <text x="14" y="143" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.8">
             BIT-EXACT VERIFICATION ACROSS BOTH TARGETS VIA NODUS-CC
           </text>
         </svg>
@@ -258,10 +258,10 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
           role="img"
           aria-label="NODUS-CC deterministic lowering pipeline and static SRAM memory map"
         >
-          <text x="12" y="16" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7.5" letterSpacing="1.1">
+          <text x="12" y="16" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.5" letterSpacing="1.1">
             FIG 04 // NODUS-CC LOWERING &amp; ZERO-ALLOCATION MEMORY MAP
           </text>
-          <text x="408" y="16" textAnchor="end" fill="var(--color-litho-ice)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7.5">
+          <text x="408" y="16" textAnchor="end" fill="var(--color-litho-ice)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.5">
             WCET PROVEN
           </text>
 
@@ -273,13 +273,13 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
           ].map((stage, i) => (
             <g key={stage.code}>
               <rect x={stage.x} y="30" width="88" height="44" fill="var(--cad-panel)" stroke={stage.stroke} strokeWidth="1" />
-              <text x={stage.x + 8} y="43" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.5">
+              <text x={stage.x + 8} y="43" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.5">
                 {stage.code}
               </text>
-              <text x={stage.x + 8} y="56" fill="var(--cad-ink)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="8" fontWeight="600">
+              <text x={stage.x + 8} y="56" fill="var(--cad-ink)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="8" fontWeight="600">
                 {stage.name}
               </text>
-              <text x={stage.x + 8} y="67" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.2">
+              <text x={stage.x + 8} y="67" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.2">
                 {stage.sub}
               </text>
               {i < 3 && (
@@ -288,7 +288,7 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
             </g>
           ))}
 
-          <text x="14" y="96" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7">
+          <text x="14" y="96" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7">
             RUNTIME SRAM FOOTPRINT (&lt; 64 KB TOTAL // NO HEAP / NO MALLOC)
           </text>
           <rect x="14" y="104" width="392" height="22" fill="var(--cad-panel)" stroke="var(--cad-stroke-strong)" strokeWidth="1" />
@@ -296,20 +296,20 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
           <rect x="92" y="105" width="110" height="20" fill="var(--cad-litho-fill)" stroke="var(--color-litho-ice)" strokeWidth="0.7" />
           <rect x="203" y="105" width="54" height="20" fill="var(--cad-subpanel)" stroke="var(--cad-stroke-strong)" strokeWidth="0.7" />
 
-          <text x="53" y="118" textAnchor="middle" fill="var(--color-copper-trace)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.5">
+          <text x="53" y="118" textAnchor="middle" fill="var(--color-copper-trace)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.5">
             HAL 12KB
           </text>
-          <text x="147" y="118" textAnchor="middle" fill="var(--color-litho-ice)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.5">
+          <text x="147" y="118" textAnchor="middle" fill="var(--color-litho-ice)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.5">
             IO RING BUF 24KB
           </text>
-          <text x="230" y="118" textAnchor="middle" fill="var(--cad-ink)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.5">
+          <text x="230" y="118" textAnchor="middle" fill="var(--cad-ink)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.5">
             STACK 8KB
           </text>
-          <text x="331" y="118" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.5">
+          <text x="331" y="118" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.5">
             HEADROOM 20KB (STATIC)
           </text>
 
-          <text x="14" y="143" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.8">
+          <text x="14" y="143" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.8">
             0X0000_0000                                                         0X0001_0000
           </text>
         </svg>
@@ -323,10 +323,10 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
           role="img"
           aria-label="IP67 CNC aluminum passive thermal conduction enclosure cross-section"
         >
-          <text x="12" y="16" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7.5" letterSpacing="1.1">
+          <text x="12" y="16" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.5" letterSpacing="1.1">
             FIG 05 // IP67 PASSIVE CONDUCTION ENCLOSURE SECTION
           </text>
-          <text x="408" y="16" textAnchor="end" fill="var(--color-copper-trace)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7.5">
+          <text x="408" y="16" textAnchor="end" fill="var(--color-copper-trace)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.5">
             0 DB FANLESS
           </text>
 
@@ -336,26 +336,26 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
           <path d="M 38 56 H 52 V 118 H 368 V 56 H 382 V 130 H 38 Z" fill="var(--cad-panel)" stroke="var(--cad-stroke-strong)" strokeWidth="1" />
 
           <rect x="132" y="56" width="156" height="7" fill="var(--color-copper-trace)" opacity="0.85" />
-          <text x="210" y="61.8" textAnchor="middle" fill="#FFFFFF" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="5.8" fontWeight="700">
+          <text x="210" y="61.8" textAnchor="middle" fill="#FFFFFF" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="5.8" fontWeight="700">
             THERMAL INTERFACE PAD (6 W/MK)
           </text>
 
           <rect x="148" y="63" width="124" height="16" fill="var(--cad-surface)" stroke="var(--color-copper-trace)" strokeWidth="1" />
-          <text x="210" y="73.5" textAnchor="middle" fill="var(--cad-ink)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7" fontWeight="600">
+          <text x="210" y="73.5" textAnchor="middle" fill="var(--cad-ink)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7" fontWeight="600">
             HARDWIRED SILICON + SOM
           </text>
 
           <rect x="74" y="86" width="272" height="10" fill="var(--cad-litho-fill)" stroke="var(--color-litho-ice)" strokeWidth="0.9" />
-          <text x="210" y="93.2" textAnchor="middle" fill="var(--color-litho-ice)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.5">
+          <text x="210" y="93.2" textAnchor="middle" fill="var(--color-litho-ice)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.5">
             CARRIER PCB // 9-36V WIDE DC + ISOLATED FIELD IO
           </text>
 
           <rect x="20" y="78" width="18" height="24" fill="var(--cad-subpanel)" stroke="var(--cad-stroke-strong)" strokeWidth="1" />
           <rect x="382" y="78" width="18" height="24" fill="var(--cad-subpanel)" stroke="var(--cad-stroke-strong)" strokeWidth="1" />
-          <text x="29" y="114" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6">
+          <text x="29" y="114" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6">
             M12 PWR
           </text>
-          <text x="391" y="114" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6">
+          <text x="391" y="114" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6">
             M12 IO
           </text>
 
@@ -365,7 +365,7 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
             <line x1="250" y1="53" x2="250" y2="36" />
           </g>
 
-          <text x="210" y="146" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.8">
+          <text x="210" y="146" textAnchor="middle" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.8">
             CNC 6061-T6 CHASSIS // -40°C TO +85°C AMBIENT // SEALED O-RING GASKET
           </text>
         </svg>
@@ -377,7 +377,7 @@ export function PillarCadSchematic({ pillarId }: { pillarId: string }) {
  * Miniature mechanical package / board footprint icon for Hardware Lineup & Spec Drawer.
  */
 export function HardwareFootprintGlyph({ id }: { id: string }) {
-  if (id === "basaltium" || id === "klast-e1") {
+  if (id === "basaltium" || id === "bsl-01") {
     return (
       <svg viewBox="0 0 44 44" className="h-10 w-10 shrink-0" aria-hidden="true">
         <rect x="1" y="1" width="42" height="42" fill="var(--cad-surface)" stroke="var(--cad-stroke)" strokeWidth="1" />

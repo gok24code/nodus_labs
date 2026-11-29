@@ -33,10 +33,10 @@ export function SpecDrawer({ item, onClose }: SpecDrawerProps) {
 
   const statusClasses =
     item.statusTone === "copper"
-      ? "border-copper/50 bg-copper/10 text-copper"
+      ? "bg-copper/12 text-copper"
       : item.statusTone === "litho"
-        ? "border-litho/50 bg-litho/10 text-litho"
-        : "border-hairline bg-obsidian text-ash";
+        ? "bg-litho/12 text-litho"
+        : "bg-subtle text-ash";
 
   return (
     <div
@@ -45,70 +45,62 @@ export function SpecDrawer({ item, onClose }: SpecDrawerProps) {
       aria-modal="true"
       aria-labelledby="spec-drawer-title"
     >
-      {/* Crisp Dark Scrim (No Heavy Blur Bloat) */}
+      {/* Soft Backdrop Scrim */}
       <div
-        className="fixed inset-0 bg-obsidian/80"
+        className="fixed inset-0 bg-silkscreen/35 backdrop-blur-xs"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Drawer Panel */}
-      <aside className="relative z-10 flex h-full w-full max-w-xl flex-col border-l border-hairline bg-carbon text-silkscreen">
+      <aside className="relative z-10 flex h-full w-full max-w-xl flex-col border-l border-hairline bg-carbon text-silkscreen shadow-2xl">
         {/* Top Datasheet Bar */}
-        <div className="flex items-center justify-between gap-3 border-b border-hairline bg-obsidian px-4 py-3.5 sm:px-6">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.1em]">
-            <span className="text-copper font-semibold">{item.partNumber}</span>
-            <span className="text-ash/60">{"//"}</span>
+        <div className="flex items-center justify-between gap-3 border-b border-hairline bg-subtle/70 px-5 py-4 sm:px-6">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <span className="font-semibold text-copper">{item.partNumber}</span>
+            <span className="text-ash/60">·</span>
             <span className="text-ash">{item.revision}</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="border border-hairline bg-carbon px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-silkscreen transition-colors hover:border-copper hover:text-copper"
+            className="rounded-full border border-hairline bg-carbon px-3.5 py-1.5 text-xs font-medium text-silkscreen transition-colors hover:border-copper hover:text-copper"
           >
-            CLOSE [ESC]
+            Close [Esc]
           </button>
         </div>
 
         {/* Scrollable Datasheet Body */}
-        <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
+        <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-[11px] tracking-[0.12em] text-ash uppercase">
-              {item.category}
-            </span>
-            <span
-              className={`border px-2 py-0.5 font-mono text-[10px] tracking-[0.1em] ${statusClasses}`}
-            >
+            <span className="text-xs font-medium text-ash">{item.category}</span>
+            <span className={`rounded-full px-3 py-0.5 font-mono text-[11px] font-medium ${statusClasses}`}>
               {item.status}
             </span>
           </div>
 
-          <div className="mt-2.5 flex items-center gap-3.5">
+          <div className="mt-3 flex items-center gap-3.5">
             <HardwareFootprintGlyph id={item.id} />
             <h3
               id="spec-drawer-title"
-              className="font-display text-2xl font-bold tracking-[-0.03em] text-silkscreen sm:text-3xl"
+              className="font-display text-2xl font-bold tracking-tight text-silkscreen sm:text-3xl"
             >
-              {item.name}
+              {item.name} ({item.partNumber})
             </h3>
           </div>
 
           <p className="mt-3 text-sm leading-relaxed text-ash">{item.description}</p>
 
           {/* Highlighted Spec Strip */}
-          <div className="mt-5 grid grid-cols-2 border border-hairline bg-obsidian">
-            <div className="border-r border-hairline p-3.5">
-              <span className="block font-mono text-[10px] tracking-[0.12em] text-ash">
-                {item.keyMetricLabel}
-              </span>
+          <div className="mt-5 grid grid-cols-2 overflow-hidden rounded-2xl border border-hairline bg-subtle/60">
+            <div className="border-r border-hairline p-4">
+              <span className="block text-xs text-ash">{item.keyMetricLabel}</span>
               <span className="mt-1 block font-mono text-sm font-semibold text-litho">
                 {item.keyMetricValue}
               </span>
             </div>
-            <div className="p-3.5">
-              <span className="block font-mono text-[10px] tracking-[0.12em] text-ash">
-                FORM FACTOR
-              </span>
+            <div className="p-4">
+              <span className="block text-xs text-ash">Form Factor</span>
               <span className="mt-1 block font-mono text-sm font-semibold text-silkscreen">
                 {item.formFactor}
               </span>
@@ -117,19 +109,17 @@ export function SpecDrawer({ item, onClose }: SpecDrawerProps) {
 
           {/* Electrical & Mechanical Parameters */}
           <div className="mt-6">
-            <h4 className="font-mono text-[11px] font-semibold tracking-[0.14em] text-copper uppercase">
-              01 // TECHNICAL PARAMETERS
+            <h4 className="font-mono text-xs font-semibold tracking-wider text-copper uppercase">
+              01 // Technical Parameters
             </h4>
-            <dl className="mt-3 divide-y divide-hairline border border-hairline bg-obsidian">
+            <dl className="mt-3 divide-y divide-hairline overflow-hidden rounded-2xl border border-hairline bg-subtle/40">
               {item.parameters.map((param) => (
                 <div
                   key={param.label}
-                  className="grid grid-cols-1 gap-1 px-3.5 py-2.5 sm:grid-cols-12 sm:gap-3"
+                  className="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-12 sm:gap-3"
                 >
-                  <dt className="font-mono text-[11px] tracking-[0.06em] text-ash sm:col-span-5">
-                    {param.label}
-                  </dt>
-                  <dd className="font-mono text-xs text-silkscreen sm:col-span-7">
+                  <dt className="text-xs text-ash sm:col-span-5">{param.label}</dt>
+                  <dd className="font-mono text-xs font-medium text-silkscreen sm:col-span-7">
                     {param.value}
                   </dd>
                 </div>
@@ -139,19 +129,17 @@ export function SpecDrawer({ item, onClose }: SpecDrawerProps) {
 
           {/* Pinout / Pipeline Summary */}
           <div className="mt-6">
-            <h4 className="font-mono text-[11px] font-semibold tracking-[0.14em] text-copper uppercase">
-              02 // PINOUT &amp; INTERFACE MAP
+            <h4 className="font-mono text-xs font-semibold tracking-wider text-copper uppercase">
+              02 // Pinout &amp; Interface Map
             </h4>
-            <div className="mt-3 divide-y divide-hairline border border-hairline bg-obsidian">
+            <div className="mt-3 divide-y divide-hairline overflow-hidden rounded-2xl border border-hairline bg-subtle/40">
               {item.pinoutSummary.map((row) => (
-                <div key={row.group} className="p-3.5">
-                  <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                <div key={row.group} className="p-4">
+                  <div className="flex items-center justify-between gap-2 font-mono text-xs">
                     <span className="font-semibold text-silkscreen">{row.group}</span>
                     <span className="text-litho">{row.pins}</span>
                   </div>
-                  <p className="mt-1 font-mono text-[11px] leading-relaxed text-ash">
-                    {row.detail}
-                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-ash">{row.detail}</p>
                 </div>
               ))}
             </div>
@@ -159,18 +147,18 @@ export function SpecDrawer({ item, onClose }: SpecDrawerProps) {
 
           {/* Target Applications */}
           <div className="mt-6">
-            <h4 className="font-mono text-[11px] font-semibold tracking-[0.14em] text-copper uppercase">
-              03 // DEPLOYMENT PROFILES
+            <h4 className="font-mono text-xs font-semibold tracking-wider text-copper uppercase">
+              03 // Deployment Profiles
             </h4>
-            <ul className="mt-3 space-y-2 border border-hairline bg-obsidian p-4">
+            <ul className="mt-3 space-y-2.5 rounded-2xl border border-hairline bg-subtle/40 p-4">
               {item.targetApplications.map((app) => (
                 <li
                   key={app}
-                  className="flex items-start gap-2.5 text-xs leading-relaxed text-silkscreen/90"
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-silkscreen"
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 bg-copper"
+                    className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-copper"
                   />
                   <span>{app}</span>
                 </li>
@@ -180,16 +168,16 @@ export function SpecDrawer({ item, onClose }: SpecDrawerProps) {
         </div>
 
         {/* Sticky Footer Action */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline bg-obsidian px-4 py-4 sm:px-6">
-          <span className="font-mono text-[10px] tracking-[0.1em] text-ash">
-            FULL NDA DATASHEET AVAILABLE ON REQUEST
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline bg-subtle/70 px-5 py-4 sm:px-6">
+          <span className="text-xs text-ash">
+            Full NDA datasheet available on request
           </span>
           <a
             href="#initiate"
             onClick={onClose}
-            className="border border-copper bg-copper px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.12em] text-white transition-all hover:brightness-110"
+            className="rounded-full bg-copper px-5 py-2.5 text-xs font-semibold text-white transition-all hover:brightness-110"
           >
-            REQUEST ACCESS -&gt;
+            Request Access →
           </a>
         </div>
       </aside>

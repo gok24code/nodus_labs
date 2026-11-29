@@ -1,27 +1,33 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { KLAST_CALLOUTS } from "@/lib/data";
-import { CornerMarkers } from "./BrandMark";
+import { BSL01_CALLOUTS } from "@/lib/data";
 
 type VisualizerMode = "model3d" | "schematic";
 type LayerId = "lid" | "die" | "leadframe" | "pcb";
 
-const DATAMATRIX_CELLS = [
-  1, 0, 1, 0, 1, 0, 1,
-  1, 1, 0, 1, 0, 1, 0,
-  1, 0, 1, 1, 0, 0, 1,
-  1, 1, 1, 0, 1, 1, 0,
-  1, 0, 0, 1, 1, 0, 1,
-  1, 1, 0, 1, 0, 1, 0,
-  1, 1, 1, 1, 1, 1, 1,
+const CAMERA_PRESETS = {
+  iso: { pitch: 50, yaw: -28 },
+  top: { pitch: 8, yaw: 0 },
+  side: { pitch: 68, yaw: -14 },
+};
+
+const TECH_PCB_SLICES = [
+  { z: -9, bg: "#0E0F12" },
+  { z: -6.5, bg: "#15161C" },
+  { z: -4, bg: "#27231E" },
+  { z: -2, bg: "#9E8B74" },
+  { z: 0, bg: "#1A1B20" },
 ];
 
-const CAMERA_PRESETS = {
-  iso: { pitch: 55, yaw: -34 },
-  top: { pitch: 6, yaw: 0 },
-  side: { pitch: 74, yaw: -16 },
-};
+const TECH_LID_SLICES = [
+  { z: 0, bg: "#14151A" },
+  { z: 3, bg: "#1D1E24" },
+  { z: 6, bg: "#262830" },
+  { z: 9, bg: "#31333D" },
+  { z: 12, bg: "#3A3D47" },
+  { z: 15, bg: "#2E3039" },
+];
 
 const LAYER_SPECS: Record<
   LayerId,
@@ -29,10 +35,10 @@ const LAYER_SPECS: Record<
 > = {
   lid: {
     code: "L4",
-    name: "MOLDED EPOXY LID",
-    spec: "EMC-9000 MATTE // LASER ETCHED",
+    name: "ANODIZED TITANIUM LID",
+    spec: "BEAD-BLASTED MATTE // LASER ETCHED",
     detail:
-      "Low-stress thermal epoxy encapsulation with chamfered Pin-1 index and flush nickel-copper heat conduction path.",
+      "Low-stress thermal encapsulation with precision chamfered bezel and flush passive heat conduction path.",
   },
   die: {
     code: "L3",
@@ -46,19 +52,16 @@ const LAYER_SPECS: Record<
     name: "ENIG QFN-64 LEADFRAME",
     spec: "0.50 MM PITCH // EXPOSED EPAD",
     detail:
-      "64 brushed-ENIG perimeter contacts with central thermal ground paddle and 25-via solder heat sink array.",
+      "64 brushed-ENIG perimeter contacts with central thermal ground paddle and solder heat sink array.",
   },
   pcb: {
     code: "L1",
     name: "6-LAYER CARRIER PCB",
     spec: "1.60 MM TG170 // 100Ω DIFF",
     detail:
-      "Matte-black HDI substrate with length-matched serpentine LVDS lanes, 0402 decoupling passives, and ground via fence.",
+      "Satin-black HDI substrate with length-matched LVDS lanes, low-noise PDN decoupling, and ground via shield.",
   },
 };
-
-const PCB_EDGE_TEXTURE =
-  "repeating-linear-gradient(to bottom, #15171C 0px, #15171C 1.5px, #B46A34 1.5px, #B46A34 2.4px, #101216 2.4px, #101216 4px)";
 
 export function HeroChipVisualizer() {
   const [mode, setMode] = useState<VisualizerMode>("model3d");
@@ -175,10 +178,10 @@ export function HeroChipVisualizer() {
       }
 
       if (sheenRef.current) {
-        const angle = Math.round(135 + finalYaw * 0.55);
-        const shiftX = Math.round(50 + p.hoverOffsetX * 3.5);
-        const shiftY = Math.round(45 - p.hoverOffsetY * 3.5);
-        sheenRef.current.style.background = `radial-gradient(circle at ${shiftX}% ${shiftY}%, rgba(255,255,255,0.12) 0%, transparent 56%), linear-gradient(${angle}deg, #22262F 0%, #12151B 48%, #090B0F 100%)`;
+        const angle = Math.round(135 + finalYaw * 0.45);
+        const shiftX = Math.round(36 + p.hoverOffsetX * 2.5);
+        const shiftY = Math.round(28 - p.hoverOffsetY * 2.5);
+        sheenRef.current.style.background = `radial-gradient(circle at ${shiftX}% ${shiftY}%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.05) 36%, transparent 64%), linear-gradient(${angle}deg, #33353D 0%, #1F2127 48%, #121318 100%)`;
       }
 
       // Update numeric Euler telemetry every 6 frames (~10Hz) without React re-renders
@@ -198,7 +201,7 @@ export function HeroChipVisualizer() {
   }, [mode]);
 
   const activeCallout =
-    KLAST_CALLOUTS.find((c) => c.id === activeCalloutId) ?? KLAST_CALLOUTS[0];
+    BSL01_CALLOUTS.find((c) => c.id === activeCalloutId) ?? BSL01_CALLOUTS[0];
 
   const handleStageMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
     const p = physicsRef.current;
@@ -294,48 +297,46 @@ export function HeroChipVisualizer() {
   const inspectedLayer = activeLayer ? LAYER_SPECS[activeLayer] : null;
 
   return (
-    <div className="relative border border-hairline bg-carbon">
-      <CornerMarkers />
-
+    <div className="soft-card relative overflow-hidden rounded-3xl">
       {/* Top Instrument Control Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-obsidian/80 px-3.5 py-2.5 sm:px-4">
-        <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.1em] text-ash">
-          <span className="inline-block h-1.5 w-1.5 bg-litho animate-status-blink" />
-          <span className="text-silkscreen font-medium">U1: KLAST-E1</span>
-          <span className="hidden sm:inline text-ash/60">{"// INTERACTIVE 3D"}</span>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-subtle/70 px-4 py-3 sm:px-5">
+        <div className="flex items-center gap-2 font-mono text-xs tracking-[0.06em] text-ash">
+          <span className="inline-block h-2 w-2 rounded-full bg-litho animate-status-blink" />
+          <span className="text-silkscreen font-semibold">U1: BSL-01</span>
+          <span className="hidden sm:inline text-ash/70">· Interactive 3D</span>
         </div>
 
-        {/* Crisp Segmented Toggle */}
+        {/* Soft Segmented Toggle */}
         <div
           role="tablist"
-          aria-label="Klast-E1 die view mode"
-          className="inline-flex border border-hairline bg-obsidian"
+          aria-label="BSL-01 die view mode"
+          className="inline-flex rounded-full border border-hairline bg-carbon p-0.5"
         >
           <button
             type="button"
             role="tab"
             aria-selected={mode === "model3d"}
             onClick={() => setMode("model3d")}
-            className={`px-2.5 py-1.5 font-mono text-[10px] sm:text-[11px] tracking-[0.08em] transition-colors ${
+            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
               mode === "model3d"
-                ? "bg-copper text-white font-semibold"
+                ? "bg-silkscreen text-obsidian"
                 : "text-ash hover:text-silkscreen"
             }`}
           >
-            3D MODEL
+            3D Model
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={mode === "schematic"}
             onClick={() => setMode("schematic")}
-            className={`border-l border-hairline px-2.5 py-1.5 font-mono text-[10px] sm:text-[11px] tracking-[0.08em] transition-colors ${
+            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
               mode === "schematic"
-                ? "bg-copper text-white font-semibold"
+                ? "bg-silkscreen text-obsidian"
                 : "text-ash hover:text-silkscreen"
             }`}
           >
-            SCHEMATIC / PINOUT
+            Schematic &amp; Pinout
           </button>
         </div>
       </div>
@@ -350,10 +351,10 @@ export function HeroChipVisualizer() {
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
-            className={`chip-stage-glow relative h-[350px] sm:h-[400px] w-full overflow-hidden select-none touch-none ${
+            className={`chip-stage-glow relative h-[360px] sm:h-[410px] w-full overflow-hidden select-none touch-none ${
               isDragging ? "cursor-grabbing" : "cursor-grab"
             }`}
-            aria-label="Interactive 3D hardware model of Klast-E1 silicon package. Move cursor to tilt, drag to rotate 360 degrees, or click to fire a live inference pulse."
+            aria-label="Interactive 3D hardware model of Basaltium BSL-01 silicon package. Move cursor to tilt, drag to rotate 360 degrees, or click to fire a live inference pulse."
           >
             {/* Top CAD HUD Telemetry Overlay */}
             <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-center justify-between font-mono text-[9.5px] tracking-[0.1em] text-ash">
@@ -401,258 +402,150 @@ export function HeroChipVisualizer() {
                     transform: `rotateX(${CAMERA_PRESETS.iso.pitch}deg) rotateZ(${CAMERA_PRESETS.iso.yaw}deg)`,
                   }}
                 >
-                  {/* Soft Architectural Cast Shadow Plane */}
+                  {/* Soft Diffused Studio Cast Shadow */}
                   <div
-                    className="pointer-events-none absolute inset-[6px]"
+                    className="pointer-events-none absolute -inset-[6px] rounded-[42px]"
                     style={{
                       transform: `translateZ(${shadowZ}px)`,
                       background: "var(--cad-stage-shadow)",
-                      filter: "blur(18px)",
-                      transition: "transform 520ms cubic-bezier(0.22, 1, 0.36, 1)",
+                      filter: "blur(26px)",
+                      transition: "transform 720ms cubic-bezier(0.16, 1, 0.3, 1)",
                     }}
                   />
 
-                  {/* Live Inference Shockwave Ring (Fires on Click or PULSE Button) */}
+                  {/* Smooth Rounded Live Inference Pulse Ring */}
                   {pulseActive && (
                     <div
                       key={pulseCount}
-                      className="animate-inference-ripple pointer-events-none absolute left-[44px] top-[44px] h-[160px] w-[160px] border-2 border-litho"
+                      className="animate-inference-ripple pointer-events-none absolute left-[42px] top-[42px] h-[164px] w-[164px] rounded-[30px] border-2 border-litho"
                     />
                   )}
 
                   {/* ========================================================== */}
-                  {/* LAYER 1: 6-LAYER MATTE-BLACK ENIG CARRIER PCB (12px thick) */}
+                  {/* LAYER 1: SMOOTH CNC-ROUNDED 6-LAYER SATIN CARRIER PCB      */}
                   {/* ========================================================== */}
                   <div
                     className="chip-3d-layer absolute inset-0"
                     style={{
                       transform: `translateZ(${pcbZ}px)`,
-                      transition: "transform 520ms cubic-bezier(0.22, 1, 0.36, 1)",
+                      transition: "transform 720ms cubic-bezier(0.16, 1, 0.3, 1)",
                     }}
                   >
+                    {TECH_PCB_SLICES.map((slice) => (
+                      <div
+                        key={`tpcb-${slice.z}`}
+                        className="absolute inset-0 rounded-[34px]"
+                        style={{
+                          transform: `translateZ(${slice.z}px)`,
+                          background: slice.bg,
+                        }}
+                      />
+                    ))}
+
                     <div
-                      className={`absolute inset-0 border bg-[#0B0C0F] transition-colors ${
+                      className={`absolute inset-0 overflow-hidden rounded-[34px] border transition-colors ${
                         exploded && activeLayer === "pcb"
                           ? "border-copper"
-                          : "border-[#2C313B]"
+                          : "border-white/14"
                       }`}
+                      style={{
+                        transform: "translateZ(1px)",
+                        background:
+                          "radial-gradient(circle at 30% 25%, rgba(255,255,255,0.08) 0%, transparent 58%), linear-gradient(145deg, #212329 0%, #15161B 58%, #0E0F13 100%)",
+                        boxShadow: "inset 0 1px 1px rgba(255,255,255,0.14)",
+                      }}
                     >
                       <svg viewBox="0 0 248 248" className="h-full w-full" aria-hidden="true">
-                        <defs>
-                          <pattern
-                            id="pcb3d-hatch"
-                            width="6"
-                            height="6"
-                            patternUnits="userSpaceOnUse"
-                            patternTransform="rotate(45)"
-                          >
-                            <line x1="0" y1="0" x2="0" y2="6" stroke="#14171D" strokeWidth="1" />
-                          </pattern>
-                        </defs>
-                        <rect width="248" height="248" fill="#0B0C0F" />
-                        <rect x="6" y="6" width="236" height="236" fill="url(#pcb3d-hatch)" opacity="0.7" />
-
-                        {/* Copper Pour & Length-Matched Differential Traces */}
-                        <g fill="none" stroke="#1E232C" strokeWidth="1.3">
-                          <path d="M 52 88 H 28 L 18 78 H 6" />
-                          <path d="M 52 102 H 24 L 14 92 H 6" />
-                          <path d="M 52 116 H 6" />
-                          <path d="M 52 132 H 6" />
-                          <path d="M 52 156 H 26 L 14 168 H 6" />
-                          <path d="M 52 170 H 32 L 18 184 H 6" />
-
-                          <path d="M 196 86 H 212 V 78 H 220 V 94 H 228 V 86 H 242" />
-                          <path d="M 196 92 H 208 V 100 H 216 V 84 H 224 V 92 H 242" />
-                          <path d="M 196 122 H 242" />
-                          <path d="M 196 128 H 242" />
-                          <path d="M 196 158 H 214 V 150 H 222 V 166 H 230 V 158 H 242" />
-                          <path d="M 196 164 H 210 V 172 H 218 V 156 H 226 V 164 H 242" />
-
-                          <path d="M 96 52 V 16" />
-                          <path d="M 124 52 V 8" />
-                          <path d="M 152 52 V 16" />
-                          <path d="M 96 196 V 232" />
-                          <path d="M 124 196 V 240" />
-                          <path d="M 152 196 V 232" />
+                        {/* Minimal, Clean Length-Matched Signal Rails */}
+                        <g fill="none" stroke="rgba(255,255,255,0.09)" strokeWidth="1.3" strokeLinecap="round">
+                          <path d="M 52 104 H 28 Q 20 104 16 96" />
+                          <path d="M 52 124 H 12" />
+                          <path d="M 52 144 H 28 Q 20 144 16 152" />
+                          <path d="M 196 104 H 220 Q 228 104 232 96" />
+                          <path d="M 196 124 H 236" />
+                          <path d="M 196 144 H 220 Q 228 144 232 152" />
+                          <path d="M 104 52 V 16" />
+                          <path d="M 124 52 V 12" />
+                          <path d="M 144 52 V 16" />
+                          <path d="M 104 196 V 232" />
+                          <path d="M 124 196 V 236" />
+                          <path d="M 144 196 V 232" />
                         </g>
 
-                        {/* Active Telemetry Traces — Surge brightly during Inference Pulse */}
+                        {/* Calm Active Signal Pulses */}
                         <path
-                          d="M 6 116 H 52"
+                          d="M 12 124 H 52"
                           fill="none"
-                          stroke="#FF5C1A"
+                          stroke="#2997FF"
                           strokeWidth={pulseActive ? "2.4" : "1.5"}
+                          strokeLinecap="round"
                           className="animate-signal-sweep"
                         />
                         <path
-                          d="M 196 122 H 242"
+                          d="M 196 124 H 236"
                           fill="none"
-                          stroke="#1FF0D0"
+                          stroke="#30D158"
                           strokeWidth={pulseActive ? "2.4" : "1.5"}
+                          strokeLinecap="round"
                           className="animate-signal-fast"
                         />
-                        {pulseActive && (
-                          <>
-                            <path
-                              d="M 196 86 H 212 V 78 H 220 V 94 H 228 V 86 H 242"
-                              fill="none"
-                              stroke="#1FF0D0"
-                              strokeWidth="1.8"
-                            />
-                            <path
-                              d="M 52 132 H 6"
-                              fill="none"
-                              stroke="#FF5C1A"
-                              strokeWidth="1.8"
-                            />
-                          </>
-                        )}
 
-                        {/* Ground Stitching Via Fence */}
-                        <g fill="#07080A" stroke="#474E5B" strokeWidth="0.9">
-                          {[20, 42, 64, 184, 206, 228].map((x) => (
-                            <React.Fragment key={`v-${x}`}>
-                              <circle cx={x} cy="16" r="2.2" />
-                              <circle cx={x} cy="232" r="2.2" />
-                            </React.Fragment>
-                          ))}
-                          {[42, 64, 184, 206].map((y) => (
-                            <React.Fragment key={`vy-${y}`}>
-                              <circle cx="16" cy={y} r="2.2" />
-                              <circle cx="232" cy={y} r="2.2" />
-                            </React.Fragment>
-                          ))}
-                        </g>
-
-                        {/* Gold Optical Fiducials */}
-                        <circle cx="38" cy="38" r="5" fill="#07080A" stroke="#282C34" strokeWidth="0.8" />
-                        <circle cx="38" cy="38" r="2.2" fill="#D98B48" />
-                        <circle cx="210" cy="210" r="5" fill="#07080A" stroke="#282C34" strokeWidth="0.8" />
-                        <circle cx="210" cy="210" r="2.2" fill="#D98B48" />
-
-                        {/* Silkscreen Courtyard & Pin-1 Marker */}
-                        <g stroke="#596170" strokeWidth="0.9" fill="none">
-                          <path d="M 46 60 V 46 H 60" />
-                          <path d="M 188 46 H 202 V 60" />
-                          <path d="M 46 188 V 202 H 60" />
-                          <path d="M 188 202 H 202 V 188" />
-                        </g>
-                        <polygon points="44,40 52,40 44,48" fill="#FF5C1A" />
-                        <text
-                          x="56"
-                          y="41"
-                          fill="#8E95A0"
-                          fontFamily="var(--font-jetbrains-mono), monospace"
-                          fontSize="6.5"
-                          letterSpacing="0.8"
-                        >
-                          U1 // PIN 1
-                        </text>
-                        <text
-                          x="16"
-                          y="222"
-                          fill="#68707E"
-                          fontFamily="var(--font-jetbrains-mono), monospace"
-                          fontSize="5.6"
-                          letterSpacing="0.7"
-                        >
-                          NL-CARRIER-6L // ENIG
-                        </text>
-                      </svg>
-
-                      {/* 3D Extruded 0402 SMD Decoupling Capacitors */}
-                      {[
-                        { left: 86, top: 24 },
-                        { left: 144, top: 24 },
-                        { left: 86, top: 214 },
-                        { left: 144, top: 214 },
-                      ].map((cap, idx) => (
-                        <div
-                          key={`smd-${idx}`}
-                          className="absolute h-[8px] w-[18px]"
-                          style={{
-                            left: `${cap.left}px`,
-                            top: `${cap.top}px`,
-                            transform: "translateZ(3px)",
-                            background:
-                              "linear-gradient(90deg, #9AA1AF 0%, #9AA1AF 22%, #3A2C22 22%, #3A2C22 78%, #9AA1AF 78%, #9AA1AF 100%)",
-                            boxShadow: "0 2px 3px rgba(0,0,0,0.8)",
-                          }}
+                        {/* Subtle Satin Gold Alignment Fiducials */}
+                        <circle cx="28" cy="28" r="3" fill="#0B0C0F" stroke="#C9B49A" strokeWidth="1.1" />
+                        <circle cx="220" cy="220" r="3" fill="#0B0C0F" stroke="#C9B49A" strokeWidth="1.1" />
+                        <rect
+                          x="44"
+                          y="44"
+                          width="160"
+                          height="160"
+                          rx="26"
+                          fill="none"
+                          stroke="rgba(201,180,154,0.22)"
+                          strokeWidth="0.9"
                         />
-                      ))}
+                      </svg>
                     </div>
-
-                    {/* PCB Bottom Face */}
-                    <div
-                      className="absolute inset-0 bg-[#07080A] border border-[#1E2128]"
-                      style={{ transform: "translateZ(-12px)" }}
-                    />
-
-                    {/* PCB 4 Vertical Extruded Side Walls */}
-                    <div
-                      className="absolute left-0 top-full h-[12px] w-full origin-top border-x border-[#262A33]"
-                      style={{ transform: "rotateX(-90deg)", background: PCB_EDGE_TEXTURE }}
-                    />
-                    <div
-                      className="absolute left-0 bottom-full h-[12px] w-full origin-bottom border-x border-[#262A33]"
-                      style={{ transform: "rotateX(90deg)", background: PCB_EDGE_TEXTURE }}
-                    />
-                    <div
-                      className="absolute top-0 left-full h-full w-[12px] origin-left border-y border-[#262A33]"
-                      style={{
-                        transform: "rotateY(90deg)",
-                        background:
-                          "repeating-linear-gradient(to right, #15171C 0px, #15171C 1.5px, #B46A34 1.5px, #B46A34 2.4px, #101216 2.4px, #101216 4px)",
-                      }}
-                    />
-                    <div
-                      className="absolute top-0 right-full h-full w-[12px] origin-right border-y border-[#262A33]"
-                      style={{
-                        transform: "rotateY(-90deg)",
-                        background:
-                          "repeating-linear-gradient(to right, #15171C 0px, #15171C 1.5px, #B46A34 1.5px, #B46A34 2.4px, #101216 2.4px, #101216 4px)",
-                      }}
-                    />
                   </div>
 
                   {/* ========================================================== */}
-                  {/* LAYER 2: QFN-64 BRUSHED-ENIG LEADFRAME & THERMAL PAD       */}
+                  {/* LAYER 2: REFINED BRUSHED-GOLD QFN-64 LEADFRAME RING        */}
                   {/* ========================================================== */}
                   <div
-                    className="chip-3d-layer pointer-events-none absolute left-[47px] top-[47px] h-[154px] w-[154px]"
+                    className="chip-3d-layer pointer-events-none absolute left-[46px] top-[46px] h-[156px] w-[156px]"
                     style={{
                       transform: `translateZ(${leadframeZ}px)`,
-                      transition: "transform 520ms cubic-bezier(0.22, 1, 0.36, 1)",
+                      transition: "transform 720ms cubic-bezier(0.16, 1, 0.3, 1)",
                     }}
                   >
-                    <svg viewBox="0 0 154 154" className="h-full w-full" aria-hidden="true">
+                    <svg viewBox="0 0 156 156" className="h-full w-full" aria-hidden="true">
                       <defs>
                         <linearGradient id="lead-gold" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0%" stopColor="#F0B56C" />
-                          <stop offset="50%" stopColor="#C9823C" />
-                          <stop offset="100%" stopColor="#7C4C22" />
+                          <stop offset="0%" stopColor="#F0E1CC" />
+                          <stop offset="50%" stopColor="#C4A987" />
+                          <stop offset="100%" stopColor="#7C6850" />
                         </linearGradient>
                       </defs>
                       <rect
-                        x="36"
-                        y="36"
-                        width="82"
-                        height="82"
-                        fill="#1E1712"
+                        x="34"
+                        y="34"
+                        width="88"
+                        height="88"
+                        rx="16"
+                        fill="#18191E"
                         stroke={
-                          exploded && activeLayer === "leadframe" ? "#FF5C1A" : "#C9823C"
+                          exploded && activeLayer === "leadframe" ? "#2997FF" : "url(#lead-gold)"
                         }
-                        strokeWidth={exploded && activeLayer === "leadframe" ? "1.6" : "1"}
-                        opacity={exploded ? 0.95 : 0.2}
+                        strokeWidth={exploded && activeLayer === "leadframe" ? "1.6" : "1.1"}
+                        opacity={exploded ? 0.95 : 0.25}
                       />
-                      {Array.from({ length: 14 }, (_, i) => {
-                        const pos = 18 + i * 9;
+                      {Array.from({ length: 12 }, (_, i) => {
+                        const pos = 28 + i * 9.1;
                         return (
                           <React.Fragment key={`lf-${i}`}>
-                            <rect x={pos - 2.2} y="0" width="4.4" height="12" fill="url(#lead-gold)" />
-                            <rect x={pos - 2.2} y="142" width="4.4" height="12" fill="url(#lead-gold)" />
-                            <rect x="0" y={pos - 2.2} width="12" height="4.4" fill="url(#lead-gold)" />
-                            <rect x="142" y={pos - 2.2} width="12" height="4.4" fill="url(#lead-gold)" />
+                            <rect x={pos - 2} y="2" width="4" height="10" rx="1.4" fill="url(#lead-gold)" />
+                            <rect x={pos - 2} y="144" width="4" height="10" rx="1.4" fill="url(#lead-gold)" />
+                            <rect x="2" y={pos - 2} width="10" height="4" rx="1.4" fill="url(#lead-gold)" />
+                            <rect x="144" y={pos - 2} width="10" height="4" rx="1.4" fill="url(#lead-gold)" />
                           </React.Fragment>
                         );
                       })}
@@ -660,236 +553,136 @@ export function HeroChipVisualizer() {
                   </div>
 
                   {/* ========================================================== */}
-                  {/* LAYER 3: INTERNAL HARDWIRED SILICON DIE RETICLE            */}
+                  {/* LAYER 3: SERENE IRIDESCENT HARDWIRED SILICON DIE           */}
                   {/* ========================================================== */}
                   <div
-                    className="chip-3d-layer pointer-events-none absolute left-[68px] top-[68px] h-[112px] w-[112px]"
+                    className="chip-3d-layer pointer-events-none absolute left-[62px] top-[62px] h-[124px] w-[124px]"
                     style={{
                       transform: `translateZ(${dieZ}px)`,
                       opacity: exploded ? 1 : 0,
                       transition:
-                        "transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease",
+                        "transform 720ms cubic-bezier(0.16, 1, 0.3, 1), opacity 380ms ease",
                     }}
                   >
                     <div
-                      className={`absolute inset-0 border bg-[#0D131A] transition-colors ${
+                      className="absolute inset-0 rounded-[20px] bg-[#162030]"
+                      style={{ transform: "translateZ(-3px)" }}
+                    />
+                    <div
+                      className={`absolute inset-0 overflow-hidden rounded-[20px] border p-3 transition-colors ${
                         pulseActive || (exploded && activeLayer === "die")
-                          ? "border-litho"
-                          : "border-[#1FF0D0]/60"
+                          ? "border-litho shadow-[0_0_32px_rgba(48,209,88,0.28)]"
+                          : "border-white/25 shadow-[0_0_28px_rgba(41,151,255,0.22)]"
                       }`}
+                      style={{
+                        background:
+                          "radial-gradient(circle at 30% 25%, rgba(41,151,255,0.36) 0%, rgba(16,24,38,0.95) 56%, #161518 100%)",
+                      }}
                     >
-                      <svg viewBox="0 0 112 112" className="h-full w-full" aria-hidden="true">
-                        <rect width="112" height="112" fill="#0A0F16" />
-                        <rect x="4" y="4" width="104" height="104" fill="none" stroke="#2A3648" strokeWidth="0.8" />
-                        {[0, 1].map((qr) =>
-                          [0, 1].map((qc) => (
-                            <g key={`d3-${qr}-${qc}`}>
-                              <rect
-                                x={10 + qc * 48}
-                                y={10 + qr * 36}
-                                width="44"
-                                height="32"
-                                fill="#131922"
-                                stroke={pulseActive ? "#1FF0D0" : "#FF5C1A"}
-                                strokeWidth="0.8"
-                              />
-                              {Array.from({ length: 12 }, (_, ci) => (
-                                <rect
-                                  key={`dc-${ci}`}
-                                  x={13 + qc * 48 + (ci % 4) * 10}
-                                  y={13 + qr * 36 + Math.floor(ci / 4) * 9}
-                                  width="7.5"
-                                  height="6.5"
-                                  fill={
-                                    pulseActive
-                                      ? "#1FF0D0"
-                                      : (ci + qr) % 3 === 0
-                                        ? "#3B1A0B"
-                                        : "#0A0E15"
-                                  }
-                                  opacity={pulseActive ? 0.72 : 1}
-                                  stroke={(ci + qc) % 2 === 0 ? "#FF5C1A" : "#1FF0D0"}
-                                  strokeWidth="0.6"
-                                />
-                              ))}
-                            </g>
-                          ))
-                        )}
-                        <rect x="10" y="84" width="92" height="18" fill="#180D10" stroke="#FF4554" strokeWidth="0.7" strokeDasharray="2 2" />
-                        <text x="56" y="95.5" textAnchor="middle" fill="#FF4554" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6" fontWeight="600">
-                          0 MB EXT VRAM
-                        </text>
-                      </svg>
+                      <div className="grid h-full w-full grid-cols-2 gap-1.5">
+                        {[0, 1, 2, 3].map((q) => (
+                          <div
+                            key={`tq-${q}`}
+                            className="rounded-[10px] border border-white/15 transition-colors"
+                            style={{
+                              background: pulseActive
+                                ? "linear-gradient(135deg, rgba(48,209,88,0.35) 0%, rgba(255,255,255,0.06) 100%)"
+                                : q % 2 === 0
+                                  ? "linear-gradient(135deg, rgba(41,151,255,0.28) 0%, rgba(255,255,255,0.04) 100%)"
+                                  : "linear-gradient(135deg, rgba(201,180,154,0.22) 0%, rgba(255,255,255,0.03) 100%)",
+                            }}
+                          />
+                        ))}
+                      </div>
+                      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                        <div className="rounded-full border border-white/20 bg-black/60 px-2.5 py-0.5 font-mono text-[8px] font-medium tracking-[0.1em] text-white backdrop-blur-md">
+                          0 MB VRAM
+                        </div>
+                      </div>
                     </div>
-                    <div
-                      className="absolute left-0 top-full h-[4px] w-full origin-top bg-[#2A384A]"
-                      style={{ transform: "rotateX(-90deg)" }}
-                    />
-                    <div
-                      className="absolute top-0 left-full h-full w-[4px] origin-left bg-[#1D2836]"
-                      style={{ transform: "rotateY(90deg)" }}
-                    />
                   </div>
 
                   {/* ========================================================== */}
-                  {/* LAYER 4: 3D EXTRUDED MATTE-EPOXY IC PACKAGE BODY (15px)    */}
+                  {/* LAYER 4: SEAMLESS CNC-ROUNDED TITANIUM MONOLITH LID        */}
                   {/* ========================================================== */}
                   <div
-                    className="chip-3d-layer pointer-events-none absolute left-[54px] top-[54px] h-[140px] w-[140px]"
+                    className="chip-3d-layer pointer-events-none absolute left-[49px] top-[49px] h-[150px] w-[150px]"
                     style={{
                       transform: `translateZ(${lidZ}px)`,
-                      transition: "transform 520ms cubic-bezier(0.22, 1, 0.36, 1)",
+                      transition: "transform 780ms cubic-bezier(0.16, 1, 0.3, 1)",
                     }}
                   >
-                    {/* Package 4 Vertical Epoxy Side Walls */}
-                    <div
-                      className="absolute left-0 top-full h-[15px] w-full origin-top border-x border-[#262B36]"
-                      style={{
-                        transform: "rotateX(-90deg)",
-                        background: "linear-gradient(180deg, #1E222B 0%, #0D0F14 100%)",
-                      }}
-                    />
-                    <div
-                      className="absolute left-0 bottom-full h-[15px] w-full origin-bottom border-x border-[#262B36]"
-                      style={{
-                        transform: "rotateX(90deg)",
-                        background: "linear-gradient(0deg, #252A35 0%, #101319 100%)",
-                      }}
-                    />
-                    <div
-                      className="absolute top-0 left-full h-full w-[15px] origin-left border-y border-[#262B36]"
-                      style={{
-                        transform: "rotateY(90deg)",
-                        background: "linear-gradient(90deg, #161920 0%, #0A0B0F 100%)",
-                      }}
-                    />
-                    <div
-                      className="absolute top-0 right-full h-full w-[15px] origin-right border-y border-[#262B36]"
-                      style={{
-                        transform: "rotateY(-90deg)",
-                        background: "linear-gradient(270deg, #222731 0%, #0F1218 100%)",
-                      }}
-                    />
+                    {TECH_LID_SLICES.map((slice) => (
+                      <div
+                        key={`tlid-${slice.z}`}
+                        className="absolute inset-0 rounded-[26px]"
+                        style={{
+                          transform: `translateZ(${slice.z}px)`,
+                          background: slice.bg,
+                        }}
+                      />
+                    ))}
 
-                    {/* Package Top Molded Epoxy Surface with Live Dynamic Specular Sheen */}
                     <div
                       ref={sheenRef}
-                      className={`absolute inset-0 border transition-colors ${
+                      className={`absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-[26px] border transition-colors ${
                         pulseActive
-                          ? "border-litho"
+                          ? "border-litho shadow-[0_0_28px_rgba(48,209,88,0.3)]"
                           : exploded && activeLayer === "lid"
-                            ? "border-copper"
-                            : "border-[#383F4E]"
+                            ? "border-copper shadow-[0_0_24px_rgba(41,151,255,0.26)]"
+                            : "border-white/22"
                       }`}
                       style={{
-                        transform: "translateZ(15px)",
+                        transform: "translateZ(17px)",
                         background:
-                          "linear-gradient(135deg, #22262F 0%, #12151B 48%, #090B0F 100%)",
+                          "radial-gradient(circle at 34% 26%, rgba(255,255,255,0.22) 0%, transparent 62%), linear-gradient(135deg, #33353D 0%, #1F2127 48%, #121318 100%)",
+                        boxShadow:
+                          "inset 0 1px 1.5px rgba(255,255,255,0.3), inset 0 -1.5px 3px rgba(0,0,0,0.65)",
                       }}
                     >
-                      <svg viewBox="0 0 140 140" className="h-full w-full" aria-hidden="true">
-                        <polygon
-                          points="15,5 135,5 135,135 5,135 5,15"
-                          fill="none"
-                          stroke={pulseActive ? "#1FF0D0" : "#262B36"}
-                          strokeWidth="0.9"
+                      <div
+                        aria-hidden="true"
+                        className="animate-studio-sheen pointer-events-none absolute inset-y-0 left-0 w-16"
+                        style={{
+                          background:
+                            "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.14) 50%, transparent 100%)",
+                        }}
+                      />
+                      <div className="pointer-events-none absolute inset-[10px] rounded-[18px] border border-white/10" />
+
+                      <svg
+                        viewBox="0 0 64 64"
+                        className="h-7 w-7 opacity-90"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M14 50V14L25 25"
+                          stroke="#F5F5F7"
+                          strokeWidth="4.8"
+                          strokeLinecap="butt"
+                          strokeLinejoin="miter"
                         />
-                        <line x1="0" y1="13" x2="13" y2="0" stroke="#FF5C1A" strokeWidth="2.4" />
-                        <circle cx="17" cy="17" r="3.4" fill="#08090B" stroke="#393F4A" strokeWidth="0.8" />
-                        <circle cx="17" cy="17" r="1.4" fill={pulseActive ? "#1FF0D0" : "#FF5C1A"} />
-
-                        {/* Laser-Etched Nodus Silicon Node Mark */}
-                        <g transform="translate(15 36) scale(0.42)" opacity={pulseActive ? 1 : 0.82}>
-                          <path
-                            d="M14 50V14L25 25"
-                            stroke="#E2E8F0"
-                            strokeWidth="5.5"
-                            strokeLinecap="butt"
-                            strokeLinejoin="miter"
-                            fill="none"
-                          />
-                          <path
-                            d="M50 14V50L39 39"
-                            stroke="#E2E8F0"
-                            strokeWidth="5.5"
-                            strokeLinecap="butt"
-                            strokeLinejoin="miter"
-                            fill="none"
-                          />
-                          <circle cx="32" cy="32" r="5" fill={pulseActive ? "#1FF0D0" : "#FF5C1A"} />
-                        </g>
-
-                        <text
-                          x="48"
-                          y="49"
-                          fill="#F1F5F9"
-                          fontFamily="var(--font-jetbrains-mono), monospace"
-                          fontSize="9.2"
-                          fontWeight="600"
-                          letterSpacing="1.2"
-                        >
-                          NODUS
-                        </text>
-                        <text
-                          x="48"
-                          y="61"
-                          fill="#A3AAB7"
-                          fontFamily="var(--font-jetbrains-mono), monospace"
-                          fontSize="7.5"
-                          letterSpacing="0.9"
-                        >
-                          KL1-E01 // REV 1.0
-                        </text>
-
-                        <line x1="15" y1="74" x2="125" y2="74" stroke="#22262E" strokeWidth="0.8" />
-
-                        <text
-                          x="15"
-                          y="89"
-                          fill="#8E97A8"
-                          fontFamily="var(--font-jetbrains-mono), monospace"
-                          fontSize="6.3"
-                          letterSpacing="0.8"
-                        >
-                          HARDWIRED EDGE AI
-                        </text>
-                        <text
-                          x="15"
-                          y="100"
-                          fill={pulseActive ? "#1FF0D0" : "#8E97A8"}
-                          fontFamily="var(--font-jetbrains-mono), monospace"
-                          fontSize="6.3"
-                          letterSpacing="0.8"
-                        >
-                          0MB VRAM // 28LP
-                        </text>
-                        <text
-                          x="15"
-                          y="116"
-                          fill="#636C7D"
-                          fontFamily="var(--font-jetbrains-mono), monospace"
-                          fontSize="5.8"
-                          letterSpacing="0.7"
-                        >
-                          LOT 2648A-NL
-                        </text>
-
-                        <g transform="translate(99 98)" opacity="0.68">
-                          {DATAMATRIX_CELLS.map((bit, idx) => {
-                            if (!bit) return null;
-                            return (
-                              <rect
-                                key={`dm-${idx}`}
-                                x={(idx % 7) * 3.5}
-                                y={Math.floor(idx / 7) * 3.5}
-                                width="2.8"
-                                height="2.8"
-                                fill="#A3AAB7"
-                              />
-                            );
-                          })}
-                        </g>
+                        <path
+                          d="M50 14V50L39 39"
+                          stroke="#F5F5F7"
+                          strokeWidth="4.8"
+                          strokeLinecap="butt"
+                          strokeLinejoin="miter"
+                        />
+                        <circle cx="32" cy="32" r="4.6" fill={pulseActive ? "#30D158" : "#C9B49A"} />
                       </svg>
+
+                      <span className="mt-3 font-display text-[13px] font-semibold tracking-[0.2em] text-[#F5F5F7]">
+                        BASALTIUM
+                      </span>
+                      <span
+                        className={`mt-1 font-mono text-[9.5px] font-medium tracking-[0.2em] transition-colors ${
+                          pulseActive ? "text-litho" : "text-[#C9B49A]"
+                        }`}
+                      >
+                        BSL-01
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -898,13 +691,13 @@ export function HeroChipVisualizer() {
 
             {/* Bottom Interactive CAD Controls HUD */}
             <div className="absolute inset-x-3 bottom-3 z-20 flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex border border-hairline bg-carbon/95">
+              <div className="inline-flex overflow-hidden rounded-full border border-hairline bg-carbon/95 shadow-xs">
                 {(["iso", "top", "side"] as const).map((preset, idx) => (
                   <button
                     key={preset}
                     type="button"
                     onClick={() => applyPreset(preset)}
-                    className={`px-2 py-1.5 font-mono text-[9.5px] tracking-[0.08em] text-ash uppercase transition-colors hover:text-silkscreen ${
+                    className={`px-2.5 py-1.5 font-mono text-[10px] tracking-[0.06em] text-ash uppercase transition-colors hover:text-silkscreen ${
                       idx > 0 ? "border-l border-hairline" : ""
                     }`}
                   >
@@ -915,7 +708,7 @@ export function HeroChipVisualizer() {
                   type="button"
                   onClick={() => setAutoOrbit((prev) => !prev)}
                   aria-pressed={autoOrbit}
-                  className={`border-l border-hairline px-2 py-1.5 font-mono text-[9.5px] tracking-[0.08em] uppercase transition-colors ${
+                  className={`border-l border-hairline px-2.5 py-1.5 font-mono text-[10px] tracking-[0.06em] uppercase transition-colors ${
                     autoOrbit ? "text-litho font-semibold" : "text-ash hover:text-silkscreen"
                   }`}
                 >
@@ -927,7 +720,7 @@ export function HeroChipVisualizer() {
                 <button
                   type="button"
                   onClick={fireInferencePulse}
-                  className="border border-litho/60 bg-carbon/95 px-2.5 py-1.5 font-mono text-[9.5px] font-semibold tracking-[0.08em] text-litho transition-colors hover:bg-litho hover:text-obsidian"
+                  className="rounded-full border border-litho/60 bg-carbon/95 px-3 py-1.5 font-mono text-[10px] font-semibold tracking-[0.06em] text-litho transition-colors hover:bg-litho hover:text-obsidian"
                 >
                   PULSE
                 </button>
@@ -935,7 +728,7 @@ export function HeroChipVisualizer() {
                   type="button"
                   onClick={handleToggleExplode}
                   aria-pressed={exploded}
-                  className={`border px-2.5 py-1.5 font-mono text-[9.5px] font-semibold tracking-[0.08em] transition-colors ${
+                  className={`rounded-full border px-3 py-1.5 font-mono text-[10px] font-semibold tracking-[0.06em] transition-colors ${
                     exploded
                       ? "border-copper bg-copper text-white"
                       : "border-copper bg-carbon/95 text-copper hover:bg-copper hover:text-white"
@@ -947,12 +740,12 @@ export function HeroChipVisualizer() {
             </div>
           </div>
         ) : (
-          <div className="h-[350px] sm:h-[400px] w-full p-3 sm:p-4">
+          <div className="h-[360px] sm:h-[410px] w-full p-3 sm:p-4">
             <svg
               viewBox="0 0 560 410"
               className="h-full w-full"
               role="img"
-              aria-label="Klast-E1 silicon die floorplan reticle with interactive bond pad ring and hardwired systolic weight array"
+              aria-label="BSL-01 silicon die floorplan reticle with interactive bond pad ring and hardwired systolic weight array"
             >
               <defs>
                 <pattern
@@ -980,18 +773,18 @@ export function HeroChipVisualizer() {
                 x="20"
                 y="25"
                 fill="var(--cad-muted)"
-                fontFamily="var(--font-jetbrains-mono), monospace"
+                fontFamily="var(--font-ibm-plex-mono), monospace"
                 fontSize="7.4"
                 letterSpacing="1.2"
               >
-                FLOORPLAN RETICLE // KL1-E01 (DIE AREA: 18.4 MM²)
+                FLOORPLAN RETICLE // BSL-01 (DIE AREA: 18.4 MM²)
               </text>
               <text
                 x="540"
                 y="25"
                 textAnchor="end"
                 fill="var(--color-litho-ice)"
-                fontFamily="var(--font-jetbrains-mono), monospace"
+                fontFamily="var(--font-ibm-plex-mono), monospace"
                 fontSize="7.4"
                 letterSpacing="1"
               >
@@ -1095,7 +888,7 @@ export function HeroChipVisualizer() {
                   y="81"
                   textAnchor="middle"
                   fill={activeCalloutId === "vcc-rail" ? "var(--cad-ink)" : "var(--cad-muted)"}
-                  fontFamily="var(--font-jetbrains-mono), monospace"
+                  fontFamily="var(--font-ibm-plex-mono), monospace"
                   fontSize="7.2"
                   fontWeight="600"
                   letterSpacing="1"
@@ -1140,7 +933,7 @@ export function HeroChipVisualizer() {
                   y="194"
                   textAnchor="middle"
                   fill={activeCalloutId === "spi-i2c" ? "var(--color-litho-ice)" : "var(--cad-muted)"}
-                  fontFamily="var(--font-jetbrains-mono), monospace"
+                  fontFamily="var(--font-ibm-plex-mono), monospace"
                   fontSize="7"
                   letterSpacing="1"
                   transform="rotate(-90 176 194)"
@@ -1262,7 +1055,7 @@ export function HeroChipVisualizer() {
                   y="194"
                   textAnchor="middle"
                   fill={activeCalloutId === "sub-ms-io" ? "var(--color-litho-ice)" : "var(--cad-muted)"}
-                  fontFamily="var(--font-jetbrains-mono), monospace"
+                  fontFamily="var(--font-ibm-plex-mono), monospace"
                   fontSize="7"
                   letterSpacing="1"
                   transform="rotate(90 384 194)"
@@ -1297,7 +1090,7 @@ export function HeroChipVisualizer() {
                   y="316"
                   textAnchor="middle"
                   fill="var(--color-thermal-red)"
-                  fontFamily="var(--font-jetbrains-mono), monospace"
+                  fontFamily="var(--font-ibm-plex-mono), monospace"
                   fontSize="7.6"
                   fontWeight="600"
                   letterSpacing="0.9"
@@ -1309,7 +1102,7 @@ export function HeroChipVisualizer() {
                   y="326.5"
                   textAnchor="middle"
                   fill="var(--cad-muted)"
-                  fontFamily="var(--font-jetbrains-mono), monospace"
+                  fontFamily="var(--font-ibm-plex-mono), monospace"
                   fontSize="6.5"
                   letterSpacing="0.7"
                 >
@@ -1331,10 +1124,10 @@ export function HeroChipVisualizer() {
                   r="2.4"
                   fill={activeCalloutId === "vcc-rail" ? "var(--color-copper-trace)" : "var(--cad-muted)"}
                 />
-                <text x="20" y="58" fill={activeCalloutId === "vcc-rail" ? "var(--color-copper-trace)" : "var(--cad-ink)"} fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7.8" fontWeight="600">
+                <text x="20" y="58" fill={activeCalloutId === "vcc-rail" ? "var(--color-copper-trace)" : "var(--cad-ink)"} fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.8" fontWeight="600">
                   03 // VCC RAIL
                 </text>
-                <text x="20" y="75" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.5">
+                <text x="20" y="75" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.5">
                   0.8V CORE · &lt;2.5W
                 </text>
               </g>
@@ -1352,10 +1145,10 @@ export function HeroChipVisualizer() {
                   r="2.4"
                   fill={activeCalloutId === "spi-i2c" ? "var(--color-litho-ice)" : "var(--cad-muted)"}
                 />
-                <text x="20" y="194" fill={activeCalloutId === "spi-i2c" ? "var(--color-litho-ice)" : "var(--cad-ink)"} fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7.8" fontWeight="600">
+                <text x="20" y="194" fill={activeCalloutId === "spi-i2c" ? "var(--color-litho-ice)" : "var(--cad-ink)"} fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.8" fontWeight="600">
                   04 // SPI/I2C
                 </text>
-                <text x="20" y="211" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.5">
+                <text x="20" y="211" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.5">
                   PINS 09–16 · CTL
                 </text>
               </g>
@@ -1373,10 +1166,10 @@ export function HeroChipVisualizer() {
                   r="2.4"
                   fill={activeCalloutId === "weight-matrix" ? "var(--color-copper-trace)" : "var(--cad-muted)"}
                 />
-                <text x="540" y="110" textAnchor="end" fill={activeCalloutId === "weight-matrix" ? "var(--color-copper-trace)" : "var(--cad-ink)"} fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7.6" fontWeight="600">
+                <text x="540" y="110" textAnchor="end" fill={activeCalloutId === "weight-matrix" ? "var(--color-copper-trace)" : "var(--cad-ink)"} fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.6" fontWeight="600">
                   01 // WEIGHT MATRIX
                 </text>
-                <text x="540" y="127" textAnchor="end" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.5">
+                <text x="540" y="127" textAnchor="end" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.5">
                   FUSED METAL-LAYER MAC
                 </text>
               </g>
@@ -1394,10 +1187,10 @@ export function HeroChipVisualizer() {
                   r="2.4"
                   fill={activeCalloutId === "sub-ms-io" ? "var(--color-litho-ice)" : "var(--cad-muted)"}
                 />
-                <text x="540" y="234" textAnchor="end" fill={activeCalloutId === "sub-ms-io" ? "var(--color-litho-ice)" : "var(--cad-ink)"} fontFamily="var(--font-jetbrains-mono), monospace" fontSize="7.6" fontWeight="600">
+                <text x="540" y="234" textAnchor="end" fill={activeCalloutId === "sub-ms-io" ? "var(--color-litho-ice)" : "var(--cad-ink)"} fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.6" fontWeight="600">
                   02 // SUB-MS IO
                 </text>
-                <text x="540" y="251" textAnchor="end" fill="var(--cad-muted)" fontFamily="var(--font-jetbrains-mono), monospace" fontSize="6.5">
+                <text x="540" y="251" textAnchor="end" fill="var(--cad-muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="6.5">
                   PINS 25–40 · LVDS
                 </text>
               </g>
@@ -1407,7 +1200,7 @@ export function HeroChipVisualizer() {
                 y="388"
                 textAnchor="middle"
                 fill="var(--cad-faint)"
-                fontFamily="var(--font-jetbrains-mono), monospace"
+                fontFamily="var(--font-ibm-plex-mono), monospace"
                 fontSize="7"
                 letterSpacing="1.1"
               >
@@ -1423,7 +1216,7 @@ export function HeroChipVisualizer() {
         {mode === "schematic" ? (
           <div>
             <div className="grid grid-cols-2 border-b border-hairline sm:grid-cols-4">
-              {KLAST_CALLOUTS.map((callout) => {
+              {BSL01_CALLOUTS.map((callout) => {
                 const isSelected = callout.id === activeCallout.id;
                 return (
                   <button

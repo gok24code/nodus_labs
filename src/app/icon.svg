@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B2C32" />
+      <stop offset="52%" stop-color="#17181D" />
+      <stop offset="100%" stop-color="#0C0D10" />
+    </linearGradient>
+    <linearGradient id="rim" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06" />
+    </linearGradient>
+  </defs>
+
+  <!-- Machined Titanium Squircle Base -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="url(#rim)" stroke-width="1.5" />
+
+  <!-- Nodus Labs Silicon Node Mark (Tuned for crisp legibility at 16px-64px) -->
+  <path
+    d="M18 46V18L26.5 26.5"
+    stroke="#F5F5F7"
+    stroke-width="5.2"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  />
+  <path
+    d="M46 18V46L37.5 37.5"
+    stroke="#F5F5F7"
+    stroke-width="5.2"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  />
+  <circle cx="32" cy="32" r="4.6" fill="#C9B49A" />
+</svg>
