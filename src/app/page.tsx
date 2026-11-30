@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { SpatialBackground } from "@/components/SpatialBackground";
 import { BasaltiumShowcase } from "@/components/BasaltiumShowcase";
+import { WatchFilmButton } from "@/components/WatchFilmButton";
+import { ProductFilmSection } from "@/components/ProductFilmSection";
 import { KeynoteHardwareStage } from "@/components/KeynoteHardwareStage";
 import { BentoHardwareSculpture } from "@/components/BentoHardwareVisuals";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -64,18 +66,19 @@ export default function HomePage() {
                     logic, running in under a millisecond with passive cooling.
                   </p>
 
-                  <div className="mt-9 flex flex-wrap items-center gap-4">
+                  <div className="mt-9 flex flex-wrap items-center gap-3.5">
                     <Link
                       href="#contact"
                       className="inline-flex items-center justify-center rounded-full bg-copper px-6 py-3 text-sm font-medium text-white transition-all hover:brightness-110"
                     >
                       Partner With Us
                     </Link>
+                    <WatchFilmButton />
                     <Link
                       href="/technical"
                       className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-silkscreen transition-colors hover:text-copper"
                     >
-                      <span>View technical details</span>
+                      <span>Technical details</span>
                       <span aria-hidden="true">→</span>
                     </Link>
                   </div>
@@ -115,6 +118,11 @@ export default function HomePage() {
 
           {/* DARK PRO STUDIO STAGE — Scroll-Choreographed 3D Hardware & Comparison */}
           <KeynoteHardwareStage />
+
+          {/* PRODUCT FILM — Widescreen 16:9 YouTube Showcase */}
+          <ScrollReveal>
+            <ProductFilmSection />
+          </ScrollReveal>
 
           {/* VERTICAL CAPABILITIES — Asymmetric Editorial Index (Not a Generic Bento Grid) */}
           <section
