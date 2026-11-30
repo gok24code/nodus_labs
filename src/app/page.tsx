@@ -11,6 +11,7 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { PartnerSection } from "@/components/PartnerSection";
 import { Footer } from "@/components/Footer";
 import { APPLICATION_CASES, ECOSYSTEM_PILLARS } from "@/lib/data";
+import { ensureStorageInitialized } from "@/lib/r2-storage";
 
 const KEY_NUMBERS = [
   {
@@ -35,7 +36,9 @@ const KEY_NUMBERS = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  await ensureStorageInitialized({ timeoutMs: 2500 }).catch(() => undefined);
+
   return (
     <div id="top" className="relative min-h-screen bg-obsidian text-silkscreen">
       <SpatialBackground />

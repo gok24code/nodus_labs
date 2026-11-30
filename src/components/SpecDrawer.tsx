@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ARCHITECTURE_WORKLOADS, type HardwareItem } from "@/lib/data";
 import { HardwareFootprintGlyph } from "./CadVisuals";
 
@@ -10,6 +11,12 @@ interface SpecDrawerProps {
 }
 
 export function SpecDrawer({ item, onClose }: SpecDrawerProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     if (!item) return;
 
@@ -29,7 +36,7 @@ export function SpecDrawer({ item, onClose }: SpecDrawerProps) {
     };
   }, [item, onClose]);
 
-  if (!item) return null;
+  if (!item || !mounted) return null;
 
   const statusClasses =
     item.statusTone === "copper"
@@ -41,16 +48,16 @@ export function SpecDrawer({ item, onClose }: SpecDrawerProps) {
   const pdfInlineUrl = `/datasheet/${item.partNumber.toLowerCase()}.pdf`;
   const pdfDownloadUrl = `${pdfInlineUrl}?download=1`;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex justify-end"
+      className="fixed inset-0 z-[100] flex justify-end"
       role="dialog"
       aria-modal="true"
       aria-labelledby="spec-drawer-title"
     >
-      {/* Backdrop Scrim */}
+      {/* Clean Scrim (no full-screen backdrop-blur over WebGL/3D layers) */}
       <div
-        className="fixed inset-0 bg-black/55 backdrop-blur-xs"
+        className="fixed inset-0 bg-black/60"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -58,7 +65,7 @@ export function SpecDrawer({ item, onClose }: SpecDrawerProps) {
       {/* Spacious, Readable Datasheet Sheet */}
       <aside className="relative z-10 flex h-dvh w-full max-w-3xl flex-col border-l border-hairline bg-obsidian text-silkscreen shadow-2xl">
         {/* Sticky Top Document Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-hairline bg-carbon/95 px-4 py-3.5 backdrop-blur-md sm:px-7 sm:py-4">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-hairline bg-carbon px-4 py-3.5 sm:px-7 sm:py-4">
           <div className="flex min-w-0 items-center gap-2 font-mono text-xs sm:text-[13px]">
             <span className="rounded-md bg-copper/12 px-2 py-0.5 font-semibold text-copper">
               {item.partNumber}
@@ -347,7 +354,7 @@ export function SpecDrawer({ item, onClose }: SpecDrawerProps) {
         </div>
 
         {/* Sticky Footer Action Bar */}
-        <div className="flex flex-col gap-3 border-t border-hairline bg-carbon/95 px-4 py-3.5 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-4">
+        <div className="flex flex-col gap-3 border-t border-hairline bg-carbon px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-4">
           <span className="text-xs text-ash">
             Full NDA characterization package &amp; FPGA kit available on request.
           </span>
@@ -369,6 +376,7 @@ export function SpecDrawer({ item, onClose }: SpecDrawerProps) {
           </div>
         </div>
       </aside>
-    </div>
+    </div>,
+    document.body
   );
 }

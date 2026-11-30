@@ -48,6 +48,12 @@ export function Footer() {
               Join Us
             </Link>
             <Link
+              href="/contributors"
+              className="py-1 transition-colors hover:text-silkscreen"
+            >
+              Contributors
+            </Link>
+            <Link
               href="/#contact"
               className="py-1 font-medium text-copper transition-opacity hover:opacity-80"
             >

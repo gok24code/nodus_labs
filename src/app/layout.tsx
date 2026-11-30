@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter } from "next/font/google";
 import { WebMcpProvider } from "@/components/WebMcpProvider";
+import { TrafficTracker } from "@/components/TrafficTracker";
 import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -182,6 +183,7 @@ export default function RootLayout({
       </head>
       <body className="bg-obsidian text-silkscreen font-sans antialiased selection:bg-copper/15 selection:text-silkscreen">
         <WebMcpProvider />
+        <TrafficTracker />
         {children}
       </body>
     </html>

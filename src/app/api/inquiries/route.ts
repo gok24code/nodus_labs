@@ -7,6 +7,8 @@ import {
   validateInquiryInput,
 } from "@/lib/webhooks";
 
+export const runtime = "nodejs";
+
 export async function GET() {
   return NextResponse.json({
     service: "Nodus Labs Partner & Investor Inquiry API",
@@ -38,5 +40,33 @@ export async function POST(request: Request) {
   }
 
   const receipt = await dispatchInquiryWebhook(validation.data);
+
+  if (
+    receipt.delivery.mode === "delivery_failed" ||
+    receipt.delivery.mode === "logged_local"
+  ) {
+    const status =
+      receipt.delivery.emailConfigured || receipt.delivery.webhookConfigured
+        ? 502
+        : 503;
+
+    console.error("[API /api/inquiries] Delivery failed:", {
+      dispatchId: receipt.dispatchId,
+      delivery: receipt.delivery,
+    });
+
+    return NextResponse.json(
+      {
+        error:
+          status === 503
+            ? "Inquiry email delivery is not configured on the server yet. Please try again later."
+            : "We could not deliver your inquiry right now. Please try again in a moment.",
+        dispatchId: receipt.dispatchId,
+        delivery: receipt.delivery,
+      },
+      { status }
+    );
+  }
+
   return NextResponse.json(receipt, { status: 201 });
 }

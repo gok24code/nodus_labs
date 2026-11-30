@@ -19,6 +19,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# local fallback data store (when R2 is not configured)
+/.nodus-data
+
 # env files
 .env*
 

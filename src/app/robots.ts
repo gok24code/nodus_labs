@@ -8,8 +8,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/technical", "/join", "/llms.txt", "/llms-full.txt", "/.well-known/webmcp.json"],
-        disallow: ["/api/webhooks/"],
+        allow: ["/", "/technical", "/join", "/contributors", "/llms.txt", "/llms-full.txt", "/.well-known/webmcp.json"],
+        disallow: ["/api/telemetry/", "/api/webhooks/"],
       },
       {
         userAgent: [
@@ -22,8 +22,8 @@ export default function robots(): MetadataRoute.Robots {
           "PerplexityBot",
           "Google-Extended",
         ],
-        allow: ["/", "/technical", "/join", "/llms.txt", "/llms-full.txt", "/.well-known/webmcp.json"],
-        disallow: ["/api/webhooks/"],
+        allow: ["/", "/technical", "/join", "/contributors", "/llms.txt", "/llms-full.txt", "/.well-known/webmcp.json"],
+        disallow: ["/api/telemetry/", "/api/webhooks/"],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,

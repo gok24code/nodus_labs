@@ -10,6 +10,7 @@ const HOME_LINKS = [
   { href: "/#overview", label: "Why Basaltium" },
   { href: "/#basaltium", label: "Capabilities" },
   { href: "/#applications", label: "Applications" },
+  { href: "/contributors", label: "Contributors" },
   { href: "/technical", label: "Technical Details", isTechnical: true },
 ];
 
@@ -18,12 +19,20 @@ const TECHNICAL_LINKS = [
   { href: "/technical#compiler-lab", label: "Compiler Lab" },
   { href: "/technical#architecture", label: "Architecture" },
   { href: "/technical#hardware", label: "BSL-01 Specs" },
+  { href: "/contributors", label: "Contributors" },
 ];
 
 const JOIN_LINKS = [
   { href: "/", label: "Overview" },
   { href: "/technical", label: "Technical Details" },
+  { href: "/contributors", label: "Contributors" },
   { href: "/join#apply", label: "Apply" },
+];
+
+const CONTRIBUTORS_LINKS = [
+  { href: "/", label: "Overview" },
+  { href: "/technical", label: "Technical Details" },
+  { href: "/join", label: "Join Us" },
 ];
 
 export function Navbar() {
@@ -31,11 +40,14 @@ export function Navbar() {
   const pathname = usePathname();
   const isTechnicalPage = pathname?.startsWith("/technical");
   const isJoinPage = pathname?.startsWith("/join");
+  const isContributorsPage = pathname?.startsWith("/contributors");
   const navLinks = isTechnicalPage
     ? TECHNICAL_LINKS
     : isJoinPage
       ? JOIN_LINKS
-      : HOME_LINKS;
+      : isContributorsPage
+        ? CONTRIBUTORS_LINKS
+        : HOME_LINKS;
 
   useEffect(() => {
     setMobileOpen(false);

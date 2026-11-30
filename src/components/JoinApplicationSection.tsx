@@ -92,7 +92,7 @@ export function JoinApplicationSection() {
         }),
       });
 
-      const payload = await response.json();
+      const payload = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         setErrors(

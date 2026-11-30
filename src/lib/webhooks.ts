@@ -1,4 +1,7 @@
 import crypto from "crypto";
+import { isEmailConfigured, sendResendEmail } from "./email";
+
+export { isEmailConfigured };
 
 export type InquiryTrack =
   | "BSL-01 Early Access"
@@ -10,9 +13,6 @@ export const VALID_INQUIRY_TRACKS: InquiryTrack[] = [
   "Investment & Strategic",
   "Custom Hardware & PCB",
 ];
-
-const DEFAULT_INQUIRY_TO_EMAIL = "goktugtoyguc@gmail.com";
-const DEFAULT_RESEND_FROM_EMAIL = "Nodus Labs <onboarding@resend.dev>";
 
 export interface InquiryInput {
   name: string;
@@ -176,10 +176,6 @@ export function verifyWebhookSignature(
   return crypto.timingSafeEqual(expectedBuf, actualBuf);
 }
 
-export function isEmailConfigured(): boolean {
-  return Boolean(process.env.RESEND_API_KEY?.trim());
-}
-
 export function isWebhookConfigured(): boolean {
   return Boolean(
     process.env.PARTNER_WEBHOOK_URL ||
@@ -194,14 +190,6 @@ async function sendInquiryEmailViaResend(params: {
   input: InquiryInput;
   source: "web_form" | "webmcp" | "mcp_api";
 }): Promise<boolean> {
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  if (!apiKey) return false;
-
-  const toEmail =
-    process.env.INQUIRY_TO_EMAIL?.trim() || DEFAULT_INQUIRY_TO_EMAIL;
-  const fromEmail =
-    process.env.RESEND_FROM_EMAIL?.trim() || DEFAULT_RESEND_FROM_EMAIL;
-
   const { dispatchId, timestamp, input, source } = params;
   const whatsappUrl = input.phone
     ? buildWhatsAppUrl(input.phone, input.name, dispatchId)
@@ -285,28 +273,14 @@ async function sendInquiryEmailViaResend(params: {
     </div>
   `;
 
-  try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [toEmail],
-        ...(input.email ? { reply_to: input.email } : {}),
-        subject,
-        text: textLines.join("\n"),
-        html,
-      }),
-      signal: AbortSignal.timeout(7000),
-    });
+  const result = await sendResendEmail({
+    subject,
+    text: textLines.join("\n"),
+    html,
+    replyTo: input.email,
+  });
 
-    return response.ok;
-  } catch {
-    return false;
-  }
+  return result.delivered;
 }
 
 export async function dispatchInquiryWebhook(
@@ -325,7 +299,7 @@ export async function dispatchInquiryWebhook(
   const webhookSecret = process.env.WEBHOOK_SECRET;
   const webhookConfigured = Boolean(webhookUrl);
 
-  // 1. Send email via Resend (to goktugtoyguc@gmail.com / INQUIRY_TO_EMAIL)
+  // 1. Send email via Resend (to INQUIRY_TO_EMAIL / default Resend owner email)
   const emailPromise = emailConfigured
     ? sendInquiryEmailViaResend({ dispatchId, timestamp, input, source })
     : Promise.resolve(false);

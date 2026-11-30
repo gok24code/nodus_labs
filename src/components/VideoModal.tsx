@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { INTRO_VIDEO_META, getIntroVideo } from "@/lib/video";
 
 interface VideoModalProps {
@@ -9,7 +10,12 @@ interface VideoModalProps {
 }
 
 export function VideoModal({ open, onClose }: VideoModalProps) {
+  const [mounted, setMounted] = useState(false);
   const video = getIntroVideo();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -30,20 +36,20 @@ export function VideoModal({ open, onClose }: VideoModalProps) {
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
   const isVertical = video?.aspect === "9:16";
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={INTRO_VIDEO_META.title}
     >
       {/* Calm Cinema Backdrop */}
       <div
-        className="fixed inset-0 bg-black/82 backdrop-blur-md"
+        className="fixed inset-0 bg-black/82"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -103,6 +109,7 @@ export function VideoModal({ open, onClose }: VideoModalProps) {
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
