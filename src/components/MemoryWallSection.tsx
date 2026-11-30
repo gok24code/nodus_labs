@@ -39,16 +39,16 @@ export function MemoryWallSection() {
   return (
     <section
       id="architecture"
-      className="scroll-mt-20 border-t border-hairline bg-subtle/45 py-20 sm:py-24"
+      className="scroll-mt-20 border-t border-hairline bg-subtle/45 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-6">
           <div className="max-w-2xl">
             <p className="font-mono text-xs tracking-[0.08em] text-ash uppercase">
               01 / Architecture
             </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-silkscreen sm:text-4xl">
+            <h2 className="mt-3 font-display text-[28px] font-semibold tracking-[-0.03em] text-silkscreen sm:text-4xl">
               Breaking the edge memory wall.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ash sm:text-base">
@@ -61,14 +61,14 @@ export function MemoryWallSection() {
           </div>
 
           {/* Workload Telemetry Selector */}
-          <div className="flex flex-col gap-2">
+          <div className="flex w-full flex-col gap-2 lg:w-auto">
             <span className="text-xs font-medium text-ash">
               Benchmark Profile
             </span>
             <div
               role="tablist"
               aria-label="Edge AI workload comparison"
-              className="inline-flex flex-wrap rounded-full border border-hairline bg-carbon p-1"
+              className="grid grid-cols-3 rounded-full border border-hairline bg-carbon p-1 sm:inline-flex"
             >
               {ARCHITECTURE_WORKLOADS.map((w) => {
                 const active = w.id === workload.id;
@@ -79,7 +79,7 @@ export function MemoryWallSection() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedId(w.id)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                    className={`rounded-full px-2 py-2 text-center text-[11px] font-medium transition-colors sm:px-3.5 sm:py-1.5 sm:text-xs ${
                       active
                         ? "bg-silkscreen text-obsidian"
                         : "text-ash hover:text-silkscreen"
@@ -201,7 +201,7 @@ export function MemoryWallSection() {
 
               {/* Middle: Proportional Energy Tax Bar */}
               <div className="rounded-2xl border border-hairline bg-carbon p-3.5">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
                   <span className="font-medium text-ash">Energy Distribution Per Inference</span>
                   <span className="font-mono font-semibold text-thermal">
                     {workload.legacy.fetchEnergyPct}% Data Movement Tax
@@ -217,7 +217,7 @@ export function MemoryWallSection() {
                     className="h-full bg-ash/40 transition-[width] duration-300"
                   />
                 </div>
-                <div className="mt-2 flex justify-between font-mono text-[10px] text-ash">
+                <div className="mt-2 flex flex-wrap justify-between gap-x-3 gap-y-1 font-mono text-[10px] text-ash">
                   <span className="text-thermal">
                     Off-Die DRAM Fetch ({workload.legacy.fetchEnergyPct}%)
                   </span>
@@ -419,7 +419,7 @@ export function MemoryWallSection() {
 
               {/* Middle: Proportional Energy Efficiency Bar */}
               <div className="rounded-2xl border border-hairline bg-carbon p-3.5">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
                   <span className="font-medium text-ash">Energy Distribution Per Inference</span>
                   <span className="font-mono font-semibold text-litho">
                     0% Off-Die Fetch Tax
@@ -435,7 +435,7 @@ export function MemoryWallSection() {
                     className="h-full bg-litho transition-[width] duration-300"
                   />
                 </div>
-                <div className="mt-2 flex justify-between font-mono text-[10px] text-ash">
+                <div className="mt-2 flex flex-wrap justify-between gap-x-3 gap-y-1 font-mono text-[10px] text-ash">
                   <span className="text-copper">
                     Direct Silicon Compute ({workload.bsl01.computeEnergyPct}%)
                   </span>
@@ -507,13 +507,13 @@ export function MemoryWallSection() {
         </div>
 
         {/* 4-Column Metric Strip */}
-        <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {METRICS.map((metric) => (
-            <div key={metric.label} className="soft-card rounded-2xl p-5">
+            <div key={metric.label} className="soft-card rounded-2xl p-4 sm:p-5">
               <div className={`font-display text-2xl font-bold tracking-tight sm:text-3xl ${metric.accent}`}>
                 {metric.value}
               </div>
-              <div className="mt-1.5 text-sm font-semibold text-silkscreen">
+              <div className="mt-1.5 text-xs font-semibold text-silkscreen sm:text-sm">
                 {metric.label}
               </div>
               <p className="mt-1 text-xs leading-relaxed text-ash">{metric.detail}</p>

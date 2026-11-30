@@ -148,47 +148,47 @@ export function PartnerSection({
   return (
     <section
       id={id}
-      className="scroll-mt-20 border-t border-hairline py-24 sm:py-32"
+      className="scroll-mt-20 border-t border-hairline py-16 sm:py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Direct, Grounded Founder Copy */}
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
               <p className="font-mono text-xs tracking-[0.08em] text-ash uppercase">
                 {isExecutive ? "Contact" : "04 / Engineering Brief"}
               </p>
-              <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.12] tracking-[-0.03em] text-silkscreen sm:text-[38px]">
+              <h2 className="mt-3 font-display text-[28px] font-semibold leading-[1.12] tracking-[-0.03em] text-silkscreen sm:mt-4 sm:text-[38px]">
                 {isExecutive
                   ? "Talk directly with our engineering team."
                   : "Start a technical review."}
               </h2>
-              <p className="mt-4 text-base leading-[1.65] text-ash">
+              <p className="mt-4 text-sm leading-[1.65] text-ash sm:text-base">
                 {isExecutive
                   ? "If you are evaluating Basaltium (BSL-01) for a product, exploring an investment, or commissioning custom edge hardware, your note goes straight to our founders and lead engineers."
                   : "Share your target model topology, latency budget, or PCB and SoM requirements. Every brief is reviewed directly by our hardware leads."}
               </p>
 
-              <dl className="mt-10 divide-y divide-hairline border-y border-hairline text-sm">
-                <div className="flex items-center justify-between py-3.5">
+              <dl className="mt-8 divide-y divide-hairline border-y border-hairline text-sm sm:mt-10">
+                <div className="flex items-center justify-between gap-3 py-3.5">
                   <dt className="text-ash">Silicon evaluation</dt>
-                  <dd className="font-mono text-xs font-medium text-silkscreen">
+                  <dd className="text-right font-mono text-xs font-medium text-silkscreen">
                     BSL-01 FPGA Kit
                   </dd>
                 </div>
-                <div className="flex items-center justify-between py-3.5">
+                <div className="flex items-center justify-between gap-3 py-3.5">
                   <dt className="text-ash">Hardware services</dt>
-                  <dd className="font-medium text-silkscreen">
+                  <dd className="text-right font-medium text-silkscreen">
                     PCB, SoM, Firmware
                   </dd>
                 </div>
-                <div className="flex items-center justify-between py-3.5">
+                <div className="flex items-center justify-between gap-3 py-3.5">
                   <dt className="text-ash">Typical response</dt>
-                  <dd className="font-medium text-silkscreen">Under 24 hours</dd>
+                  <dd className="text-right font-medium text-silkscreen">Under 24 hours</dd>
                 </div>
-                <div className="flex items-center justify-between py-3.5">
+                <div className="flex items-center justify-between gap-3 py-3.5">
                   <dt className="text-ash">Confidentiality</dt>
-                  <dd className="font-medium text-silkscreen">Mutual NDA ready</dd>
+                  <dd className="text-right font-medium text-silkscreen">Mutual NDA ready</dd>
                 </div>
               </dl>
             </div>
@@ -218,7 +218,7 @@ export function PartnerSection({
           </div>
 
           {/* Right Column: Restrained Hairline Inquiry Panel */}
-          <div className="soft-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
+          <div className="soft-card rounded-2xl p-5 sm:p-8 lg:col-span-7">
             <div className="mb-6 border-b border-hairline pb-4">
               <h3 className="font-display text-lg font-semibold tracking-[-0.015em] text-silkscreen">
                 Send an inquiry
@@ -324,7 +324,7 @@ export function PartnerSection({
                       placeholder="Alex Morgan"
                       aria-invalid={Boolean(errors.name)}
                       {...({ "tool-param-description": "Full name of the person reaching out" } as Record<string, string>)}
-                      className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-base text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none sm:text-sm"
                     />
                     {errors.name && (
                       <p role="alert" className="mt-1.5 text-xs text-thermal">
@@ -351,7 +351,7 @@ export function PartnerSection({
                       placeholder="Horizon Robotics"
                       aria-invalid={Boolean(errors.organization)}
                       {...({ "tool-param-description": "Company, research lab, or investment fund name" } as Record<string, string>)}
-                      className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-base text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none sm:text-sm"
                     />
                     {errors.organization && (
                       <p role="alert" className="mt-1.5 text-xs text-thermal">
@@ -379,7 +379,7 @@ export function PartnerSection({
                       placeholder="alex@horizonrobotics.com"
                       aria-invalid={Boolean(errors.email)}
                       {...({ "tool-param-description": "Optional work email address for follow-up" } as Record<string, string>)}
-                      className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-base text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none sm:text-sm"
                     />
                     {errors.email && (
                       <p role="alert" className="mt-1.5 text-xs text-thermal">
@@ -389,7 +389,7 @@ export function PartnerSection({
                   </div>
 
                   <div>
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
                       <label
                         htmlFor={`${id}-phone`}
                         className="block text-xs font-medium text-silkscreen"
@@ -411,7 +411,7 @@ export function PartnerSection({
                       placeholder="+90 5XX XXX XX XX"
                       aria-invalid={Boolean(errors.phone)}
                       {...({ "tool-param-description": "Optional phone or WhatsApp number for faster direct feedback" } as Record<string, string>)}
-                      className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-base text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none sm:text-sm"
                     />
                     {errors.phone ? (
                       <p role="alert" className="mt-1.5 text-xs text-thermal">
@@ -474,7 +474,7 @@ export function PartnerSection({
                     placeholder="Share your use case, target timeline, or questions about BSL-01..."
                     aria-invalid={Boolean(errors.message)}
                     {...({ "tool-param-description": "Details about the partnership, investment, or technical scope" } as Record<string, string>)}
-                    className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm leading-relaxed text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-base leading-relaxed text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none sm:text-sm"
                   />
                   {errors.message && (
                     <p role="alert" className="mt-1.5 text-xs text-thermal">
@@ -490,7 +490,7 @@ export function PartnerSection({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="rounded-full bg-copper px-6 py-2.5 text-sm font-medium text-white transition-all hover:brightness-110 disabled:opacity-60"
+                    className="w-full rounded-full bg-copper px-6 py-3 text-sm font-medium text-white transition-all hover:brightness-110 disabled:opacity-60 sm:w-auto sm:py-2.5"
                   >
                     {submitting ? "Sending..." : "Send inquiry"}
                   </button>

@@ -223,7 +223,9 @@ export function HeroChipVisualizer() {
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if ((event.target as HTMLElement).closest("button")) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
+    if (event.pointerType !== "touch") {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
     const p = physicsRef.current;
     p.dragging = true;
     p.velYaw = 0;
@@ -246,9 +248,11 @@ export function HeroChipVisualizer() {
     p.pointerTravel += Math.hypot(dx, dy);
 
     p.targetYaw -= dx * 0.55;
-    p.targetPitch = Math.max(4, Math.min(78, p.targetPitch - dy * 0.38));
     p.velYaw = -dx * 0.32;
-    p.velPitch = -dy * 0.2;
+    if (event.pointerType !== "touch") {
+      p.targetPitch = Math.max(4, Math.min(78, p.targetPitch - dy * 0.38));
+      p.velPitch = -dy * 0.2;
+    }
   };
 
   const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -344,6 +348,7 @@ export function HeroChipVisualizer() {
       {/* Fixed Height CAD Viewport — Zero CLS across modes */}
       <div className="relative bg-[var(--cad-surface)] bg-cad-dot">
         {mode === "model3d" ? (
+          <div>
           <div
             onMouseMove={handleStageMouseMove}
             onMouseLeave={handleStageMouseLeave}
@@ -351,13 +356,13 @@ export function HeroChipVisualizer() {
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
-            className={`chip-stage-glow relative h-[360px] sm:h-[410px] w-full overflow-hidden select-none touch-none ${
+            className={`chip-stage-glow relative h-[300px] sm:h-[410px] w-full overflow-hidden select-none touch-pan-y ${
               isDragging ? "cursor-grabbing" : "cursor-grab"
             }`}
             aria-label="Interactive 3D hardware model of Basaltium BSL-01 silicon package. Move cursor to tilt, drag to rotate 360 degrees, or click to fire a live inference pulse."
           >
             {/* Top CAD HUD Telemetry Overlay */}
-            <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-center justify-between font-mono text-[9.5px] tracking-[0.1em] text-ash">
+            <div className="pointer-events-none absolute inset-x-3 top-2.5 z-20 flex flex-wrap items-center justify-between gap-2 font-mono text-[9px] tracking-[0.08em] text-ash sm:top-3 sm:text-[9.5px] sm:tracking-[0.1em]">
               <span ref={telemetryRef}>TILT 55° {"//"} SPIN -34°</span>
               <span className="inline-flex items-center gap-1.5 text-[9px] text-ash">
                 <span className="inline-block h-1.5 w-1.5 bg-copper" />
@@ -366,9 +371,9 @@ export function HeroChipVisualizer() {
               </span>
             </div>
 
-            {/* Interactive Exploded Layer Selector Pill (Left HUD when Exploded) */}
+            {/* Interactive Exploded Layer Selector Pill (Left HUD on sm+, compact horizontal strip on mobile) */}
             {exploded && (
-              <div className="absolute left-3 top-10 z-20 flex flex-col border border-hairline bg-carbon/95 font-mono text-[9px]">
+              <div className="absolute left-2.5 top-9 z-20 flex flex-row overflow-hidden rounded-lg border border-hairline bg-carbon/95 font-mono text-[8.5px] sm:left-3 sm:top-10 sm:flex-col sm:rounded-none sm:text-[9px]">
                 {(["lid", "die", "leadframe", "pcb"] as LayerId[]).map((id, idx) => {
                   const selected = activeLayer === id;
                   const meta = LAYER_SPECS[id];
@@ -377,15 +382,18 @@ export function HeroChipVisualizer() {
                       key={id}
                       type="button"
                       onClick={() => setActiveLayer(id)}
-                      className={`px-2 py-1.5 text-left tracking-[0.08em] transition-colors ${
-                        idx > 0 ? "border-t border-hairline" : ""
+                      className={`px-2 py-1 text-left tracking-[0.06em] transition-colors sm:py-1.5 sm:tracking-[0.08em] ${
+                        idx > 0 ? "border-l border-hairline sm:border-l-0 sm:border-t" : ""
                       } ${
                         selected
                           ? "bg-copper/15 text-copper font-semibold"
                           : "text-ash hover:text-silkscreen"
                       }`}
                     >
-                      {meta.code} {"//"} {meta.name.split(" ")[0]}
+                      <span className="sm:hidden">{meta.code}</span>
+                      <span className="hidden sm:inline">
+                        {meta.code} {"//"} {meta.name.split(" ")[0]}
+                      </span>
                     </button>
                   );
                 })}
@@ -393,8 +401,8 @@ export function HeroChipVisualizer() {
             )}
 
             {/* 3D Hardware Assembly Stage */}
-            <div className="chip-3d-scene flex h-full w-full items-center justify-center pb-7">
-              <div className="scale-[0.76] sm:scale-[0.94] md:scale-100">
+            <div className="chip-3d-scene flex h-full w-full items-center justify-center sm:pb-7">
+              <div className="scale-[0.72] min-[400px]:scale-[0.8] sm:scale-[0.94] md:scale-100">
                 <div
                   ref={worldRef}
                   className="chip-3d-world relative h-[248px] w-[248px]"
@@ -688,9 +696,10 @@ export function HeroChipVisualizer() {
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Bottom Interactive CAD Controls HUD */}
-            <div className="absolute inset-x-3 bottom-3 z-20 flex flex-wrap items-center justify-between gap-2">
+          {/* Interactive CAD Controls Bar — Static below canvas on mobile (zero overlap), overlay on sm+ */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline bg-subtle/60 px-3 py-2.5 sm:absolute sm:inset-x-3 sm:bottom-3 sm:z-20 sm:border-t-0 sm:bg-transparent sm:p-0">
               <div className="inline-flex overflow-hidden rounded-full border border-hairline bg-carbon/95 shadow-xs">
                 {(["iso", "top", "side"] as const).map((preset, idx) => (
                   <button
@@ -737,10 +746,10 @@ export function HeroChipVisualizer() {
                   {exploded ? "ASSEMBLE" : "EXPLODE"}
                 </button>
               </div>
-            </div>
+          </div>
           </div>
         ) : (
-          <div className="h-[360px] sm:h-[410px] w-full p-3 sm:p-4">
+          <div className="aspect-[560/410] w-full p-2.5 sm:aspect-auto sm:h-[410px] sm:p-4">
             <svg
               viewBox="0 0 560 410"
               className="h-full w-full"
@@ -1266,38 +1275,38 @@ export function HeroChipVisualizer() {
             </p>
           </div>
         ) : (
-          <div className="grid min-h-[92px] grid-cols-3 divide-x divide-hairline">
-            <div className="flex flex-col justify-center px-3.5 py-3">
-              <span className="font-mono text-[10px] tracking-[0.1em] text-ash">
+          <div className="grid min-h-[84px] grid-cols-3 divide-x divide-hairline sm:min-h-[92px]">
+            <div className="flex flex-col justify-center px-2.5 py-3 sm:px-3.5">
+              <span className="truncate font-mono text-[9px] tracking-[0.06em] text-ash sm:text-[10px] sm:tracking-[0.1em]">
                 CYCLE #{String(pulseCount).padStart(3, "0")}
               </span>
-              <span className="mt-1 font-mono text-xs sm:text-sm font-semibold text-copper">
+              <span className="mt-1 font-mono text-xs font-semibold text-copper sm:text-sm">
                 {measuredLatency}
               </span>
-              <span className="mt-0.5 font-mono text-[10px] text-ash/75">
-                {pulseActive ? "PULSE ACTIVE" : "Click chip to fire"}
+              <span className="mt-0.5 truncate font-mono text-[9px] text-ash/75 sm:text-[10px]">
+                {pulseActive ? "PULSE ACTIVE" : "Tap chip"}
               </span>
             </div>
-            <div className="flex flex-col justify-center px-3.5 py-3">
-              <span className="font-mono text-[10px] tracking-[0.1em] text-ash">
+            <div className="flex flex-col justify-center px-2.5 py-3 sm:px-3.5">
+              <span className="truncate font-mono text-[9px] tracking-[0.06em] text-ash sm:text-[10px] sm:tracking-[0.1em]">
                 EXT MEMORY
               </span>
-              <span className="mt-1 font-mono text-xs sm:text-sm font-semibold text-litho">
+              <span className="mt-1 font-mono text-xs font-semibold text-litho sm:text-sm">
                 0 MB VRAM
               </span>
-              <span className="mt-0.5 font-mono text-[10px] text-ash/75">
-                0 B off-die fetch
+              <span className="mt-0.5 truncate font-mono text-[9px] text-ash/75 sm:text-[10px]">
+                0 B off-die
               </span>
             </div>
-            <div className="flex flex-col justify-center px-3.5 py-3">
-              <span className="font-mono text-[10px] tracking-[0.1em] text-ash">
+            <div className="flex flex-col justify-center px-2.5 py-3 sm:px-3.5">
+              <span className="truncate font-mono text-[9px] tracking-[0.06em] text-ash sm:text-[10px] sm:tracking-[0.1em]">
                 THERMAL
               </span>
-              <span className="mt-1 font-mono text-xs sm:text-sm font-semibold text-silkscreen">
+              <span className="mt-1 font-mono text-xs font-semibold text-silkscreen sm:text-sm">
                 1.42 W
               </span>
-              <span className="mt-0.5 font-mono text-[10px] text-ash/75">
-                Passive // 38.4°C
+              <span className="mt-0.5 truncate font-mono text-[9px] text-ash/75 sm:text-[10px]">
+                38.4°C passive
               </span>
             </div>
           </div>

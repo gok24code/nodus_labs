@@ -52,10 +52,10 @@ export default function TechnicalPage() {
 
         <main>
           {/* 00 // TECHNICAL OVERVIEW & INTERACTIVE 3D BSL-01 STAGE */}
-          <section className="hero-studio-glow relative pt-12 pb-20 sm:pt-16 sm:pb-24">
-            <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-              <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4 text-xs text-ash">
-                <div className="flex items-center gap-2">
+          <section className="hero-studio-glow relative pt-8 pb-14 sm:pt-16 sm:pb-24">
+            <div className="relative mx-auto max-w-6xl px-4 sm:px-8">
+              <div className="mb-7 flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3.5 text-xs text-ash sm:mb-10 sm:pb-4">
+                <div className="flex flex-wrap items-center gap-2">
                   <Link
                     href="/"
                     className="font-medium text-ash transition-colors hover:text-copper"
@@ -70,17 +70,17 @@ export default function TechnicalPage() {
                 <span className="font-mono text-ash">REV 1.0</span>
               </div>
 
-              <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+              <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
                 <div className="lg:col-span-6">
                   <p className="font-mono text-xs tracking-[0.08em] text-ash uppercase">
                     FPGA Prototype Active / BSL-01
                   </p>
 
-                  <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-silkscreen sm:text-5xl">
+                  <h1 className="mt-3 font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-silkscreen sm:mt-4 sm:text-5xl">
                     Basaltium BSL-01 architecture.
                   </h1>
 
-                  <p className="mt-5 max-w-lg text-base leading-[1.65] text-ash sm:text-[17px]">
+                  <p className="mt-4 max-w-lg text-[15px] leading-[1.65] text-ash sm:mt-5 sm:text-[17px]">
                     Inspect the weight-stationary silicon fabric from metal-layer
                     gates to the 6-layer ENIG carrier board. Rotate the 3D
                     package, separate its layers, trigger an inference pulse, or
@@ -91,12 +91,20 @@ export default function TechnicalPage() {
                     .
                   </p>
 
-                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <div className="mt-7 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3">
                     <a
                       href="#compiler-lab"
                       className="rounded-full bg-copper px-5 py-2.5 text-sm font-medium text-white transition-all hover:brightness-110"
                     >
-                      Open compiler estimator
+                      Compiler estimator
+                    </a>
+                    <a
+                      href="/datasheet/bsl-01.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-copper/45 bg-copper/8 px-4 py-2.5 text-sm font-medium text-copper transition-colors hover:bg-copper hover:text-white"
+                    >
+                      Datasheet PDF ↗
                     </a>
                     <a
                       href="#architecture"
@@ -104,37 +112,31 @@ export default function TechnicalPage() {
                     >
                       Memory Wall
                     </a>
-                    <a
-                      href="#hardware"
-                      className="rounded-full border border-hairline bg-carbon px-4 py-2.5 text-sm font-medium text-silkscreen transition-colors hover:border-copper/60 hover:text-copper"
-                    >
-                      Datasheet
-                    </a>
                   </div>
 
                   {/* Clean Hairline Spec Strip */}
-                  <div className="mt-10 grid grid-cols-3 divide-x divide-hairline border-y border-hairline py-4">
-                    <div className="pr-4">
-                      <span className="block font-mono text-[11px] text-ash">
+                  <div className="mt-8 grid grid-cols-3 divide-x divide-hairline border-y border-hairline py-4 sm:mt-10">
+                    <div className="pr-2.5 sm:pr-4">
+                      <span className="block font-mono text-[10px] text-ash sm:text-[11px]">
                         Ext VRAM
                       </span>
-                      <span className="mt-1 block font-display text-lg font-semibold text-litho">
+                      <span className="mt-1 block font-display text-base font-semibold text-litho sm:text-lg">
                         0 MB
                       </span>
                     </div>
-                    <div className="px-4">
-                      <span className="block font-mono text-[11px] text-ash">
+                    <div className="px-2.5 sm:px-4">
+                      <span className="block font-mono text-[10px] text-ash sm:text-[11px]">
                         Latency
                       </span>
-                      <span className="mt-1 block font-display text-lg font-semibold text-copper">
+                      <span className="mt-1 block font-display text-base font-semibold text-copper sm:text-lg">
                         &lt; 1 ms
                       </span>
                     </div>
-                    <div className="pl-4">
-                      <span className="block font-mono text-[11px] text-ash">
+                    <div className="pl-2.5 sm:pl-4">
+                      <span className="block font-mono text-[10px] text-ash sm:text-[11px]">
                         Package
                       </span>
-                      <span className="mt-1 block font-display text-lg font-semibold text-silkscreen">
+                      <span className="mt-1 block font-display text-base font-semibold text-silkscreen sm:text-lg">
                         QFN-64
                       </span>
                     </div>
@@ -147,10 +149,10 @@ export default function TechnicalPage() {
               </div>
 
               {/* Clean Hairline Telemetry Bar */}
-              <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-y border-hairline py-4 text-xs">
+              <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-hairline py-4 text-xs sm:mt-12 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
                 {TELEMETRY_ITEMS.map((item) => (
-                  <div key={item.label} className="flex items-center gap-2">
-                    <span className="text-ash">{item.label}</span>
+                  <div key={item.label} className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-2">
+                    <span className="text-[11px] text-ash sm:text-xs">{item.label}</span>
                     <span className="font-mono font-medium text-silkscreen">
                       {item.value}
                     </span>

@@ -143,7 +143,9 @@ export function BasaltiumShowcase() {
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if ((event.target as HTMLElement).closest("button, a")) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
+    if (event.pointerType !== "touch") {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
     const p = physicsRef.current;
     p.dragging = true;
     p.velYaw = 0;
@@ -162,9 +164,11 @@ export function BasaltiumShowcase() {
     p.lastY = event.clientY;
 
     p.targetYaw -= dx * 0.38;
-    p.targetPitch = Math.max(18, Math.min(64, p.targetPitch - dy * 0.26));
     p.velYaw = -dx * 0.18;
-    p.velPitch = -dy * 0.12;
+    if (event.pointerType !== "touch") {
+      p.targetPitch = Math.max(18, Math.min(64, p.targetPitch - dy * 0.26));
+      p.velPitch = -dy * 0.12;
+    }
   };
 
   const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -194,9 +198,9 @@ export function BasaltiumShowcase() {
   const lidZ = isInside ? 70 : 4;
 
   return (
-    <div className="soft-card relative overflow-hidden rounded-2xl bg-subtle/70 p-5 sm:p-6">
-      {/* Quiet Studio Top Bar (No pulsing AI status pill) */}
-      <div className="flex items-center justify-between gap-3">
+    <div className="soft-card relative overflow-hidden rounded-2xl bg-subtle/70 p-4 sm:p-6">
+      {/* Quiet Studio Top Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-baseline gap-2">
           <span className="text-sm font-medium text-silkscreen">Basaltium</span>
           <span className="font-mono text-xs text-ash">BSL-01</span>
@@ -212,7 +216,7 @@ export function BasaltiumShowcase() {
             role="tab"
             aria-selected={!isInside}
             onClick={() => toggleView("assembled")}
-            className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+            className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors sm:px-3 sm:py-1 ${
               !isInside
                 ? "bg-silkscreen text-obsidian"
                 : "text-ash hover:text-silkscreen"
@@ -225,7 +229,7 @@ export function BasaltiumShowcase() {
             role="tab"
             aria-selected={isInside}
             onClick={() => toggleView("inside")}
-            className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+            className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors sm:px-3 sm:py-1 ${
               isInside
                 ? "bg-silkscreen text-obsidian"
                 : "text-ash hover:text-silkscreen"
@@ -245,7 +249,7 @@ export function BasaltiumShowcase() {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         aria-label="Interactive smooth 3D studio render of Basaltium BSL-01. Drag gently to rotate or switch to Inside BSL-01 to view the silicon core."
-        className={`relative my-3 flex h-[340px] w-full items-center justify-center overflow-hidden rounded-[26px] select-none touch-none sm:h-[390px] ${
+        className={`relative my-2.5 flex h-[280px] w-full items-center justify-center overflow-hidden rounded-[22px] select-none touch-pan-y sm:my-3 sm:h-[370px] sm:rounded-[26px] md:h-[390px] ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
         style={{
@@ -264,7 +268,7 @@ export function BasaltiumShowcase() {
         />
 
         <div className="chip-3d-scene flex h-full w-full items-center justify-center">
-          <div className="scale-[0.86] sm:scale-[1.02] md:scale-[1.06]">
+          <div className="scale-[0.74] min-[400px]:scale-[0.84] sm:scale-[1.02] md:scale-[1.06]">
             <div
               ref={worldRef}
               className="chip-3d-world relative h-[228px] w-[228px]"
@@ -474,16 +478,16 @@ export function BasaltiumShowcase() {
         </div>
 
         {/* Subtle Guidance */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-2 text-center text-[11px] text-ash/75">
+        <div className="pointer-events-none absolute inset-x-0 bottom-2 px-3 text-center text-[11px] text-ash/75">
           {isInside
-            ? "Drag to inspect the hardwired silicon die"
-            : "Drag to rotate. Switch to Inside BSL-01 to view the die."}
+            ? "Drag sideways to inspect the silicon die"
+            : "Drag sideways to rotate · Switch to Inside BSL-01"}
         </div>
       </div>
 
       {/* Clean Minimal Footer Strip */}
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-3.5 text-xs text-ash">
-        <div className="flex flex-wrap items-center gap-4">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-hairline pt-3.5 text-xs text-ash">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-4">
           <span>
             <strong className="font-medium text-silkscreen">0 MB</strong> External RAM
           </span>

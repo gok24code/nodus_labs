@@ -19,35 +19,37 @@ export function Footer() {
 
           <nav
             aria-label="Footer navigation"
-            className="grid grid-cols-2 gap-x-10 gap-y-3 text-sm text-ash sm:flex sm:flex-wrap sm:items-center sm:gap-x-7"
+            className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm text-ash sm:flex sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-3"
           >
-            <Link href="/" className="transition-colors hover:text-silkscreen">
+            <Link href="/" className="py-1 transition-colors hover:text-silkscreen">
               Overview
             </Link>
-            <Link href="/technical" className="transition-colors hover:text-silkscreen">
+            <Link href="/technical" className="py-1 transition-colors hover:text-silkscreen">
               Technical Details
             </Link>
             <Link
               href="/technical#architecture"
-              className="transition-colors hover:text-silkscreen"
+              className="py-1 transition-colors hover:text-silkscreen"
             >
               Architecture
             </Link>
-            <Link
-              href="/technical#hardware"
-              className="transition-colors hover:text-silkscreen"
+            <a
+              href="/datasheet/bsl-01.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-1 transition-colors hover:text-silkscreen"
             >
-              BSL-01 Datasheet
-            </Link>
+              BSL-01 PDF ↗
+            </a>
             <Link
               href="/join"
-              className="transition-colors hover:text-silkscreen"
+              className="py-1 transition-colors hover:text-silkscreen"
             >
               Join Us
             </Link>
             <Link
               href="/#contact"
-              className="font-medium text-copper transition-opacity hover:opacity-80"
+              className="py-1 font-medium text-copper transition-opacity hover:opacity-80"
             >
               Partner With Us
             </Link>

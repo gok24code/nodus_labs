@@ -148,16 +148,16 @@ export function SiliconCompilerLab() {
   return (
     <section
       id="compiler-lab"
-      className="scroll-mt-20 relative overflow-hidden bg-[#0A0A0B] py-24 text-[#F5F5F7] sm:py-28"
+      className="scroll-mt-20 relative overflow-hidden bg-[#0A0A0B] py-16 text-[#F5F5F7] sm:py-24 lg:py-28"
     >
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-8">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="font-mono text-xs tracking-[0.08em] text-[#98989D] uppercase">
               NODUS-CC / Compiler Estimator
             </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-[#F5F5F7] sm:text-4xl">
+            <h2 className="mt-3 font-display text-[28px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#F5F5F7] sm:text-4xl">
               Compile models directly into BSL-01 gates.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#98989D] sm:text-base">
@@ -168,7 +168,7 @@ export function SiliconCompilerLab() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
             {PRECISIONS.map((p) => {
               const active = p.id === precisionId;
               return (
@@ -176,16 +176,16 @@ export function SiliconCompilerLab() {
                   key={p.id}
                   type="button"
                   onClick={() => setPrecisionId(p.id)}
-                  className={`rounded-xl border px-4 py-2.5 text-left transition-colors ${
+                  className={`rounded-xl border px-2.5 py-2 text-left transition-colors sm:px-4 sm:py-2.5 ${
                     active
                       ? "border-[#2997FF] bg-[#2997FF]/12 text-white"
                       : "border-white/10 bg-[#141416] text-[#98989D] hover:border-white/25 hover:text-white"
                   }`}
                 >
-                  <span className="block font-mono text-xs font-medium">
+                  <span className="block font-mono text-[11px] font-medium sm:text-xs">
                     {p.label}
                   </span>
-                  <span className="mt-0.5 block text-[10px] opacity-75">
+                  <span className="mt-0.5 block truncate text-[10px] opacity-75">
                     {p.sub}
                   </span>
                 </button>
@@ -195,9 +195,9 @@ export function SiliconCompilerLab() {
         </div>
 
         {/* Main Interactive Console Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-12">
           {/* Left: Model Selector + Live 4-Stage Pipeline */}
-          <div className="space-y-5 lg:col-span-7">
+          <div className="space-y-4 sm:space-y-5 lg:col-span-7">
             {/* Model Cards */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {MODELS.map((item) => {
@@ -207,7 +207,7 @@ export function SiliconCompilerLab() {
                     key={item.id}
                     type="button"
                     onClick={() => setModelId(item.id)}
-                    className={`rounded-2xl border p-4 text-left transition-all ${
+                    className={`rounded-2xl border p-3.5 text-left transition-all sm:p-4 ${
                       active
                         ? "border-[#2997FF]/70 bg-[#181B22] shadow-[0_12px_32px_-12px_rgba(41,151,255,0.35)]"
                         : "border-white/10 bg-[#141416] hover:border-white/25"
@@ -218,11 +218,11 @@ export function SiliconCompilerLab() {
                         {item.name}
                       </span>
                       {active && (
-                        <span className="h-2 w-2 rounded-full bg-[#2997FF]" />
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-[#2997FF]" />
                       )}
                     </div>
-                    <div className="mt-1.5 flex items-center justify-between font-mono text-[11px] text-[#86868B]">
-                      <span>{item.file}</span>
+                    <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 font-mono text-[11px] text-[#86868B]">
+                      <span className="truncate">{item.file}</span>
                       <span className="text-[#C9B49A]">{item.params}</span>
                     </div>
                     <div className="mt-2 text-[11px] text-[#A1A1A6]">
@@ -234,8 +234,8 @@ export function SiliconCompilerLab() {
             </div>
 
             {/* Live Lowering Pipeline Visualizer */}
-            <div className="rounded-3xl border border-white/12 bg-[#121316] p-5 sm:p-6">
-              <div className="flex items-center justify-between text-xs">
+            <div className="rounded-2xl border border-white/12 bg-[#121316] p-4 sm:rounded-3xl sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
                 <span className="font-mono text-[#A1A1A6]">
                   LOWERING PIPELINE · BIT-EXACT FLOW
                 </span>
@@ -244,9 +244,33 @@ export function SiliconCompilerLab() {
                 </span>
               </div>
 
+              {/* Mobile-Readable 2x2 Stage Grid */}
+              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:hidden">
+                {[
+                  { step: "01", title: "GRAPH IR", sub: model.file, color: "text-[#A1A1A6] border-white/20" },
+                  { step: "02", title: prec.label.toUpperCase(), sub: "PRUNE + FOLD", color: "text-[#2997FF] border-[#2997FF]/50" },
+                  { step: "03", title: "SV NETLIST", sub: `${gatesK}K GATES`, color: "text-[#C9B49A] border-[#C9B49A]/50" },
+                  { step: "04", title: "BSL-01 DIE", sub: `${latencyMs} MS LOCK`, color: "text-[#30D158] border-[#30D158]/50" },
+                ].map((stage) => (
+                  <div
+                    key={stage.step}
+                    className={`rounded-xl border bg-[#191B20] p-3 font-mono ${stage.color}`}
+                  >
+                    <span className="block text-[10px] font-semibold">{stage.step}</span>
+                    <span className="mt-1 block text-xs font-bold text-[#F5F5F7]">
+                      {stage.title}
+                    </span>
+                    <span className="mt-0.5 block truncate text-[10px] text-[#86868B]">
+                      {stage.sub}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Vector SVG Pipeline */}
               <svg
                 viewBox="0 0 560 96"
-                className="mt-4 h-auto w-full"
+                className="mt-4 hidden h-auto w-full sm:block"
                 role="img"
                 aria-label="NODUS-CC 4-stage model to hardwired silicon compilation pipeline"
               >
@@ -321,14 +345,14 @@ export function SiliconCompilerLab() {
               </svg>
 
               {/* Copyable Live CLI Box */}
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0A0B0E] px-4 py-3 font-mono text-xs">
-                <code className="overflow-x-auto text-[#D2D2D7]">
+              <div className="mt-4 flex items-center justify-between gap-2.5 rounded-2xl border border-white/10 bg-[#0A0B0E] px-3.5 py-2.5 font-mono text-[11px] sm:px-4 sm:py-3 sm:text-xs">
+                <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-[#D2D2D7]">
                   <span className="text-[#2997FF]">$</span> {cliCommand}
                 </code>
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="shrink-0 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[11px] text-white transition-colors hover:border-[#2997FF] hover:text-[#2997FF]"
+                  className="shrink-0 rounded-full border border-white/15 bg-white/8 px-3 py-1.5 text-[11px] text-white transition-colors hover:border-[#2997FF] hover:text-[#2997FF]"
                 >
                   {copied ? "Copied ✓" : "Copy CLI"}
                 </button>
@@ -337,9 +361,9 @@ export function SiliconCompilerLab() {
           </div>
 
           {/* Right: Live Silicon Die Utilization Heatmap + Exact Telemetry Readouts */}
-          <div className="flex flex-col justify-between rounded-3xl border border-[#2997FF]/35 bg-[#12141A] p-6 shadow-[0_24px_64px_-24px_rgba(41,151,255,0.3)] lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-2xl border border-[#2997FF]/35 bg-[#12141A] p-4 shadow-[0_24px_64px_-24px_rgba(41,151,255,0.3)] sm:rounded-3xl sm:p-6 lg:col-span-5">
             <div>
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-xs font-semibold text-white">
                   BSL-01 DIE FLOORPLAN ALLOCATION
                 </span>
@@ -349,15 +373,15 @@ export function SiliconCompilerLab() {
               </div>
 
               {/* 8x4 Interactive Systolic Die Heatmap */}
-              <div className="mt-4 rounded-2xl border border-white/10 bg-[#090B0F] p-4">
-                <div className="grid grid-cols-8 gap-1.5">
+              <div className="mt-4 rounded-2xl border border-white/10 bg-[#090B0F] p-3.5 sm:p-4">
+                <div className="grid grid-cols-8 gap-1 sm:gap-1.5">
                   {Array.from({ length: 32 }, (_, idx) => {
                     const active = idx < litTiles;
                     const isHot = active && idx % 5 === 0;
                     return (
                       <div
                         key={`tile-${idx}`}
-                        className="h-6 rounded-[5px] border transition-all duration-300"
+                        className="h-5 rounded-[4px] border transition-all duration-300 sm:h-6 sm:rounded-[5px]"
                         style={{
                           backgroundColor: active
                             ? isHot
@@ -379,52 +403,52 @@ export function SiliconCompilerLab() {
                     );
                   })}
                 </div>
-                <div className="mt-3 flex items-center justify-between font-mono text-[10px] text-[#86868B]">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#86868B]">
                   <span>FUSED MAC TILES: {litTiles}/32</span>
                   <span>DRAM PHY: 0 MM²</span>
                 </div>
               </div>
 
               {/* 4 Live Synthesized Metrics */}
-              <div className="mt-5 grid grid-cols-2 gap-3">
-                <div className="rounded-2xl border border-white/10 bg-[#191B22] p-3.5">
+              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-5 sm:gap-3">
+                <div className="rounded-2xl border border-white/10 bg-[#191B22] p-3 sm:p-3.5">
                   <span className="block text-[11px] text-[#86868B]">
                     Deterministic Latency
                   </span>
-                  <span className="mt-1 block font-mono text-xl font-bold text-[#2997FF]">
+                  <span className="mt-1 block font-mono text-lg font-bold text-[#2997FF] sm:text-xl">
                     {latencyMs} ms
                   </span>
                   <span className="mt-0.5 block font-mono text-[10px] text-[#A1A1A6]">
                     {cycles.toLocaleString()} clk @ 800MHz
                   </span>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-[#191B22] p-3.5">
+                <div className="rounded-2xl border border-white/10 bg-[#191B22] p-3 sm:p-3.5">
                   <span className="block text-[11px] text-[#86868B]">
                     Passive Thermal Draw
                   </span>
-                  <span className="mt-1 block font-mono text-xl font-bold text-[#30D158]">
+                  <span className="mt-1 block font-mono text-lg font-bold text-[#30D158] sm:text-xl">
                     {powerW} W
                   </span>
                   <span className="mt-0.5 block font-mono text-[10px] text-[#A1A1A6]">
                     Fanless · 0 dB acoustic
                   </span>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-[#191B22] p-3.5">
+                <div className="rounded-2xl border border-white/10 bg-[#191B22] p-3 sm:p-3.5">
                   <span className="block text-[11px] text-[#86868B]">
                     Tail Latency Gain
                   </span>
-                  <span className="mt-1 block font-mono text-xl font-bold text-white">
+                  <span className="mt-1 block font-mono text-lg font-bold text-white sm:text-xl">
                     {latencySpeedup}× faster
                   </span>
                   <span className="mt-0.5 block font-mono text-[10px] text-[#A1A1A6]">
                     vs {model.legacyLatencyMs} ms Edge GPU
                   </span>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-[#191B22] p-3.5">
+                <div className="rounded-2xl border border-white/10 bg-[#191B22] p-3 sm:p-3.5">
                   <span className="block text-[11px] text-[#86868B]">
                     System Perf / Watt
                   </span>
-                  <span className="mt-1 block font-mono text-xl font-bold text-[#C9B49A]">
+                  <span className="mt-1 block font-mono text-lg font-bold text-[#C9B49A] sm:text-xl">
                     {perfPerWatt}×
                   </span>
                   <span className="mt-0.5 block font-mono text-[10px] text-[#A1A1A6]">

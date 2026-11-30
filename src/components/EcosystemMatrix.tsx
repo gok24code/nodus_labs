@@ -12,7 +12,7 @@ export function EcosystemMatrix() {
   return (
     <section
       id="ecosystem"
-      className="scroll-mt-20 border-t border-hairline py-20 sm:py-24"
+      className="scroll-mt-20 border-t border-hairline py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -20,7 +20,7 @@ export function EcosystemMatrix() {
           <p className="font-mono text-xs tracking-[0.08em] text-ash uppercase">
             02 / Vertical Stack
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-silkscreen sm:text-4xl">
+          <h2 className="mt-3 font-display text-[28px] font-semibold tracking-[-0.03em] text-silkscreen sm:text-4xl">
             Full-stack hardware co-design.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-ash sm:text-base">
@@ -31,12 +31,42 @@ export function EcosystemMatrix() {
         </div>
 
         {/* T-Shaped Architecture Container */}
-        <div className="soft-card mt-10 overflow-hidden rounded-2xl">
-          {/* Horizontal Bar: 5 Integrated Pillars */}
+        <div className="soft-card mt-8 overflow-hidden rounded-2xl sm:mt-10">
+          {/* Mobile Compact Pill Selector (< lg) — keeps detail panel immediately visible */}
           <div
             role="tablist"
             aria-label="Nodus Labs five hardware capabilities"
-            className="grid grid-cols-1 border-b border-hairline sm:grid-cols-2 lg:grid-cols-5"
+            className="flex gap-2 overflow-x-auto border-b border-hairline bg-subtle/40 p-3 lg:hidden"
+          >
+            {ECOSYSTEM_PILLARS.map((pillar) => {
+              const isActive = pillar.id === activePillar.id;
+              return (
+                <button
+                  key={pillar.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveId(pillar.id)}
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
+                    isActive
+                      ? "border-copper bg-copper text-white"
+                      : "border-hairline bg-carbon text-ash hover:text-silkscreen"
+                  }`}
+                >
+                  <span className="font-mono text-[10px] opacity-80">
+                    {pillar.index}
+                  </span>
+                  <span>{pillar.shortTitle}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Desktop Horizontal Bar: 5 Integrated Pillars */}
+          <div
+            role="tablist"
+            aria-label="Nodus Labs five hardware capabilities"
+            className="hidden border-b border-hairline lg:grid lg:grid-cols-5"
           >
             {ECOSYSTEM_PILLARS.map((pillar, idx) => {
               const isActive = pillar.id === activePillar.id;
@@ -47,11 +77,9 @@ export function EcosystemMatrix() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveId(pillar.id)}
-                  className={`group relative flex flex-col justify-between p-4 text-left transition-colors sm:p-5 ${
-                    idx > 0 ? "border-t border-hairline sm:border-t-0" : ""
-                  } ${idx % 2 === 1 ? "sm:border-l" : ""} ${
-                    idx >= 2 ? "sm:border-t lg:border-t-0" : ""
-                  } ${idx > 0 ? "lg:border-l lg:border-hairline" : ""} ${
+                  className={`group relative flex flex-col justify-between p-5 text-left transition-colors ${
+                    idx > 0 ? "border-l border-hairline" : ""
+                  } ${
                     isActive
                       ? "bg-subtle/80 text-silkscreen"
                       : "bg-carbon text-ash hover:bg-subtle/40 hover:text-silkscreen"
@@ -95,14 +123,14 @@ export function EcosystemMatrix() {
           </div>
 
           {/* Vertical Anchor Bridge Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline bg-subtle/60 px-5 py-3 sm:px-6">
-            <div className="flex items-center gap-2 text-xs text-ash">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline bg-subtle/60 px-4 py-3 sm:px-6">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] text-ash sm:text-xs">
               <span className="inline-block h-2 w-2 rounded-full bg-copper" />
               <span className="font-semibold text-silkscreen">Vertical Anchor</span>
-              <span className="text-ash/60">·</span>
+              <span className="hidden text-ash/60 sm:inline">·</span>
               <span>Bare-Metal Embedded Systems &amp; Hardwired Silicon</span>
             </div>
-            <span className="font-mono text-xs text-litho">
+            <span className="font-mono text-[11px] text-litho sm:text-xs">
               Bus Link: {activePillar.code} ↔ BSL-01 Core
             </span>
           </div>
@@ -114,7 +142,7 @@ export function EcosystemMatrix() {
             className="grid grid-cols-1 divide-y divide-hairline lg:grid-cols-12 lg:divide-x lg:divide-y-0"
           >
             {/* Left Detail + Bespoke CAD Drawing */}
-            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+            <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-7">
               <div>
                 <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
                   <span className="rounded-full bg-copper/12 px-3 py-0.5 font-medium text-copper">
@@ -123,22 +151,22 @@ export function EcosystemMatrix() {
                   <span className="text-ash">{activePillar.code}</span>
                 </div>
 
-                <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-silkscreen">
+                <h3 className="mt-3.5 font-display text-xl font-bold tracking-tight text-silkscreen sm:mt-4 sm:text-2xl">
                   {activePillar.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-relaxed text-ash sm:text-base">
+                <p className="mt-2.5 text-sm leading-relaxed text-ash sm:mt-3 sm:text-base">
                   {activePillar.summary}
                 </p>
               </div>
 
               {/* Bespoke Pillar CAD Blueprint */}
-              <div className="mt-6 rounded-2xl border border-hairline bg-[var(--cad-surface)] p-4">
+              <div className="mt-5 rounded-2xl border border-hairline bg-[var(--cad-surface)] p-3 sm:mt-6 sm:p-4">
                 <PillarCadSchematic pillarId={activePillar.id} />
               </div>
 
               {/* Co-Design Advantage Box */}
-              <div className="mt-5 rounded-2xl border border-hairline bg-subtle/60 p-4">
+              <div className="mt-4 rounded-2xl border border-hairline bg-subtle/60 p-4 sm:mt-5">
                 <div className="flex items-center gap-2 text-xs font-semibold text-litho">
                   <span className="inline-block h-2 w-2 rounded-full bg-litho" />
                   <span>Full-Stack Co-Design Advantage</span>
@@ -150,7 +178,7 @@ export function EcosystemMatrix() {
             </div>
 
             {/* Right Deliverables + Specs Column */}
-            <div className="flex flex-col justify-between bg-subtle/35 p-6 sm:p-8 lg:col-span-5">
+            <div className="flex flex-col justify-between bg-subtle/35 p-5 sm:p-8 lg:col-span-5">
               <div>
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-ash">
                   Technical Deliverables

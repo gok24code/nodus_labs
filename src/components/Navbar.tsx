@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandLogo } from "./BrandMark";
@@ -37,9 +37,22 @@ export function Navbar() {
       ? JOIN_LINKS
       : HOME_LINKS;
 
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileOpen]);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline/80 bg-obsidian/78 backdrop-blur-2xl">
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-8 px-5 sm:px-8 lg:px-10">
+    <header className="sticky top-0 z-40 border-b border-hairline/80 bg-obsidian/82 backdrop-blur-2xl">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:gap-6 sm:px-8 lg:gap-8 lg:px-10">
         {/* Left: Clean Brand Wordmark with Breathing Room */}
         <Link
           href="/"
@@ -47,13 +60,13 @@ export function Navbar() {
           aria-label="Nodus Labs Home"
           onClick={() => setMobileOpen(false)}
         >
-          <BrandLogo size={26} />
+          <BrandLogo size={24} />
         </Link>
 
-        {/* Center: Spacious, Uncluttered Navigation */}
+        {/* Center: Desktop Navigation */}
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-9 lg:flex xl:gap-11"
+          className="hidden items-center gap-8 lg:flex xl:gap-11"
         >
           {navLinks.map((item) => {
             const highlighted = Boolean("isTechnical" in item && item.isTechnical);
@@ -78,17 +91,9 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: Minimal Airy Actions (Zero Crowding) */}
-        <div className="hidden shrink-0 items-center gap-3.5 md:flex">
+        {/* Right: Desktop Actions */}
+        <div className="hidden shrink-0 items-center gap-3.5 lg:flex">
           <ThemeToggle compact />
-          {!isTechnicalPage && (
-            <Link
-              href="/technical"
-              className="rounded-full border border-hairline bg-carbon px-4 py-2 text-[13px] font-medium text-silkscreen transition-colors hover:border-copper/50 hover:text-copper lg:hidden"
-            >
-              Technical
-            </Link>
-          )}
           <Link
             href={isTechnicalPage ? "/technical#initiate" : "/#contact"}
             className="whitespace-nowrap rounded-full bg-copper px-5 py-2 text-[13px] font-medium text-white shadow-xs transition-all hover:brightness-110"
@@ -97,16 +102,22 @@ export function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile Controls */}
-        <div className="flex items-center gap-2.5 md:hidden">
+        {/* Mobile & Tablet Controls (< lg) */}
+        <div className="flex items-center gap-2 sm:gap-2.5 lg:hidden">
           <ThemeToggle compact />
+          <Link
+            href={isTechnicalPage ? "/technical#initiate" : "/#contact"}
+            className="hidden whitespace-nowrap rounded-full bg-copper px-4 py-2 text-xs font-medium text-white transition-all hover:brightness-110 md:inline-flex"
+          >
+            Partner With Us
+          </Link>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-panel"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex items-center gap-2 rounded-full border border-hairline bg-carbon px-3.5 py-2 text-xs font-medium text-silkscreen transition-colors hover:bg-subtle"
+            className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-hairline bg-carbon px-3.5 py-2 text-xs font-medium text-silkscreen transition-colors hover:bg-subtle"
           >
             <span>{mobileOpen ? "Close" : "Menu"}</span>
             <svg
@@ -137,20 +148,20 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Spacious Mobile Menu */}
+      {/* Mobile & Tablet Navigation Drawer */}
       <div
         id="mobile-nav-panel"
-        className={`border-t border-hairline bg-carbon/95 backdrop-blur-xl md:hidden ${
+        className={`max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-hairline bg-carbon/96 backdrop-blur-xl lg:hidden ${
           mobileOpen ? "block" : "hidden"
         }`}
       >
-        <nav aria-label="Mobile" className="mx-auto max-w-7xl divide-y divide-hairline px-5 py-1">
+        <nav aria-label="Mobile" className="mx-auto max-w-7xl divide-y divide-hairline px-4 py-1 sm:px-8">
           {navLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between py-4 text-sm font-medium text-silkscreen transition-colors hover:text-copper"
+              className="flex min-h-[48px] items-center justify-between py-3.5 text-sm font-medium text-silkscreen transition-colors hover:text-copper"
             >
               <span>{item.label}</span>
               <span className="text-ash" aria-hidden="true">
@@ -158,7 +169,17 @@ export function Navbar() {
               </span>
             </Link>
           ))}
-          <div className="grid grid-cols-2 gap-3 py-5">
+          <a
+            href="/datasheet/bsl-01.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileOpen(false)}
+            className="flex min-h-[48px] items-center justify-between py-3.5 text-sm font-medium text-copper transition-opacity hover:opacity-80"
+          >
+            <span>BSL-01 Datasheet (PDF)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <div className="grid grid-cols-1 gap-2.5 py-4 min-[380px]:grid-cols-2">
             <Link
               href={isTechnicalPage ? "/" : "/technical"}
               onClick={() => setMobileOpen(false)}

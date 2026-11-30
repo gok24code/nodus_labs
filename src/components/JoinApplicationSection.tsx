@@ -126,14 +126,14 @@ export function JoinApplicationSection() {
   return (
     <>
       {/* OPEN ROLES & COLLABORATION AREAS */}
-      <section className="border-t border-hairline py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <section className="border-t border-hairline py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-8">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <p className="font-mono text-xs tracking-[0.08em] text-ash uppercase">
                 Open Tracks
               </p>
-              <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-silkscreen sm:text-[36px]">
+              <h2 className="mt-3 font-display text-[28px] font-semibold tracking-[-0.03em] text-silkscreen sm:text-[36px]">
                 Roles and research collaborations.
               </h2>
             </div>
@@ -143,7 +143,7 @@ export function JoinApplicationSection() {
             </p>
           </div>
 
-          <div className="mt-12 divide-y divide-hairline border-y border-hairline">
+          <div className="mt-10 divide-y divide-hairline border-y border-hairline sm:mt-12">
             {OPEN_ROLES.map((role) => {
               const isSelected = selectedRole === role.title;
               return (
@@ -203,42 +203,42 @@ export function JoinApplicationSection() {
       <section
         id="apply"
         ref={formRef}
-        className="scroll-mt-24 border-t border-hairline bg-subtle/45 py-20 sm:py-28"
+        className="scroll-mt-24 border-t border-hairline bg-subtle/45 py-16 sm:py-24 lg:py-28"
       >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
             {/* Left Intro */}
             <div className="lg:col-span-5">
               <p className="font-mono text-xs tracking-[0.08em] text-ash uppercase">
                 Apply or Collaborate
               </p>
-              <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.12] tracking-[-0.03em] text-silkscreen sm:text-[36px]">
+              <h2 className="mt-3 font-display text-[28px] font-semibold leading-[1.12] tracking-[-0.03em] text-silkscreen sm:text-[36px]">
                 Show us what you have built.
               </h2>
-              <p className="mt-4 text-base leading-[1.65] text-ash">
+              <p className="mt-4 text-sm leading-[1.65] text-ash sm:text-base">
                 We care much more about real hardware, RTL, firmware, PCBs, or
                 papers you have shipped than polished resumes. Send a link and a
                 short note directly to the founders.
               </p>
 
-              <dl className="mt-9 divide-y divide-hairline border-y border-hairline text-sm">
-                <div className="flex items-center justify-between py-3.5">
+              <dl className="mt-8 divide-y divide-hairline border-y border-hairline text-sm sm:mt-9">
+                <div className="flex items-center justify-between gap-3 py-3.5">
                   <dt className="text-ash">Review process</dt>
-                  <dd className="font-medium text-silkscreen">Direct founder review</dd>
+                  <dd className="text-right font-medium text-silkscreen">Direct founder review</dd>
                 </div>
-                <div className="flex items-center justify-between py-3.5">
+                <div className="flex items-center justify-between gap-3 py-3.5">
                   <dt className="text-ash">Collaboration style</dt>
-                  <dd className="font-medium text-silkscreen">Remote / Hybrid lab</dd>
+                  <dd className="text-right font-medium text-silkscreen">Remote / Hybrid lab</dd>
                 </div>
-                <div className="flex items-center justify-between py-3.5">
+                <div className="flex items-center justify-between gap-3 py-3.5">
                   <dt className="text-ash">Response time</dt>
-                  <dd className="font-medium text-silkscreen">Under 48 hours</dd>
+                  <dd className="text-right font-medium text-silkscreen">Under 48 hours</dd>
                 </div>
               </dl>
             </div>
 
             {/* Right Form Card */}
-            <div className="soft-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
+            <div className="soft-card rounded-2xl p-5 sm:p-8 lg:col-span-7">
               <div className="mb-6 border-b border-hairline pb-4">
                 <h3 className="font-display text-lg font-semibold tracking-[-0.015em] text-silkscreen">
                   Submit an application
@@ -328,7 +328,7 @@ export function JoinApplicationSection() {
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Deniz Kaya"
                         aria-invalid={Boolean(errors.name)}
-                        className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-base text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none sm:text-sm"
                       />
                       {errors.name && (
                         <p role="alert" className="mt-1.5 text-xs text-thermal">
@@ -349,7 +349,7 @@ export function JoinApplicationSection() {
                         name="role"
                         value={selectedRole}
                         onChange={(e) => setSelectedRole(e.target.value)}
-                        className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen transition-colors focus:border-copper focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-base text-silkscreen transition-colors focus:border-copper focus:outline-none sm:text-sm"
                       >
                         {OPEN_ROLES.map((role) => (
                           <option key={role.id} value={role.title}>
@@ -407,7 +407,7 @@ export function JoinApplicationSection() {
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="deniz@domain.com"
                         aria-invalid={Boolean(errors.email)}
-                        className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-base text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none sm:text-sm"
                       />
                       {errors.email && (
                         <p role="alert" className="mt-1.5 text-xs text-thermal">
@@ -417,7 +417,7 @@ export function JoinApplicationSection() {
                     </div>
 
                     <div>
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
                         <label
                           htmlFor="join-phone"
                           className="block text-xs font-medium text-silkscreen"
@@ -438,7 +438,7 @@ export function JoinApplicationSection() {
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+90 5XX XXX XX XX"
                         aria-invalid={Boolean(errors.phone)}
-                        className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-base text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none sm:text-sm"
                       />
                       {errors.phone ? (
                         <p role="alert" className="mt-1.5 text-xs text-thermal">
@@ -469,7 +469,7 @@ export function JoinApplicationSection() {
                       onChange={(e) => setProfileUrl(e.target.value)}
                       placeholder="https://github.com/username"
                       aria-invalid={Boolean(errors.profileUrl)}
-                      className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-base text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none sm:text-sm"
                     />
                     {errors.profileUrl && (
                       <p role="alert" className="mt-1.5 text-xs text-thermal">
@@ -496,7 +496,7 @@ export function JoinApplicationSection() {
                       onChange={(e) => setNote(e.target.value)}
                       placeholder="Share a concrete project (FPGA/ASIC design, PCB layout, compiler pass, embedded firmware, or ML paper)..."
                       aria-invalid={Boolean(errors.note)}
-                      className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm leading-relaxed text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-base leading-relaxed text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none sm:text-sm"
                     />
                     {errors.note && (
                       <p role="alert" className="mt-1.5 text-xs text-thermal">
@@ -512,7 +512,7 @@ export function JoinApplicationSection() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="rounded-full bg-copper px-6 py-2.5 text-sm font-medium text-white transition-all hover:brightness-110 disabled:opacity-60"
+                      className="w-full rounded-full bg-copper px-6 py-3 text-sm font-medium text-white transition-all hover:brightness-110 disabled:opacity-60 sm:w-auto sm:py-2.5"
                     >
                       {submitting ? "Sending..." : "Send application"}
                     </button>

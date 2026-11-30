@@ -137,10 +137,10 @@ export function SpatialBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Subtle Apple Blue Cursor Light */}
+      {/* Subtle Apple Blue Cursor Light (Desktop pointer devices only) */}
       <div
         ref={cursorGlowRef}
-        className="absolute left-0 top-0 h-[680px] w-[680px] rounded-full will-change-transform"
+        className="hidden md:block absolute left-0 top-0 h-[680px] w-[680px] rounded-full will-change-transform"
         style={{
           transform: "translate3d(25vw, 10vh, 0)",
           background:

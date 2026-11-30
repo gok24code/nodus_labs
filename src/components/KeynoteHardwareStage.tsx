@@ -80,30 +80,31 @@ export function KeynoteHardwareStage() {
     <section
       ref={sectionRef}
       id="overview"
-      className="scroll-mt-16 relative overflow-hidden bg-[#0A0A0B] py-24 text-[#F5F5F7] sm:py-32"
+      className="scroll-mt-16 relative overflow-hidden bg-[#0A0A0B] py-16 text-[#F5F5F7] sm:py-24 lg:py-32"
     >
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-8">
         {/* Clean Left-Aligned Editorial Header (Solid Ink, No Gradient Hype) */}
         <div className="max-w-2xl">
           <p className="font-mono text-xs tracking-[0.1em] text-[#98989D] uppercase">
             Why Basaltium (BSL-01)
           </p>
-          <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.035em] text-[#F5F5F7] sm:text-5xl">
+          <h2 className="mt-3 font-display text-[30px] font-semibold leading-[1.08] tracking-[-0.035em] text-[#F5F5F7] sm:mt-4 sm:text-5xl">
             No external RAM.
             <br />
             No cooling fans.
           </h2>
-          <p className="mt-5 text-base leading-[1.65] text-[#98989D] sm:text-[17px]">
+          <p className="mt-4 text-[15px] leading-[1.65] text-[#98989D] sm:mt-5 sm:text-[17px]">
             Standard edge GPUs spend most of their energy budget pulling model
             weights across off-chip LPDDR memory. BSL-01 removes that memory
             bus entirely by placing quantized weights directly in silicon logic.
           </p>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-10 grid grid-cols-1 items-center gap-10 sm:mt-16 lg:grid-cols-12 lg:gap-12">
           {/* Left: Smooth Scroll-Driven 4-Layer Hardware Assembly */}
-          <div className="relative flex h-[340px] items-center justify-center sm:h-[400px] lg:col-span-6">
+          <div className="relative flex h-[280px] items-center justify-center sm:h-[380px] lg:col-span-6 lg:h-[400px]">
             <div className="chip-3d-scene flex h-full w-full items-center justify-center">
+              <div className="scale-[0.78] min-[400px]:scale-[0.88] sm:scale-100">
               <div
                 ref={stackRef}
                 className="chip-3d-world relative h-[220px] w-[220px]"
@@ -241,13 +242,14 @@ export function KeynoteHardwareStage() {
                   </div>
                 </div>
               </div>
+              </div>
             </div>
           </div>
 
           {/* Right: Clean Hairline Data Comparison (Restrained Geometry) */}
           <div className="space-y-4 lg:col-span-6">
-            <div className="rounded-2xl border border-white/10 bg-[#141416] p-6">
-              <div className="flex items-center justify-between gap-2">
+            <div className="rounded-2xl border border-white/10 bg-[#141416] p-4 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-sm font-medium text-[#98989D]">
                   Conventional Edge GPU
                 </span>
@@ -259,21 +261,21 @@ export function KeynoteHardwareStage() {
                 <div className="h-full w-[82%] bg-[#FF453A]/85" />
                 <div className="h-full w-[18%] bg-white/25" />
               </div>
-              <div className="mt-5 grid grid-cols-3 gap-4 border-t border-white/10 pt-4 text-xs">
+              <div className="mt-4 grid grid-cols-1 gap-3 border-t border-white/10 pt-4 text-xs min-[360px]:grid-cols-3 sm:mt-5 sm:gap-4">
                 <div>
-                  <span className="block text-[#86868B]">External RAM</span>
+                  <span className="block text-[11px] text-[#86868B] sm:text-xs">External RAM</span>
                   <span className="mt-1 block font-medium text-[#F5F5F7]">
                     2–4 GB LPDDR5
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[#86868B]">Cooling</span>
+                  <span className="block text-[11px] text-[#86868B] sm:text-xs">Cooling</span>
                   <span className="mt-1 block font-medium text-[#F5F5F7]">
                     15–25 W, fan
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[#86868B]">Latency</span>
+                  <span className="block text-[11px] text-[#86868B] sm:text-xs">Latency</span>
                   <span className="mt-1 block font-medium text-[#FF453A]">
                     10–20 ms jitter
                   </span>
@@ -281,8 +283,8 @@ export function KeynoteHardwareStage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#2997FF]/35 bg-[#141416] p-6">
-              <div className="flex items-center justify-between gap-2">
+            <div className="rounded-2xl border border-[#2997FF]/35 bg-[#141416] p-4 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-sm font-medium text-[#F5F5F7]">
                   Nodus Basaltium (BSL-01)
                 </span>
@@ -294,21 +296,21 @@ export function KeynoteHardwareStage() {
                 <div className="h-full w-[94%] bg-[#2997FF]" />
                 <div className="h-full w-[6%] bg-[#C2B29F]" />
               </div>
-              <div className="mt-5 grid grid-cols-3 gap-4 border-t border-white/10 pt-4 text-xs">
+              <div className="mt-4 grid grid-cols-1 gap-3 border-t border-white/10 pt-4 text-xs min-[360px]:grid-cols-3 sm:mt-5 sm:gap-4">
                 <div>
-                  <span className="block text-[#86868B]">External RAM</span>
+                  <span className="block text-[11px] text-[#86868B] sm:text-xs">External RAM</span>
                   <span className="mt-1 block font-medium text-[#32D74B]">
                     0 MB external
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[#86868B]">Cooling</span>
+                  <span className="block text-[11px] text-[#86868B] sm:text-xs">Cooling</span>
                   <span className="mt-1 block font-medium text-[#F5F5F7]">
                     0.8–2.5 W passive
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[#86868B]">Latency</span>
+                  <span className="block text-[11px] text-[#86868B] sm:text-xs">Latency</span>
                   <span className="mt-1 block font-medium text-[#2997FF]">
                     &lt; 1 ms fixed
                   </span>

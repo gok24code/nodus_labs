@@ -50,9 +50,9 @@ export default function JoinPage() {
 
         <main>
           {/* HERO */}
-          <section className="hero-studio-glow relative pt-12 pb-16 sm:pt-16 sm:pb-20">
-            <div className="mx-auto max-w-6xl px-5 sm:px-8">
-              <div className="mb-10 flex items-center gap-2 border-b border-hairline pb-4 text-xs text-ash">
+          <section className="hero-studio-glow relative pt-8 pb-14 sm:pt-16 sm:pb-20">
+            <div className="mx-auto max-w-6xl px-4 sm:px-8">
+              <div className="mb-7 flex items-center gap-2 border-b border-hairline pb-3.5 text-xs text-ash sm:mb-10 sm:pb-4">
                 <Link
                   href="/"
                   className="font-medium text-ash transition-colors hover:text-copper"
@@ -69,10 +69,10 @@ export default function JoinPage() {
                 <p className="font-mono text-xs tracking-[0.08em] text-ash uppercase">
                   Nodus Labs / Careers &amp; Collaborations
                 </p>
-                <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-silkscreen sm:text-5xl">
+                <h1 className="mt-3 font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-silkscreen sm:mt-4 sm:text-5xl">
                   Build hardwired silicon from first principles.
                 </h1>
-                <p className="mt-5 max-w-2xl text-base leading-[1.65] text-ash sm:text-[17px]">
+                <p className="mt-4 max-w-2xl text-[15px] leading-[1.65] text-ash sm:mt-5 sm:text-[17px]">
                   We are assembling a small group of silicon engineers,
                   compiler builders, PCB designers, and research collaborators
                   working on Basaltium (
@@ -81,16 +81,16 @@ export default function JoinPage() {
                   we would like to hear from you.
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-4">
+                <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                   <a
                     href="#apply"
-                    className="rounded-full bg-copper px-6 py-3 text-sm font-medium text-white transition-all hover:brightness-110"
+                    className="inline-flex w-full items-center justify-center rounded-full bg-copper px-6 py-3 text-sm font-medium text-white transition-all hover:brightness-110 sm:w-auto"
                   >
                     Apply or collaborate
                   </a>
                   <Link
                     href="/technical"
-                    className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-silkscreen transition-colors hover:text-copper"
+                    className="inline-flex items-center justify-center gap-1.5 px-2 py-2 text-sm font-medium text-silkscreen transition-colors hover:text-copper sm:justify-start"
                   >
                     <span>Review BSL-01 architecture</span>
                     <span aria-hidden="true">→</span>
@@ -99,7 +99,7 @@ export default function JoinPage() {
               </div>
 
               {/* Clean 3-Column Principles Strip */}
-              <div className="mt-16 grid grid-cols-1 divide-y divide-hairline border-y border-hairline md:grid-cols-3 md:divide-x md:divide-y-0">
+              <div className="mt-12 grid grid-cols-1 divide-y divide-hairline border-y border-hairline sm:mt-16 md:grid-cols-3 md:divide-x md:divide-y-0">
                 {PRINCIPLES.map((item, idx) => (
                   <div
                     key={item.title}

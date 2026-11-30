@@ -11,7 +11,7 @@ export function WatchFilmButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group inline-flex items-center gap-2 rounded-full border border-hairline bg-carbon px-5 py-3 text-sm font-medium text-silkscreen transition-colors hover:border-copper/60 hover:text-copper"
+        className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-hairline bg-carbon px-5 py-3 text-sm font-medium text-silkscreen transition-colors hover:border-copper/60 hover:text-copper sm:w-auto"
       >
         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-subtle text-silkscreen transition-colors group-hover:bg-copper group-hover:text-white">
           <svg

@@ -112,9 +112,10 @@ body {
   background-color: var(--color-obsidian-mask);
   color: var(--color-silkscreen-white);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
   text-rendering: optimizeLegibility;
   transition: background-color 240ms ease, color 240ms ease;
 }
