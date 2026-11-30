@@ -40,6 +40,12 @@ export function Footer() {
               BSL-01 Datasheet
             </Link>
             <Link
+              href="/join"
+              className="transition-colors hover:text-silkscreen"
+            >
+              Join Us
+            </Link>
+            <Link
               href="/#contact"
               className="font-medium text-copper transition-opacity hover:opacity-80"
             >

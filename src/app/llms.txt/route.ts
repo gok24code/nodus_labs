@@ -11,6 +11,7 @@ export async function GET() {
 ## Core Pages
 - [Executive Overview](${siteUrl}/): High-level overview of Nodus Labs, Basaltium (BSL-01), business value, real-world edge applications, and partner/investor contact.
 - [Technical Architecture & Datasheet](${siteUrl}/technical): Interactive 3D BSL-01 die teardown, NODUS-CC model-to-silicon estimator, Memory Wall oscilloscope benchmarks, 5-layer CAD stackups, and full QFN-64 pinout specs.
+- [Join & Collaborate](${siteUrl}/join): Open engineering tracks (RTL/FPGA, Embedded/Compiler, High-Speed PCB, Edge ML) and research collaborations with Nodus Labs.
 
 ## Flagship Product: Basaltium (BSL-01)
 - Part Number: BSL-01

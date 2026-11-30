@@ -194,14 +194,25 @@ export function PartnerSection({
             </div>
 
             {isExecutive && (
-              <div className="mt-8 text-sm text-ash">
-                Need electrical parameters or pinouts first?{" "}
-                <Link
-                  href="/technical"
-                  className="font-medium text-copper transition-opacity hover:opacity-80"
-                >
-                  Open technical details →
-                </Link>
+              <div className="mt-8 space-y-2 text-sm text-ash">
+                <div>
+                  Need electrical parameters or pinouts first?{" "}
+                  <Link
+                    href="/technical"
+                    className="font-medium text-copper transition-opacity hover:opacity-80"
+                  >
+                    Open technical details →
+                  </Link>
+                </div>
+                <div>
+                  Want to build BSL-01 with us?{" "}
+                  <Link
+                    href="/join"
+                    className="font-medium text-silkscreen underline decoration-hairline underline-offset-4 transition-colors hover:text-copper"
+                  >
+                    Join or collaborate →
+                  </Link>
+                </div>
               </div>
             )}
           </div>

@@ -20,11 +20,22 @@ const TECHNICAL_LINKS = [
   { href: "/technical#hardware", label: "BSL-01 Specs" },
 ];
 
+const JOIN_LINKS = [
+  { href: "/", label: "Overview" },
+  { href: "/technical", label: "Technical Details" },
+  { href: "/join#apply", label: "Apply" },
+];
+
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
   const isTechnicalPage = pathname?.startsWith("/technical");
-  const navLinks = isTechnicalPage ? TECHNICAL_LINKS : HOME_LINKS;
+  const isJoinPage = pathname?.startsWith("/join");
+  const navLinks = isTechnicalPage
+    ? TECHNICAL_LINKS
+    : isJoinPage
+      ? JOIN_LINKS
+      : HOME_LINKS;
 
   return (
     <header className="sticky top-0 z-40 border-b border-hairline/80 bg-obsidian/78 backdrop-blur-2xl">
