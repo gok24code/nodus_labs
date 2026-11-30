@@ -34,6 +34,7 @@ export function PartnerSection({
   const [name, setName] = useState("");
   const [organization, setOrganization] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [track, setTrack] = useState<InquiryTrack>("BSL-01 Early Access");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -41,6 +42,7 @@ export function PartnerSection({
     name?: string;
     organization?: string;
     email?: string;
+    phone?: string;
     message?: string;
     form?: string;
   }>({});
@@ -53,6 +55,7 @@ export function PartnerSection({
     const cleanName = name.trim();
     const cleanOrg = organization.trim();
     const cleanEmail = email.trim();
+    const cleanPhone = phone.trim();
     const cleanMsg = message.trim();
 
     if (cleanName.length < 2) {
@@ -63,6 +66,13 @@ export function PartnerSection({
     }
     if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       nextErrors.email = "Please enter a valid work email address.";
+    }
+    if (cleanPhone) {
+      const digits = cleanPhone.replace(/\D/g, "");
+      if (digits.length < 7 || digits.length > 16) {
+        nextErrors.phone =
+          "Please enter a valid phone or WhatsApp number (include country code).";
+      }
     }
     if (cleanMsg.length < 12) {
       nextErrors.message =
@@ -88,6 +98,7 @@ export function PartnerSection({
           name: cleanName,
           organization: cleanOrg,
           email: cleanEmail || undefined,
+          phone: cleanPhone || undefined,
           track,
           message: cleanMsg,
           source,
@@ -120,6 +131,7 @@ export function PartnerSection({
     setName("");
     setOrganization("");
     setEmail("");
+    setPhone("");
     setMessage("");
     setErrors({});
   };
@@ -218,6 +230,14 @@ export function PartnerSection({
                       {receipt.name} ({receipt.organization})
                     </dd>
                   </div>
+                  {receipt.phone && (
+                    <div className="flex flex-wrap justify-between gap-2">
+                      <dt className="text-ash">Phone / WhatsApp</dt>
+                      <dd className="font-mono text-xs font-medium text-litho">
+                        {receipt.phone} (Fast response)
+                      </dd>
+                    </div>
+                  )}
                   {receipt.email && (
                     <div className="flex flex-wrap justify-between gap-2">
                       <dt className="text-ash">Email</dt>
@@ -330,30 +350,68 @@ export function PartnerSection({
                   </div>
                 </div>
 
-                <div>
-                  <label
-                    htmlFor={`${id}-email`}
-                    className="block text-xs font-medium text-silkscreen"
-                  >
-                    Work email <span className="font-normal text-ash">(optional)</span>
-                  </label>
-                  <input
-                    id={`${id}-email`}
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="alex@horizonrobotics.com"
-                    aria-invalid={Boolean(errors.email)}
-                    {...({ "tool-param-description": "Optional work email address for follow-up" } as Record<string, string>)}
-                    className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
-                  />
-                  {errors.email && (
-                    <p role="alert" className="mt-1.5 text-xs text-thermal">
-                      {errors.email}
-                    </p>
-                  )}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor={`${id}-email`}
+                      className="block text-xs font-medium text-silkscreen"
+                    >
+                      Work email <span className="font-normal text-ash">(optional)</span>
+                    </label>
+                    <input
+                      id={`${id}-email`}
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="alex@horizonrobotics.com"
+                      aria-invalid={Boolean(errors.email)}
+                      {...({ "tool-param-description": "Optional work email address for follow-up" } as Record<string, string>)}
+                      className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
+                    />
+                    {errors.email && (
+                      <p role="alert" className="mt-1.5 text-xs text-thermal">
+                        {errors.email}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor={`${id}-phone`}
+                        className="block text-xs font-medium text-silkscreen"
+                      >
+                        Phone / WhatsApp{" "}
+                        <span className="font-normal text-ash">(optional)</span>
+                      </label>
+                      <span className="rounded-full bg-litho/12 px-2 py-0.5 text-[10px] font-medium text-litho">
+                        Fast response
+                      </span>
+                    </div>
+                    <input
+                      id={`${id}-phone`}
+                      name="phone"
+                      type="tel"
+                      autoComplete="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+90 5XX XXX XX XX"
+                      aria-invalid={Boolean(errors.phone)}
+                      {...({ "tool-param-description": "Optional phone or WhatsApp number for faster direct feedback" } as Record<string, string>)}
+                      className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none"
+                    />
+                    {errors.phone ? (
+                      <p role="alert" className="mt-1.5 text-xs text-thermal">
+                        {errors.phone}
+                      </p>
+                    ) : (
+                      <p className="mt-1.5 text-[11px] text-ash">
+                        Add your WhatsApp number for faster direct feedback.
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 <fieldset>

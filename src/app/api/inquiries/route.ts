@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   VALID_INQUIRY_TRACKS,
   dispatchInquiryWebhook,
+  isEmailConfigured,
   isWebhookConfigured,
   validateInquiryInput,
 } from "@/lib/webhooks";
@@ -10,6 +11,7 @@ export async function GET() {
   return NextResponse.json({
     service: "Nodus Labs Partner & Investor Inquiry API",
     product: "BSL-01",
+    emailConfigured: isEmailConfigured(),
     webhookConfigured: isWebhookConfigured(),
     signedDeliverySupported: Boolean(process.env.WEBHOOK_SECRET),
     tracks: VALID_INQUIRY_TRACKS,

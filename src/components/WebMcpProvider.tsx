@@ -161,6 +161,7 @@ export function WebMcpProvider() {
             name: { type: "string" },
             organization: { type: "string" },
             email: { type: "string" },
+            phone: { type: "string" },
             track: {
               type: "string",
               enum: [

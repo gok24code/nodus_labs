@@ -88,6 +88,10 @@ export const NODUS_MCP_TOOLS: McpToolDefinition[] = [
           type: "string",
           description: "Optional work email address for follow-up.",
         },
+        phone: {
+          type: "string",
+          description: "Optional phone or WhatsApp number for fast response.",
+        },
         track: {
           type: "string",
           enum: VALID_INQUIRY_TRACKS,
