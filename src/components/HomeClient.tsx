@@ -137,7 +137,7 @@ export function HomeClient() {
                                   : "border-white/12 bg-white/5 text-[#98989D]"
                               }`}
                             >
-                              {idx === 0 ? "OPEN" : "BLUR"}
+                              {idx === 0 ? "OPEN" : "COMING SOON"}
                             </span>
                           </div>
                         </Link>
