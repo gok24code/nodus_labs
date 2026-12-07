@@ -6,6 +6,7 @@ import {
   OPEN_ROLES,
   type CollaborationType,
 } from "@/lib/careers";
+import { useLanguage } from "./LanguageProvider";
 
 interface ApplicationReceipt {
   applicationId: string;
@@ -20,6 +21,10 @@ interface ApplicationReceipt {
 }
 
 export function JoinApplicationSection() {
+  const { t } = useLanguage();
+  const j = t.join;
+  const p = t.partner;
+
   const [selectedRole, setSelectedRole] = useState<string>(OPEN_ROLES[0].title);
   const [collaborationType, setCollaborationType] = useState<CollaborationType>(
     COLLABORATION_TYPES[0]
@@ -131,15 +136,14 @@ export function JoinApplicationSection() {
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <p className="font-mono text-xs tracking-[0.08em] text-ash uppercase">
-                Open Tracks
+                {j.tracksEyebrow}
               </p>
               <h2 className="mt-3 font-display text-[28px] font-semibold tracking-[-0.03em] text-silkscreen sm:text-[36px]">
-                Roles and research collaborations.
+                {j.tracksTitle}
               </h2>
             </div>
             <p className="max-w-sm text-sm text-ash">
-              Select a track below to pre-fill the application form, or submit an
-              open note if your work spans multiple layers.
+              {j.tracksSubtitle}
             </p>
           </div>
 
@@ -189,7 +193,7 @@ export function JoinApplicationSection() {
                           : "border-hairline bg-carbon text-silkscreen hover:border-copper/60 hover:text-copper"
                       }`}
                     >
-                      {isSelected ? "Selected ↓" : "Apply →"}
+                      {isSelected ? j.selectedBtn : j.applyBtn}
                     </button>
                   </div>
                 </div>
@@ -210,30 +214,27 @@ export function JoinApplicationSection() {
             {/* Left Intro */}
             <div className="lg:col-span-5">
               <p className="font-mono text-xs tracking-[0.08em] text-ash uppercase">
-                Apply or Collaborate
+                {j.formEyebrow}
               </p>
               <h2 className="mt-3 font-display text-[28px] font-semibold leading-[1.12] tracking-[-0.03em] text-silkscreen sm:text-[36px]">
-                Show us what you have built.
+                {j.formTitle}
               </h2>
               <p className="mt-4 text-sm leading-[1.65] text-ash sm:text-base">
-                We care much more about real hardware, RTL, firmware, PCBs, or
-                papers you have shipped than polished resumes. Send a link and a
-                short note directly to the founders.
+                {j.formDescription}
               </p>
 
               <dl className="mt-8 divide-y divide-hairline border-y border-hairline text-sm sm:mt-9">
-                <div className="flex items-center justify-between gap-3 py-3.5">
-                  <dt className="text-ash">Review process</dt>
-                  <dd className="text-right font-medium text-silkscreen">Direct founder review</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3 py-3.5">
-                  <dt className="text-ash">Collaboration style</dt>
-                  <dd className="text-right font-medium text-silkscreen">Remote / Hybrid lab</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3 py-3.5">
-                  <dt className="text-ash">Response time</dt>
-                  <dd className="text-right font-medium text-silkscreen">Under 48 hours</dd>
-                </div>
+                {j.reviewRows.map((row) => (
+                  <div
+                    key={row.label}
+                    className="flex items-center justify-between gap-3 py-3.5"
+                  >
+                    <dt className="text-ash">{row.label}</dt>
+                    <dd className="text-right font-medium text-silkscreen">
+                      {row.value}
+                    </dd>
+                  </div>
+                ))}
               </dl>
             </div>
 
@@ -241,7 +242,7 @@ export function JoinApplicationSection() {
             <div className="soft-card rounded-2xl p-5 sm:p-8 lg:col-span-7">
               <div className="mb-6 border-b border-hairline pb-4">
                 <h3 className="font-display text-lg font-semibold tracking-[-0.015em] text-silkscreen">
-                  Submit an application
+                  {j.formCardTitle}
                 </h3>
               </div>
 
@@ -249,7 +250,7 @@ export function JoinApplicationSection() {
                 <div className="rounded-xl border border-hairline bg-subtle/60 p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-4">
                     <span className="text-sm font-semibold text-litho">
-                      Application received
+                      {j.receiptTitle}
                     </span>
                     <span className="font-mono text-xs text-ash">
                       {receipt.applicationId}
@@ -287,14 +288,14 @@ export function JoinApplicationSection() {
 
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
                     <span className="text-xs text-ash">
-                      Thanks for reaching out. We will follow up directly.
+                      {j.receiptFooter}
                     </span>
                     <button
                       type="button"
                       onClick={resetForm}
                       className="rounded-full border border-hairline bg-carbon px-4 py-2 text-xs font-medium text-silkscreen transition-colors hover:border-copper hover:text-copper"
                     >
-                      Submit another note
+                      {j.submitAnother}
                     </button>
                   </div>
                 </div>
@@ -316,7 +317,7 @@ export function JoinApplicationSection() {
                         htmlFor="join-name"
                         className="block text-xs font-medium text-silkscreen"
                       >
-                        Full name <span className="text-copper">*</span>
+                        {j.fullName} <span className="text-copper">*</span>
                       </label>
                       <input
                         id="join-name"
@@ -342,7 +343,7 @@ export function JoinApplicationSection() {
                         htmlFor="join-role"
                         className="block text-xs font-medium text-silkscreen"
                       >
-                        Role / Track <span className="text-copper">*</span>
+                        {j.roleTrack} <span className="text-copper">*</span>
                       </label>
                       <select
                         id="join-role"
@@ -363,7 +364,7 @@ export function JoinApplicationSection() {
                   {/* Collaboration Type */}
                   <fieldset>
                     <legend className="text-xs font-medium text-silkscreen">
-                      How would you like to work together?{" "}
+                      {j.collabQuestion}{" "}
                       <span className="text-copper">*</span>
                     </legend>
                     <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
@@ -395,7 +396,7 @@ export function JoinApplicationSection() {
                         htmlFor="join-email"
                         className="block text-xs font-medium text-silkscreen"
                       >
-                        Email <span className="text-copper">*</span>
+                        {j.email} <span className="text-copper">*</span>
                       </label>
                       <input
                         id="join-email"
@@ -422,11 +423,11 @@ export function JoinApplicationSection() {
                           htmlFor="join-phone"
                           className="block text-xs font-medium text-silkscreen"
                         >
-                          Phone / WhatsApp{" "}
-                          <span className="font-normal text-ash">(optional)</span>
+                          {j.phone}{" "}
+                          <span className="font-normal text-ash">{p.optionalTag}</span>
                         </label>
                         <span className="rounded-full bg-litho/12 px-2 py-0.5 text-[10px] font-medium text-litho">
-                          Fast response
+                          {p.fastResponseTag}
                         </span>
                       </div>
                       <input
@@ -446,7 +447,7 @@ export function JoinApplicationSection() {
                         </p>
                       ) : (
                         <p className="mt-1.5 text-[11px] text-ash">
-                          Add your WhatsApp number for faster direct feedback.
+                          {p.phoneHint}
                         </p>
                       )}
                     </div>
@@ -458,8 +459,8 @@ export function JoinApplicationSection() {
                       htmlFor="join-profile"
                       className="block text-xs font-medium text-silkscreen"
                     >
-                      GitHub, LinkedIn, or portfolio{" "}
-                      <span className="font-normal text-ash">(optional)</span>
+                      {j.profile}{" "}
+                      <span className="font-normal text-ash">{p.optionalTag}</span>
                     </label>
                     <input
                       id="join-profile"
@@ -484,7 +485,7 @@ export function JoinApplicationSection() {
                       htmlFor="join-note"
                       className="block text-xs font-medium text-silkscreen"
                     >
-                      What have you built, or how would you like to contribute?{" "}
+                      {j.noteLabel}{" "}
                       <span className="text-copper">*</span>
                     </label>
                     <textarea
@@ -494,7 +495,7 @@ export function JoinApplicationSection() {
                       rows={4}
                       value={note}
                       onChange={(e) => setNote(e.target.value)}
-                      placeholder="Share a concrete project (FPGA/ASIC design, PCB layout, compiler pass, embedded firmware, or ML paper)..."
+                      placeholder={j.notePlaceholder}
                       aria-invalid={Boolean(errors.note)}
                       className="mt-1.5 w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-base leading-relaxed text-silkscreen placeholder:text-ash/55 transition-colors focus:border-copper focus:outline-none sm:text-sm"
                     />
@@ -507,14 +508,14 @@ export function JoinApplicationSection() {
 
                   <div className="flex flex-col justify-between gap-3 pt-1 sm:flex-row sm:items-center">
                     <span className="text-xs text-ash">
-                      Read directly by Nodus Labs founders. No automated screening.
+                      {j.footerNote}
                     </span>
                     <button
                       type="submit"
                       disabled={submitting}
                       className="w-full rounded-full bg-copper px-6 py-3 text-sm font-medium text-white transition-all hover:brightness-110 disabled:opacity-60 sm:w-auto sm:py-2.5"
                     >
-                      {submitting ? "Sending..." : "Send application"}
+                      {submitting ? j.sendingBtn : j.sendBtn}
                     </button>
                   </div>
                 </form>

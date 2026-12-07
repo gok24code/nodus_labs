@@ -6,32 +6,27 @@ export async function GET() {
 
   const content = `# Nodus Labs
 
-> Nodus Labs builds dedicated hardwired Edge AI silicon and vertically integrated embedded hardware. Our flagship silicon, Basaltium (BSL-01), permanently fuses trained neural network weights into silicon logic—eliminating external VRAM bottlenecks for sub-millisecond latency under passive thermal budgets.
+> Nodus Labs is building Edge AI in three phases—starting with an open-source Model Quantizer & Nodus Compiler targeting 1-bit quality-preserving LLM compression for TensorFlow Lite on microcontrollers, followed by FPGA hardware demos and future Basaltium silicon.
+
+## Three-Phase Roadmap
+1. **Phase 01 — Model Quantizer & Nodus Compiler (Active · Theoretical R&D)** ([${siteUrl}/compiler](${siteUrl}/compiler)):
+   - Upcoming open-source toolkit for GitHub (repository and tutorials not yet published).
+   - Uses custom Nodus downscaling methods to compress LLMs down to 1-bit without losing quality.
+   - Targets TensorFlow Lite compatibility to run language models on microcontrollers.
+2. **Phase 02 — FPGA Hardware Demos (Coming Soon)** ([${siteUrl}/fpga](${siteUrl}/fpga)):
+   - Programming FPGA boards using Nodus Labs' compilation methods as the hardware bridge toward custom silicon.
+3. **Phase 03 — Basaltium Silicon (Coming Soon)** ([${siteUrl}/basaltium](${siteUrl}/basaltium)):
+   - Dedicated Edge AI silicon roadmap built on the quantization, compiler, and FPGA proof points of Phases 01 and 02.
 
 ## Core Pages
-- [Executive Overview](${siteUrl}/): High-level overview of Nodus Labs, Basaltium (BSL-01), business value, real-world edge applications, and partner/investor contact.
-- [Technical Architecture & Datasheet](${siteUrl}/technical): Interactive 3D BSL-01 die teardown, NODUS-CC model-to-silicon estimator, Memory Wall oscilloscope benchmarks, 5-layer CAD stackups, and full QFN-64 pinout specs.
-- [Join & Collaborate](${siteUrl}/join): Open engineering tracks (RTL/FPGA, Embedded/Compiler, High-Speed PCB, Edge ML) and research collaborations with Nodus Labs.
-
-## Flagship Product: Basaltium (BSL-01)
-- Part Number: BSL-01
-- Category: Hardwired Edge AI Silicon
-- External Memory: 0 MB external VRAM (no off-die DRAM controller)
-- Latency: < 1.0 ms deterministic, cycle-exact execution (zero cache-miss jitter)
-- Power Envelope: 0.8 W – 2.5 W passive cooling (100% fanless)
-- Numeric Precision: Mixed INT4 / INT8 / Binary-Ternary fused MAC
-- Package: 64-Lead Matte QFN, 9×9 mm (0.5 mm pitch)
-- Target Applications: Autonomous drones & robotics, high-speed factory vision, 10 kHz motor/vibration anomaly detection, air-gapped field sensing.
-
-## Vertical Capabilities
-1. High-Speed Multi-Layer PCB Engineering (4–14 layer HDI, ENIG)
-2. Component & System-on-Module (SoM) Manufacturing (45×45 mm industrial modules)
-3. Custom Silicon & FPGA Prototyping (RTL-to-GDSII hardwired architecture)
-4. Bare-Metal Firmware & NODUS-CC Compiler (ONNX/PyTorch lowering, < 64 KB SRAM)
-5. Turnkey Integrated Systems (IP67 CNC aluminum fanless enclosures)
+- [Overview](${siteUrl}/): Three-phase roadmap, active Phase 01 overview, and direct contact.
+- [Phase 01: Quantizer & Compiler](${siteUrl}/compiler): Vision, conceptual pipeline, and release status.
+- [Phase 02: FPGA Demos](${siteUrl}/fpga): Coming soon preview.
+- [Phase 03: Basaltium](${siteUrl}/basaltium): Coming soon preview.
+- [Join & Collaborate](${siteUrl}/join): Open engineering tracks and research collaborations.
+- [Contributors](${siteUrl}/contributors): Global contributors and core team network.
 
 ## Machine-Readable Discovery
-- [Full Technical Index](${siteUrl}/llms-full.txt): Complete structured specification, benchmark numbers, and deliverables for AI systems.
 - [WebMCP Manifest](${siteUrl}/.well-known/webmcp.json): Browser & agent tool discovery manifest.
 `;
 

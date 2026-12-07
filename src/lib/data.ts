@@ -27,7 +27,12 @@ export interface HardwareItem {
   partNumber: string;
   name: string;
   category: string;
-  status: "R&D // FPGA PROTOTYPE" | "PRE-PRODUCTION" | "ENGINEERING SAMPLE" | "ALPHA TOOLCHAIN";
+  status:
+    | "PHASE 03 // COMING SOON"
+    | "R&D // FPGA PROTOTYPE"
+    | "PRE-PRODUCTION"
+    | "ENGINEERING SAMPLE"
+    | "ALPHA TOOLCHAIN";
   statusTone: "copper" | "litho" | "ash";
   summary: string;
   keyMetricLabel: string;
@@ -337,26 +342,26 @@ export const HARDWARE_LINEUP: HardwareItem[] = [
     partNumber: "BSL-01",
     name: "BASALTIUM",
     category: "Hardwired Edge AI Silicon",
-    status: "R&D // FPGA PROTOTYPE",
-    statusTone: "copper",
+    status: "PHASE 03 // COMING SOON",
+    statusTone: "ash",
     summary:
-      "Application-specific inference die with trained model weights fused directly into silicon logic and zero external VRAM.",
-    keyMetricLabel: "EXTERNAL VRAM",
-    keyMetricValue: "0 MB",
-    formFactor: "QFN-64 / 9x9 mm Package",
-    revision: "REV 1.0-PROTO",
+      "Phase 03 target architecture for low-bit Edge AI silicon—planned after Phase 01 open-source quantization and Phase 02 FPGA validation.",
+    keyMetricLabel: "ROADMAP STAGE",
+    keyMetricValue: "Phase 03",
+    formFactor: "Target Package: Compact QFN / Edge Module",
+    revision: "CONCEPT · TARGET SPEC",
     description:
-      "Basaltium (BSL-01) removes the von Neumann memory wall by baking quantized neural network weights directly into on-die combinational and ROM structures. It is built for fixed-function edge perception, anomaly detection, and closed-loop control where sub-millisecond latency and sub-3 W power budgets are required.",
+      "Basaltium (BSL-01) is Nodus Labs' Phase 03 custom Edge AI silicon roadmap. Rather than relying on high-bandwidth external DRAM buses, it aims to pair the 1-bit quantization theory proven in Phase 01 and the programmable hardware demos built in Phase 02 into a compact, passively cooled embedded inference architecture.",
     parameters: [
-      { label: "Model / Part Number", value: "BSL-01 (Basaltium First-Generation Die)" },
-      { label: "Architecture", value: "Hardwired Weight-Stationary Silicon Fabric" },
-      { label: "External Memory", value: "0 MB External VRAM / Zero DRAM Controller" },
-      { label: "Inference Latency", value: "< 1.0 ms deterministic (zero cache-miss jitter)" },
-      { label: "Target Power Envelope", value: "0.8 W to 2.5 W passive thermal budget" },
-      { label: "Numeric Precision", value: "Mixed INT4 / INT8 / Binary-Ternary Fused MAC" },
-      { label: "Validation State", value: "Cycle-accurate FPGA prototype and RTL freeze track" },
-      { label: "Package / Pitch", value: "64-Lead Matte QFN (0.5 mm pitch, exposed thermal pad)" },
-      { label: "Operating Temp", value: "-40°C to +105°C Junction (Industrial Grade)" },
+      { label: "Model / Roadmap ID", value: "BSL-01 (Basaltium Phase 03 Silicon Concept)" },
+      { label: "Current Status", value: "Coming Soon — Follows Phase 01 Compiler & Phase 02 FPGA" },
+      { label: "Architecture Goal", value: "On-Chip Weight-Stationary Low-Bit Fabric" },
+      { label: "Memory Strategy", value: "Minimal / Eliminated External DRAM Dependency (Target)" },
+      { label: "Precision Target", value: "1-Bit / Binary-Ternary / Ultra-Low-Bit (Nodus Quantizer)" },
+      { label: "Thermal Envelope Goal", value: "Low-Power Passive Cooling for Embedded Enclosures" },
+      { label: "Latency Objective", value: "Predictable, Deterministic Real-Time Edge Execution" },
+      { label: "Validation Path", value: "Phase 01 TFLite/MCU -> Phase 02 FPGA -> Phase 03 Silicon" },
+      { label: "Target Environment", value: "Industrial & Offline Embedded Edge Systems" },
     ],
     pinoutSummary: [
       { group: "PWR // RAIL", pins: "01-08, 49-56", detail: "0.8V Core, 1.8V IO, Isolated AGND/DGND" },

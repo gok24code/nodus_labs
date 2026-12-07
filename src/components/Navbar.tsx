@@ -5,49 +5,55 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandLogo } from "./BrandMark";
 import { ThemeToggle } from "./ThemeToggle";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useLanguage } from "./LanguageProvider";
 
-const HOME_LINKS = [
-  { href: "/#overview", label: "Why Basaltium" },
-  { href: "/#basaltium", label: "Capabilities" },
-  { href: "/#applications", label: "Applications" },
-  { href: "/contributors", label: "Contributors" },
-  { href: "/technical", label: "Technical Details", isTechnical: true },
-];
-
-const TECHNICAL_LINKS = [
-  { href: "/", label: "Overview" },
-  { href: "/technical#compiler-lab", label: "Compiler Lab" },
-  { href: "/technical#architecture", label: "Architecture" },
-  { href: "/technical#hardware", label: "BSL-01 Specs" },
-  { href: "/contributors", label: "Contributors" },
-];
-
-const JOIN_LINKS = [
-  { href: "/", label: "Overview" },
-  { href: "/technical", label: "Technical Details" },
-  { href: "/contributors", label: "Contributors" },
-  { href: "/join#apply", label: "Apply" },
-];
-
-const CONTRIBUTORS_LINKS = [
-  { href: "/", label: "Overview" },
-  { href: "/technical", label: "Technical Details" },
-  { href: "/join", label: "Join Us" },
-];
+interface NavItem {
+  href: string;
+  label: string;
+  badge?: string;
+  badgeTone?: "live" | "soon";
+  activeMatch: (pathname: string) => boolean;
+}
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const pathname = usePathname();
-  const isTechnicalPage = pathname?.startsWith("/technical");
-  const isJoinPage = pathname?.startsWith("/join");
-  const isContributorsPage = pathname?.startsWith("/contributors");
-  const navLinks = isTechnicalPage
-    ? TECHNICAL_LINKS
-    : isJoinPage
-      ? JOIN_LINKS
-      : isContributorsPage
-        ? CONTRIBUTORS_LINKS
-        : HOME_LINKS;
+  const pathname = usePathname() || "/";
+  const { t } = useLanguage();
+
+  const navLinks: NavItem[] = [
+    {
+      href: "/compiler",
+      label: t.nav.phase1,
+      badge: t.nav.liveTag,
+      badgeTone: "live",
+      activeMatch: (p) => p.startsWith("/compiler"),
+    },
+    {
+      href: "/fpga",
+      label: t.nav.phase2,
+      badge: t.nav.soonTag,
+      badgeTone: "soon",
+      activeMatch: (p) => p.startsWith("/fpga"),
+    },
+    {
+      href: "/basaltium",
+      label: t.nav.phase3,
+      badge: t.nav.soonTag,
+      badgeTone: "soon",
+      activeMatch: (p) => p.startsWith("/basaltium") || p.startsWith("/technical"),
+    },
+    {
+      href: "/contributors",
+      label: t.nav.contributors,
+      activeMatch: (p) => p.startsWith("/contributors"),
+    },
+    {
+      href: "/join",
+      label: t.nav.join,
+      activeMatch: (p) => p.startsWith("/join"),
+    },
+  ];
 
   useEffect(() => {
     setMobileOpen(false);
@@ -63,9 +69,9 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline/80 bg-obsidian/82 backdrop-blur-2xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:gap-6 sm:px-8 lg:gap-8 lg:px-10">
-        {/* Left: Clean Brand Wordmark with Breathing Room */}
+    <header className="sticky top-0 z-40 border-b border-hairline/80 bg-obsidian/86 backdrop-blur-2xl">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:gap-5 sm:px-8 lg:gap-6 lg:px-10">
+        {/* Left: Brand Wordmark */}
         <Link
           href="/"
           className="inline-flex shrink-0 items-center rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-copper"
@@ -78,24 +84,32 @@ export function Navbar() {
         {/* Center: Desktop Navigation */}
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-8 lg:flex xl:gap-11"
+          className="hidden items-center gap-6 lg:flex xl:gap-8"
         >
           {navLinks.map((item) => {
-            const highlighted = Boolean("isTechnical" in item && item.isTechnical);
+            const isActive = item.activeMatch(pathname);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap text-[14px] font-medium tracking-[-0.01em] transition-colors ${
-                  highlighted
-                    ? "inline-flex items-center gap-1.5 text-copper hover:opacity-80"
-                    : "text-ash hover:text-silkscreen"
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap text-[13.5px] font-medium tracking-[-0.01em] transition-colors ${
+                  isActive
+                    ? "text-copper"
+                    : item.badgeTone === "soon"
+                      ? "text-ash/80 hover:text-silkscreen"
+                      : "text-ash hover:text-silkscreen"
                 }`}
               >
                 <span>{item.label}</span>
-                {highlighted && (
-                  <span aria-hidden="true" className="text-xs">
-                    →
+                {item.badge && (
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 font-mono text-[9.5px] font-medium leading-none ${
+                      item.badgeTone === "live"
+                        ? "bg-litho/12 text-litho"
+                        : "border border-hairline bg-subtle text-ash"
+                    }`}
+                  >
+                    {item.badge}
                   </span>
                 )}
               </Link>
@@ -103,35 +117,31 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: Desktop Actions */}
-        <div className="hidden shrink-0 items-center gap-3.5 lg:flex">
+        {/* Right: Desktop Controls */}
+        <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
+          <LanguageSwitcher compact />
           <ThemeToggle compact />
           <Link
-            href={isTechnicalPage ? "/technical#initiate" : "/#contact"}
-            className="whitespace-nowrap rounded-full bg-copper px-5 py-2 text-[13px] font-medium text-white shadow-xs transition-all hover:brightness-110"
+            href="/#contact"
+            className="whitespace-nowrap rounded-full bg-copper px-4 py-2 text-[13px] font-medium text-white shadow-xs transition-all hover:brightness-110"
           >
-            Partner With Us
+            {t.nav.partnerCta}
           </Link>
         </div>
 
         {/* Mobile & Tablet Controls (< lg) */}
-        <div className="flex items-center gap-2 sm:gap-2.5 lg:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
+          <LanguageSwitcher compact />
           <ThemeToggle compact />
-          <Link
-            href={isTechnicalPage ? "/technical#initiate" : "/#contact"}
-            className="hidden whitespace-nowrap rounded-full bg-copper px-4 py-2 text-xs font-medium text-white transition-all hover:brightness-110 md:inline-flex"
-          >
-            Partner With Us
-          </Link>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-panel"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-hairline bg-carbon px-3.5 py-2 text-xs font-medium text-silkscreen transition-colors hover:bg-subtle"
+            aria-label={mobileOpen ? t.nav.close : t.nav.menu}
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-hairline bg-carbon px-3 py-1.5 text-xs font-medium text-silkscreen transition-colors hover:bg-subtle"
           >
-            <span>{mobileOpen ? "Close" : "Menu"}</span>
+            <span>{mobileOpen ? t.nav.close : t.nav.menu}</span>
             <svg
               width="14"
               height="14"
@@ -167,44 +177,60 @@ export function Navbar() {
           mobileOpen ? "block" : "hidden"
         }`}
       >
-        <nav aria-label="Mobile" className="mx-auto max-w-7xl divide-y divide-hairline px-4 py-1 sm:px-8">
+        <nav
+          aria-label="Mobile"
+          className="mx-auto max-w-7xl divide-y divide-hairline px-4 py-1 sm:px-8"
+        >
+          <Link
+            href="/"
+            onClick={() => setMobileOpen(false)}
+            className="flex min-h-[48px] items-center justify-between py-3.5 text-sm font-medium text-silkscreen transition-colors hover:text-copper"
+          >
+            <span>{t.nav.overview}</span>
+            <span className="text-ash" aria-hidden="true">
+              →
+            </span>
+          </Link>
           {navLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[48px] items-center justify-between py-3.5 text-sm font-medium text-silkscreen transition-colors hover:text-copper"
+              className="flex min-h-[48px] items-center justify-between gap-2 py-3.5 text-sm font-medium text-silkscreen transition-colors hover:text-copper"
             >
-              <span>{item.label}</span>
+              <span className="flex items-center gap-2">
+                <span>{item.label}</span>
+                {item.badge && (
+                  <span
+                    className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-medium ${
+                      item.badgeTone === "live"
+                        ? "bg-litho/12 text-litho"
+                        : "border border-hairline bg-subtle text-ash"
+                    }`}
+                  >
+                    {item.badge}
+                  </span>
+                )}
+              </span>
               <span className="text-ash" aria-hidden="true">
                 →
               </span>
             </Link>
           ))}
-          <a
-            href="/datasheet/bsl-01.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMobileOpen(false)}
-            className="flex min-h-[48px] items-center justify-between py-3.5 text-sm font-medium text-copper transition-opacity hover:opacity-80"
-          >
-            <span>BSL-01 Datasheet (PDF)</span>
-            <span aria-hidden="true">↗</span>
-          </a>
           <div className="grid grid-cols-1 gap-2.5 py-4 min-[380px]:grid-cols-2">
             <Link
-              href={isTechnicalPage ? "/" : "/technical"}
+              href="/compiler"
               onClick={() => setMobileOpen(false)}
               className="rounded-full border border-hairline bg-subtle px-4 py-2.5 text-center text-xs font-medium text-silkscreen"
             >
-              {isTechnicalPage ? "Overview" : "Technical Details"}
+              {t.nav.phase1}
             </Link>
             <Link
-              href={isTechnicalPage ? "/technical#initiate" : "/#contact"}
+              href="/#contact"
               onClick={() => setMobileOpen(false)}
               className="rounded-full bg-copper px-4 py-2.5 text-center text-xs font-medium text-white"
             >
-              Partner With Us
+              {t.nav.partnerCta}
             </Link>
           </div>
         </nav>

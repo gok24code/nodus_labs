@@ -9,6 +9,7 @@ import {
 } from "@/lib/contributors";
 import { CircularWorldMap } from "./CircularWorldMap";
 import { ContributorLogo } from "./ContributorLogo";
+import { useLanguage } from "./LanguageProvider";
 
 type FilterGroup = "all" | "participants" | "team";
 
@@ -19,6 +20,9 @@ interface ContributorsExperienceProps {
 export function ContributorsExperience({
   initialContributors,
 }: ContributorsExperienceProps) {
+  const { t } = useLanguage();
+  const c = t.contributors;
+
   const [groupFilter, setGroupFilter] = useState<FilterGroup>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCityKey, setSelectedCityKey] = useState<string | null>(null);
@@ -107,7 +111,7 @@ export function ContributorsExperience({
         <div className="grid grid-cols-2 gap-6 sm:flex sm:flex-wrap sm:items-center sm:gap-10">
           <div>
             <div className="font-mono text-[11px] text-ash uppercase">
-              Total Network
+              {c.totalNetwork}
             </div>
             <div className="mt-0.5 font-mono text-xl font-semibold text-silkscreen">
               {counts.total}
@@ -115,7 +119,7 @@ export function ContributorsExperience({
           </div>
           <div>
             <div className="font-mono text-[11px] text-ash uppercase">
-              Participants
+              {c.participants}
             </div>
             <div className="mt-0.5 font-mono text-xl font-semibold text-copper">
               {counts.participants}
@@ -123,7 +127,7 @@ export function ContributorsExperience({
           </div>
           <div>
             <div className="font-mono text-[11px] text-ash uppercase">
-              Core Team
+              {c.coreTeam}
             </div>
             <div className="mt-0.5 font-mono text-xl font-semibold text-litho">
               {counts.team}
@@ -131,12 +135,12 @@ export function ContributorsExperience({
           </div>
           <div>
             <div className="font-mono text-[11px] text-ash uppercase">
-              Footprint
+              {c.footprint}
             </div>
             <div className="mt-0.5 font-mono text-xl font-semibold text-silkscreen">
               {counts.cities}{" "}
               <span className="text-xs font-normal text-ash">
-                cities · {counts.countries} countries
+                {c.citiesLabel} · {counts.countries} {c.countriesLabel}
               </span>
             </div>
           </div>
@@ -146,7 +150,7 @@ export function ContributorsExperience({
           href="/#contact"
           className="inline-flex w-fit items-center gap-1.5 rounded-full border border-hairline bg-carbon px-4 py-2 text-xs font-medium text-silkscreen transition-colors hover:border-copper/40 hover:text-copper"
         >
-          <span>Join the BSL-01 network</span>
+          <span>{c.joinNetworkCta}</span>
           <span aria-hidden="true">→</span>
         </Link>
       </div>
@@ -160,13 +164,13 @@ export function ContributorsExperience({
         >
           {(
             [
-              { id: "all", label: "All Network", count: counts.total },
+              { id: "all", label: c.allNetwork, count: counts.total },
               {
                 id: "participants",
-                label: "Participants",
+                label: c.participants,
                 count: counts.participants,
               },
-              { id: "team", label: "Core Team", count: counts.team },
+              { id: "team", label: c.coreTeam, count: counts.team },
             ] as const
           ).map((tab) => {
             const active = groupFilter === tab.id;
@@ -197,7 +201,7 @@ export function ContributorsExperience({
             type="search"
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
-            placeholder="Filter by name, nickname, role, city..."
+            placeholder={c.searchPlaceholder}
             aria-label="Search contributors"
             className="w-full rounded-full border border-hairline bg-carbon px-4 py-2 text-xs text-silkscreen placeholder:text-ash/70 focus:border-copper focus:outline-none"
           />
@@ -224,12 +228,12 @@ export function ContributorsExperience({
           <div className="flex items-center justify-between gap-2 border-b border-hairline pb-3.5">
             <div>
               <p className="font-mono text-[11px] tracking-[0.06em] text-ash uppercase">
-                {activeCluster ? "Focused Hub" : "Regional Density"}
+                {activeCluster ? c.focusedHub : c.regionalDensity}
               </p>
               <h2 className="mt-0.5 text-base font-semibold text-silkscreen">
                 {activeCluster
                   ? `${activeCluster.city}, ${activeCluster.country}`
-                  : "Active City Hubs"}
+                  : c.activeCityHubs}
               </h2>
             </div>
             {activeCluster && (
@@ -238,7 +242,7 @@ export function ContributorsExperience({
                 onClick={() => setSelectedCityKey(null)}
                 className="rounded-full border border-hairline bg-subtle px-3 py-1 font-mono text-[11px] text-ash transition-colors hover:text-silkscreen"
               >
-                All cities
+                {c.allCities}
               </button>
             )}
           </div>
@@ -301,8 +305,7 @@ export function ContributorsExperience({
           </div>
 
           <p className="mt-4 border-t border-hairline pt-3.5 text-[11px] leading-relaxed text-ash">
-            Select any city hub or click a node on the globe to inspect its
-            location and filter the directory below.
+            {c.mapHint}
           </p>
         </aside>
       </div>
@@ -312,12 +315,12 @@ export function ContributorsExperience({
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="font-mono text-[11px] tracking-[0.08em] text-ash uppercase">
-              Verified Directory
+              {c.verifiedDirectory}
             </p>
             <h2 className="mt-1 font-display text-2xl font-semibold tracking-[-0.025em] text-silkscreen">
               {activeCluster
-                ? `${activeCluster.city} Contributors (${visibleCards.length})`
-                : `Global Roster (${visibleCards.length})`}
+                ? `${activeCluster.city} (${visibleCards.length})`
+                : `${c.globalRoster} (${visibleCards.length})`}
             </h2>
           </div>
 
@@ -331,7 +334,7 @@ export function ContributorsExperience({
               }}
               className="rounded-full border border-hairline bg-subtle px-3.5 py-1.5 text-xs font-medium text-ash transition-colors hover:text-silkscreen"
             >
-              Reset all filters
+              {c.resetFilters}
             </button>
           )}
         </div>
@@ -339,14 +342,10 @@ export function ContributorsExperience({
         {visibleCards.length === 0 ? (
           <div className="soft-card rounded-3xl px-6 py-12 text-center">
             <p className="text-sm font-medium text-silkscreen">
-              {initialContributors.length === 0
-                ? "No verified contributors published yet."
-                : "No contributors matched your filter."}
+              {initialContributors.length === 0 ? c.emptyTitle : c.noMatchTitle}
             </p>
             <p className="mt-1.5 text-xs text-ash">
-              {initialContributors.length === 0
-                ? "Verified organizations and Nodus Labs core team hubs will be listed here live."
-                : "Try clearing your search term or switching back to All Network."}
+              {initialContributors.length === 0 ? c.emptySub : c.noMatchSub}
             </p>
           </div>
         ) : (
@@ -415,7 +414,7 @@ export function ContributorsExperience({
                       onClick={() => handleFocusCityFromCard(entry)}
                       className="font-mono text-[11px] font-medium text-copper transition-opacity hover:opacity-75"
                     >
-                      Locate →
+                      {c.locate}
                     </button>
                   </div>
                 </article>

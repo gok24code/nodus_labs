@@ -1,8 +1,13 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { BrandLogo } from "./BrandMark";
+import { useLanguage } from "./LanguageProvider";
 
 export function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="border-t border-hairline bg-obsidian">
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
@@ -12,8 +17,7 @@ export function Footer() {
               <BrandLogo size={24} />
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-ash">
-              Hardwired Edge AI silicon and embedded hardware systems. Home of
-              Basaltium (<span className="font-mono text-xs text-silkscreen">BSL-01</span>).
+              {t.footer.tagline}
             </p>
           </div>
 
@@ -21,53 +25,57 @@ export function Footer() {
             aria-label="Footer navigation"
             className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm text-ash sm:flex sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-3"
           >
-            <Link href="/" className="py-1 transition-colors hover:text-silkscreen">
-              Overview
-            </Link>
-            <Link href="/technical" className="py-1 transition-colors hover:text-silkscreen">
-              Technical Details
+            <Link
+              href="/"
+              className="py-1 transition-colors hover:text-silkscreen"
+            >
+              {t.nav.overview}
             </Link>
             <Link
-              href="/technical#architecture"
+              href="/compiler"
               className="py-1 transition-colors hover:text-silkscreen"
             >
-              Architecture
+              {t.nav.phase1}
             </Link>
-            <a
-              href="/datasheet/bsl-01.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/fpga"
               className="py-1 transition-colors hover:text-silkscreen"
             >
-              BSL-01 PDF ↗
-            </a>
+              {t.nav.phase2}
+            </Link>
+            <Link
+              href="/basaltium"
+              className="py-1 transition-colors hover:text-silkscreen"
+            >
+              {t.nav.phase3}
+            </Link>
             <Link
               href="/join"
               className="py-1 transition-colors hover:text-silkscreen"
             >
-              Join Us
+              {t.nav.join}
             </Link>
             <Link
               href="/contributors"
               className="py-1 transition-colors hover:text-silkscreen"
             >
-              Contributors
+              {t.nav.contributors}
             </Link>
             <Link
               href="/#contact"
               className="py-1 font-medium text-copper transition-opacity hover:opacity-80"
             >
-              Partner With Us
+              {t.nav.partnerCta}
             </Link>
           </nav>
         </div>
 
         <div className="mt-6 flex flex-col justify-between gap-3 text-xs text-ash sm:flex-row sm:items-center">
           <span className="font-mono text-silkscreen">
-            Basaltium BSL-01
+            {t.footer.roadmapBadge}
           </span>
           <div>
-            &copy; {new Date().getFullYear()} Nodus Labs. All rights reserved.
+            &copy; {new Date().getFullYear()} {t.footer.rights}
           </div>
         </div>
       </div>

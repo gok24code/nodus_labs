@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter } from "next/font/google";
 import { WebMcpProvider } from "@/components/WebMcpProvider";
 import { TrafficTracker } from "@/components/TrafficTracker";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -24,22 +25,22 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Nodus Labs | Basaltium (BSL-01) Edge AI Silicon",
+    default: "Nodus Labs | 1-Bit LLM Compiler, FPGA Demos & Edge AI Silicon",
     template: "%s | Nodus Labs",
   },
   description:
-    "Nodus Labs designs Basaltium (BSL-01), an Edge AI chip with trained models built directly into silicon. Zero external memory, sub-millisecond latency, and fanless power under 2.5 W.",
+    "Nodus Labs builds edge AI in three phases: Phase 01 open-source Model Quantizer & Nodus Compiler for 1-bit TensorFlow Lite LLMs on microcontrollers, followed by Phase 02 FPGA demos and Phase 03 Basaltium silicon.",
   keywords: [
     "Nodus Labs",
+    "Model Quantizer",
+    "Nodus Compiler",
+    "1-Bit LLM",
+    "TensorFlow Lite",
+    "Microcontroller LLM",
+    "FPGA Demos",
     "Basaltium",
-    "BSL-01",
-    "Hardwired Silicon",
-    "Edge AI ASIC",
-    "Zero VRAM AI",
-    "Embedded Systems",
-    "Custom PCB Design",
-    "FPGA to ASIC",
-    "Deterministic Edge AI",
+    "Edge AI",
+    "Open Source Quantization",
   ],
   authors: [{ name: "Nodus Labs" }],
   creator: "Nodus Labs",
@@ -52,15 +53,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "Nodus Labs",
-    title: "Nodus Labs | Basaltium (BSL-01) Edge AI Silicon",
+    title: "Nodus Labs | 1-Bit LLM Compiler, FPGA Demos & Basaltium Roadmap",
     description:
-      "Trained AI models built directly into silicon. 0 MB external VRAM, sub-millisecond latency, and passive cooling under 2.5 W.",
+      "Three-phase Edge AI engineering: Phase 01 open-source Model Quantizer & Nodus Compiler for 1-bit TensorFlow Lite LLMs on microcontrollers, Phase 02 FPGA demos, and Phase 03 Basaltium silicon.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nodus Labs | Basaltium (BSL-01) Edge AI Silicon",
+    title: "Nodus Labs | 1-Bit LLM Compiler, FPGA Demos & Basaltium Roadmap",
     description:
-      "Trained AI models built directly into silicon. 0 MB external VRAM, sub-millisecond latency, and fanless operation.",
+      "Phase 01 active: open-source 1-bit LLM downscaling & TensorFlow Lite compilation for microcontrollers. Phase 02 FPGA & Phase 03 Basaltium coming soon.",
   },
   robots: {
     index: true,
@@ -182,9 +183,11 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="bg-obsidian text-silkscreen font-sans antialiased selection:bg-copper/15 selection:text-silkscreen">
-        <WebMcpProvider />
-        <TrafficTracker />
-        {children}
+        <LanguageProvider>
+          <WebMcpProvider />
+          <TrafficTracker />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );
