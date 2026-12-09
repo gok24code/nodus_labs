@@ -3,7 +3,7 @@ import { IBM_Plex_Mono, Inter } from "next/font/google";
 import { WebMcpProvider } from "@/components/WebMcpProvider";
 import { TrafficTracker } from "@/components/TrafficTracker";
 import { LanguageProvider } from "@/components/LanguageProvider";
-import { getSiteUrl } from "@/lib/site";
+import { getSiteUrl, NODUS_COMPILER_REPO_URL } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -41,6 +41,7 @@ export const metadata: Metadata = {
     "Basaltium",
     "Edge AI",
     "Open Source Quantization",
+    "Apache 2.0",
   ],
   authors: [{ name: "Nodus Labs" }],
   creator: "Nodus Labs",
@@ -95,6 +96,7 @@ const STRUCTURED_DATA = {
       "@id": `${siteUrl}/#organization`,
       name: "Nodus Labs",
       url: siteUrl,
+      sameAs: [NODUS_COMPILER_REPO_URL],
       description:
         "Hardware company designing hardwired Edge AI silicon (Basaltium BSL-01) and vertically integrated PCB, SoM, firmware, and embedded systems.",
       knowsAbout: [

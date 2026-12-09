@@ -2,8 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { BrandLogo } from "./BrandMark";
+import { BrandLogo, GitHubIcon } from "./BrandMark";
 import { useLanguage } from "./LanguageProvider";
+import { NODUS_COMPILER_REPO_URL } from "@/lib/site";
 
 export function Footer() {
   const { t } = useLanguage();
@@ -61,6 +62,15 @@ export function Footer() {
             >
               {t.nav.contributors}
             </Link>
+            <a
+              href={NODUS_COMPILER_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 py-1 transition-colors hover:text-silkscreen"
+            >
+              <GitHubIcon size={14} />
+              <span>{t.nav.github}</span>
+            </a>
             <Link
               href="/#contact"
               className="py-1 font-medium text-copper transition-opacity hover:opacity-80"

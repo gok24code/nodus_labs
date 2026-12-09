@@ -14,6 +14,7 @@ export const en: TranslationDictionary = {
     soonTag: "Soon",
     liveTag: "Phase 01",
     languageLabel: "Language",
+    github: "GitHub",
   },
   comingSoon: {
     title: "Coming Soon",
@@ -33,15 +34,16 @@ export const en: TranslationDictionary = {
     heroDescription:
       "We are building edge AI from the ground up in three disciplined stages—starting today with an open-source Model Quantizer and Nodus Compiler engineered to run TensorFlow Lite LLMs on microcontrollers down to 1-bit without losing quality.",
     heroPrimaryCta: "Explore Phase 01: Compiler",
+    heroGithubCta: "GitHub · Apache 2.0",
     heroSecondaryCta: "View 3-Phase Plan",
     heroJoinCta: "Join the team",
     statusRibbonLabel: "Current Focus",
-    statusRibbonValue: "Phase 01 — Theoretical R&D in progress",
+    statusRibbonValue: "Phase 01 — Open-Source on GitHub (Apache 2.0)",
     metrics: [
       {
         value: "Phase 01",
         label: "Active Now",
-        detail: "Open-source Model Quantizer & Nodus Compiler.",
+        detail: "Open-source Model Quantizer & Nodus Compiler (Apache 2.0).",
       },
       {
         value: "1-Bit",
@@ -66,7 +68,7 @@ export const en: TranslationDictionary = {
     phases: [
       {
         code: "PHASE 01",
-        status: "Active · Open-Source R&D",
+        status: "Live · Apache 2.0 Open-Source",
         isActive: true,
         title: "Model Quantizer & Nodus Compiler",
         summary:
@@ -74,7 +76,7 @@ export const en: TranslationDictionary = {
         highlights: [
           "Proprietary Nodus downscaling & 1-bit quantization research",
           "TensorFlow Lite compatible pipeline targeting microcontrollers",
-          "Planned public GitHub release with open extensibility",
+          "Published open-source on GitHub under the Apache 2.0 license",
         ],
         cta: "Inspect Phase 01",
         href: "/compiler",
@@ -139,38 +141,39 @@ export const en: TranslationDictionary = {
       {
         index: "04",
         tag: "Open Source",
-        title: "Built to Be Open & Extensible on GitHub",
+        title: "Open & Extensible on GitHub (Apache 2.0)",
         description:
-          "Once the theoretical foundation matures into our first public milestone, the tool will be shared openly on GitHub so embedded and ML builders can inspect, use, and extend it.",
+          "Shared openly on GitHub under the Apache 2.0 license so embedded and ML builders can inspect the codebase, run experiments, and extend it directly.",
       },
     ],
     bridgeEyebrow: "Open Research & Collaboration",
     bridgeTitle: "Interested in 1-bit quantization, TFLite, or embedded LLMs?",
     bridgeDescription:
-      "Our team is deep in Phase 01 theoretical development. Explore the Nodus Quantizer & Compiler vision or reach out if you want to collaborate as a researcher or engineer.",
+      "Nodus Compiler is now live on GitHub under Apache 2.0. Inspect the repository, explore the Phase 01 architecture, or reach out to collaborate as a researcher or engineer.",
     bridgePrimaryCta: "Explore Quantizer & Compiler",
     bridgeSecondaryCta: "Join or Collaborate",
   },
   compiler: {
     breadcrumbCurrent: "Phase 01 · Quantizer & Compiler",
     eyebrow: "Phase 01 / Open-Source Initiative",
-    statusPill: "Theoretical R&D Active · Repository Not Yet Published",
+    statusPill: "Open-Source on GitHub · Apache 2.0",
     title: "Model Quantizer & Nodus Compiler.",
     subtitle:
-      "An upcoming open-source toolkit designed to downscale and quantize LLMs into TensorFlow Lite compatible formats—using Nodus Labs' own downscaling methods to preserve quality down to 1-bit and bring language models to microcontrollers.",
+      "An open-source toolkit licensed under Apache 2.0 designed to downscale and quantize LLMs into TensorFlow Lite compatible formats—using Nodus Labs' own downscaling methods to preserve quality down to 1-bit and bring language models to microcontrollers.",
+    githubCta: "View on GitHub",
     primaryCta: "Collaborate on Phase 01",
     secondaryCta: "Contact the team",
     specsStrip: [
       { label: "Target Precision", value: "Down to 1-Bit" },
       { label: "Runtime Format", value: "TensorFlow Lite" },
       { label: "Target Hardware", value: "Microcontrollers" },
-      { label: "License Model", value: "Open-Source (GitHub)" },
+      { label: "License Model", value: "Apache 2.0 (GitHub)" },
     ],
-    pipelineEyebrow: "Conceptual Architecture",
-    pipelineTitle: "How the Nodus downscaling pipeline is being designed.",
+    pipelineEyebrow: "Architecture",
+    pipelineTitle: "How the Nodus downscaling pipeline is designed.",
     pipelineSubtitle:
-      "Our team is currently finalizing the mathematical and algorithmic foundations of this pipeline before publishing the open-source repository and step-by-step setup guides.",
-    pipelineBadge: "CONCEPTUAL FLOW · THEORETICAL STAGE",
+      "Explore the open-source Nodus Compiler repository on GitHub as we continue refining the mathematical, quantization, and lowering passes across every stage.",
+    pipelineBadge: "OPEN-SOURCE PIPELINE · APACHE 2.0",
     pipelineStages: [
       {
         step: "01",
@@ -226,25 +229,25 @@ export const en: TranslationDictionary = {
       },
       {
         index: "04",
-        tag: "Community Open",
-        title: "Open-Source & Extensible Architecture",
+        tag: "Apache 2.0",
+        title: "Open-Source & Extensible on GitHub",
         description:
-          "The compiler and quantizer are being structured cleanly for public GitHub release so developers and researchers can inspect every pass, add passes, and contribute improvements.",
+          "Published openly on GitHub under the Apache 2.0 license so developers and researchers can inspect every pass, build custom passes, and contribute improvements directly.",
       },
     ],
-    openSourceEyebrow: "Release Status",
-    openSourceTitle: "Currently in active theoretical development.",
+    openSourceEyebrow: "Open-Source Repository",
+    openSourceTitle: "Now open-source on GitHub under Apache 2.0.",
     openSourceBody:
-      "We have not created the public GitHub repository or published installation tutorials yet. Our team is focused on validating the theoretical downscaling and 1-bit quality preservation proofs first so that the initial public release is clean, reproducible, and genuinely useful.",
+      "The Nodus Compiler repository is now publicly available on GitHub under the Apache 2.0 license. Clone the codebase, inspect our quantization and compilation work, open issues, or submit pull requests as we iterate toward microcontroller-ready releases.",
     openSourcePoints: [
-      "Public GitHub repository will open once theoretical validation completes",
-      "Hands-on installation guides and MCU walkthroughs will ship alongside v0.1",
-      "Designed from day one to welcome external contributors and custom passes",
+      "Public GitHub repository live at github.com/gok24code/nodus_compiler",
+      "Permissive Apache 2.0 license for research, embedded projects, and commercial use",
+      "Open to external contributors, benchmarks, issues, and custom compiler passes",
     ],
-    openSourceStatusLabel: "GitHub Repository & Tutorials",
-    openSourceStatusValue: "Preparing initial public release",
+    openSourceStatusLabel: "GitHub Repository · Apache 2.0",
+    openSourceStatusValue: "Publicly available on GitHub",
     openSourceNote:
-      "Want early notice or interested in contributing to the theoretical & compiler foundations? Reach out to our team directly.",
+      "Star the repo, inspect the source code, or reach out directly if you want to collaborate on 1-bit quantization and compiler engineering.",
     openSourceJoinCta: "Join as a contributor",
     openSourceContactCta: "Get in touch",
     nextPhasesTitle: "What follows after Phase 01",
@@ -452,6 +455,7 @@ export const tr: TranslationDictionary = {
     soonTag: "Yakında",
     liveTag: "Aşama 01",
     languageLabel: "Dil",
+    github: "GitHub",
   },
   comingSoon: {
     title: "Coming Soon",
@@ -471,15 +475,16 @@ export const tr: TranslationDictionary = {
     heroDescription:
       "Uç yapay zekayı üç disiplinli aşamada sıfırdan inşa ediyoruz: İlk adımda, LLM modellerini TensorFlow Lite uyumlu biçimde 1 bitte bile kalite kaybetmeden küçülterek mikrodenetleyicilerde çalıştırmayı hedefleyen açık kaynak Model Quantizer ve Nodus Compiler aracı üzerinde çalışıyoruz.",
     heroPrimaryCta: "Aşama 01'i İncele: Compiler",
+    heroGithubCta: "GitHub · Apache 2.0",
     heroSecondaryCta: "3 Aşamalı Planı Gör",
     heroJoinCta: "Ekibe katıl",
     statusRibbonLabel: "Güncel Odak",
-    statusRibbonValue: "Aşama 01 — Teorik Ar-Ge sürüyor",
+    statusRibbonValue: "Aşama 01 — GitHub'da Açık Kaynak (Apache 2.0)",
     metrics: [
       {
         value: "Aşama 01",
         label: "Şu An Aktif",
-        detail: "Açık kaynak Model Quantizer & Nodus Compiler.",
+        detail: "Apache 2.0 açık kaynak Model Quantizer & Nodus Compiler.",
       },
       {
         value: "1-Bit",
@@ -504,7 +509,7 @@ export const tr: TranslationDictionary = {
     phases: [
       {
         code: "AŞAMA 01",
-        status: "Aktif · Açık Kaynak Ar-Ge",
+        status: "Yayında · Apache 2.0 Açık Kaynak",
         isActive: true,
         title: "Model Quantizer & Nodus Compiler",
         summary:
@@ -512,7 +517,7 @@ export const tr: TranslationDictionary = {
         highlights: [
           "Özgün Nodus downscale & 1-bit kuantizasyon araştırması",
           "Mikrodenetleyicileri hedefleyen TensorFlow Lite uyumlu yapı",
-          "GitHub'da açık kaynak ve geliştirilmeye açık olarak paylaşım hedefi",
+          "Apache 2.0 lisansıyla GitHub'da açık kaynak olarak yayında",
         ],
         cta: "Aşama 01'i İncele",
         href: "/compiler",
@@ -577,38 +582,39 @@ export const tr: TranslationDictionary = {
       {
         index: "04",
         tag: "Açık Kaynak",
-        title: "GitHub'da Geliştirilmeye Açık Mimari",
+        title: "Apache 2.0 ile GitHub'da Geliştirilmeye Açık",
         description:
-          "Teorik altyapı ilk kararlı sürümüne ulaştığında araç açık kaynak olarak GitHub'da paylaşılacak ve topluluğun katkısına açık olacak.",
+          "Nodus Compiler, Apache 2.0 lisansıyla GitHub'da açık kaynak olarak paylaşıldı; geliştiriciler ve araştırmacılar kodu inceleyip doğrudan katkı sunabiliyor.",
       },
     ],
     bridgeEyebrow: "Açık Araştırma & İş Birliği",
     bridgeTitle: "1-bit kuantizasyon, TFLite veya gömülü LLM ile mi ilgileniyorsunuz?",
     bridgeDescription:
-      "Ekibimiz şu an Aşama 01'in teorik temelini yoğun biçimde geliştiriyor. Nodus Quantizer & Compiler yaklaşımını inceleyin ya da araştırmacı/mühendis olarak bize ulaşın.",
+      "Nodus Compiler şimdi Apache 2.0 lisansıyla GitHub'da yayında. Repoyu inceleyin, Aşama 01 mimarisine göz atın ya da araştırmacı/mühendis olarak bizimle iş birliği yapın.",
     bridgePrimaryCta: "Quantizer & Compiler'ı İncele",
     bridgeSecondaryCta: "Katıl veya İş Birliği Yap",
   },
   compiler: {
     breadcrumbCurrent: "Aşama 01 · Quantizer & Compiler",
     eyebrow: "Aşama 01 / Açık Kaynak Girişimi",
-    statusPill: "Teorik Ar-Ge Aktif · GitHub Reposu Henüz Yayınlanmadı",
+    statusPill: "GitHub'da Açık Kaynak · Apache 2.0",
     title: "Model Quantizer & Nodus Compiler.",
     subtitle:
-      "LLM modellerini kendimize özgü downscale yöntemleriyle TensorFlow Lite uyumlu şekilde küçültüp 1 bitte bile kalitesini koruyarak mikrodenetleyicilerde çalıştırmayı hedefleyen, açık kaynak ve geliştirilmeye açık aracımız.",
+      "LLM modellerini kendimize özgü downscale yöntemleriyle TensorFlow Lite uyumlu şekilde küçültüp 1 bitte bile kalitesini koruyarak mikrodenetleyicilerde çalıştırmayı hedefleyen, Apache 2.0 lisanslı açık kaynak aracımız.",
+    githubCta: "GitHub'da İncele",
     primaryCta: "Aşama 01'e Katkı Sağla",
     secondaryCta: "Ekiple İletişime Geç",
     specsStrip: [
       { label: "Hedef Hassasiyet", value: "1-Bit'e Kadar" },
       { label: "Çalışma Biçimi", value: "TensorFlow Lite" },
       { label: "Hedef Donanım", value: "Mikrodenetleyiciler" },
-      { label: "Paylaşım Modeli", value: "Açık Kaynak (GitHub)" },
+      { label: "Lisans Modeli", value: "Apache 2.0 (GitHub)" },
     ],
-    pipelineEyebrow: "Kavramsal Mimari",
+    pipelineEyebrow: "Mimari",
     pipelineTitle: "Nodus downscale ve derleme hattı nasıl tasarlanıyor?",
     pipelineSubtitle:
-      "Açık kaynak GitHub reposu ve kurulum rehberlerini paylaşmadan önce, bu hattın matematiksel ve algoritmik temellerini doğruluyoruz.",
-    pipelineBadge: "KAVRAMSAL AKIŞ · TEORİK AŞAMA",
+      "Açık kaynak Nodus Compiler reposunu GitHub üzerinden inceleyebilir, her aşamadaki kuantizasyon ve derleme adımlarının gelişimini takip edebilirsiniz.",
+    pipelineBadge: "AÇIK KAYNAK AKIŞ · APACHE 2.0",
     pipelineStages: [
       {
         step: "01",
@@ -664,25 +670,25 @@ export const tr: TranslationDictionary = {
       },
       {
         index: "04",
-        tag: "Açık Topluluk",
-        title: "Açık Kaynak ve Geliştirilmeye Açık Yapı",
+        tag: "Apache 2.0",
+        title: "GitHub'da Açık Kaynak ve Geliştirilmeye Açık",
         description:
-          "Araç en baştan GitHub'da paylaşılacak şekilde modüler kurgulanıyor; araştırmacılar ve gömülü sistem geliştiricileri inceleyip kendi katkılarını ekleyebilecek.",
+          "Apache 2.0 lisansıyla GitHub'da herkese açık olarak paylaşıldı; araştırmacılar ve gömülü sistem geliştiricileri kodu inceleyip kendi katkılarını ekleyebiliyor.",
       },
     ],
-    openSourceEyebrow: "Yayın Durumu",
-    openSourceTitle: "Şu anda teorik çalışma aşamasındayız.",
+    openSourceEyebrow: "Açık Kaynak Deposu",
+    openSourceTitle: "Apache 2.0 lisansıyla GitHub'da yayında.",
     openSourceBody:
-      "GitHub reposu henüz oluşturulmadı ve kurulum tutorialları şu aşamada yayında değil. Ekibimiz ilk açık sürümün sağlam, tekrarlanabilir ve gerçekten faydalı olması için teorik downscale ve 1-bit kalite koruma altyapısını tamamlamaya odaklanıyor.",
+      "Nodus Compiler deposu artık Apache 2.0 lisansıyla GitHub üzerinde herkese açık. Kaynak kodu inceleyin, klonlayın, issue açın veya pull request göndererek mikrodenetleyici odaklı 1-bit derleyici geliştirmesine doğrudan katılın.",
     openSourcePoints: [
-      "Teorik doğrulama tamamlandığında açık kaynak GitHub reposu açılacak",
-      "Kurulum tutorialları ve MCU örnekleri ilk açık sürümle birlikte eklenecek",
-      "Topluluk katkısına ve yeni optimizasyon adımlarına açık mimari",
+      "github.com/gok24code/nodus_compiler adresinde herkese açık GitHub reposu",
+      "Araştırma, gömülü projeler ve ticari kullanım için Apache 2.0 lisansı",
+      "Topluluk katkısına, issue/PR desteğine ve yeni optimizasyon adımlarına açık mimari",
     ],
-    openSourceStatusLabel: "GitHub Reposu & Tutoriallar",
-    openSourceStatusValue: "İlk açık sürüm hazırlanıyor",
+    openSourceStatusLabel: "GitHub Reposu · Apache 2.0",
+    openSourceStatusValue: "GitHub'da herkese açık",
     openSourceNote:
-      "Teorik aşamada katkı sunmak veya yayınlandığında ilk haberdar olanlar arasında yer almak için bize doğrudan yazabilirsiniz.",
+      "Repoyu inceleyip yıldızlayabilir veya 1-bit kuantizasyon ve derleyici geliştirme sürecinde katkı sağlamak için ekibimizle iletişime geçebilirsiniz.",
     openSourceJoinCta: "Katkıcı Olarak Başvur",
     openSourceContactCta: "İletişime Geç",
     nextPhasesTitle: "Aşama 01'den sonraki adımlar",

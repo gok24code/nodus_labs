@@ -41,6 +41,7 @@ export interface TranslationDictionary {
     soonTag: string;
     liveTag: string;
     languageLabel: string;
+    github: string;
   };
   comingSoon: {
     title: string;
@@ -57,6 +58,7 @@ export interface TranslationDictionary {
     heroTitle: string;
     heroDescription: string;
     heroPrimaryCta: string;
+    heroGithubCta: string;
     heroSecondaryCta: string;
     heroJoinCta: string;
     statusRibbonLabel: string;
@@ -100,6 +102,7 @@ export interface TranslationDictionary {
     statusPill: string;
     title: string;
     subtitle: string;
+    githubCta: string;
     primaryCta: string;
     secondaryCta: string;
     specsStrip: {

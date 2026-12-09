@@ -3,11 +3,17 @@
 import React from "react";
 import Link from "next/link";
 import { Navbar } from "./Navbar";
+import { GitHubIcon } from "./BrandMark";
 import { SpatialBackground } from "./SpatialBackground";
 import { ScrollReveal } from "./ScrollReveal";
 import { PartnerSection } from "./PartnerSection";
 import { Footer } from "./Footer";
 import { useLanguage } from "./LanguageProvider";
+import {
+  NODUS_COMPILER_LICENSE,
+  NODUS_COMPILER_REPO_SLUG,
+  NODUS_COMPILER_REPO_URL,
+} from "@/lib/site";
 
 export function CompilerShowcase() {
   const { t } = useLanguage();
@@ -37,10 +43,16 @@ export function CompilerShowcase() {
                     {c.breadcrumbCurrent}
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-litho/30 bg-litho/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-litho">
+                <a
+                  href={NODUS_COMPILER_REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-litho/30 bg-litho/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-litho transition-colors hover:border-litho/60 hover:bg-litho/15"
+                >
                   <span className="h-1.5 w-1.5 rounded-full bg-litho animate-status-blink" />
                   <span>{c.statusPill}</span>
-                </span>
+                  <span aria-hidden="true">↗</span>
+                </a>
               </div>
 
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
@@ -58,17 +70,28 @@ export function CompilerShowcase() {
                   </p>
 
                   <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+                    <a
+                      href={NODUS_COMPILER_REPO_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-copper px-6 py-3 text-sm font-medium text-white transition-all hover:brightness-110 sm:w-auto"
+                    >
+                      <GitHubIcon size={16} />
+                      <span>{c.githubCta}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
                     <Link
                       href="/join"
-                      className="inline-flex w-full items-center justify-center rounded-full bg-copper px-6 py-3 text-sm font-medium text-white transition-all hover:brightness-110 sm:w-auto"
+                      className="inline-flex w-full items-center justify-center rounded-full border border-hairline bg-carbon px-5 py-3 text-sm font-medium text-silkscreen transition-colors hover:border-copper/50 hover:text-copper sm:w-auto"
                     >
                       {c.primaryCta}
                     </Link>
                     <a
                       href="#compiler-contact"
-                      className="inline-flex w-full items-center justify-center rounded-full border border-hairline bg-carbon px-5 py-3 text-sm font-medium text-silkscreen transition-colors hover:border-copper/50 hover:text-copper sm:w-auto"
+                      className="inline-flex items-center justify-center gap-1.5 px-2 py-2 text-sm font-medium text-silkscreen transition-colors hover:text-copper sm:justify-start"
                     >
-                      {c.secondaryCta}
+                      <span>{c.secondaryCta}</span>
+                      <span aria-hidden="true">→</span>
                     </a>
                   </div>
                 </div>
@@ -140,7 +163,7 @@ export function CompilerShowcase() {
                       </div>
                       <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] text-[#86868B]">
                         <span>TFLITE MICRO COMPATIBLE</span>
-                        <span>OPEN-SOURCE</span>
+                        <span className="text-[#32D74B]">APACHE 2.0 · OPEN-SOURCE</span>
                       </div>
                     </div>
                   </div>
@@ -278,7 +301,7 @@ export function CompilerShowcase() {
             </section>
           </ScrollReveal>
 
-          {/* HONEST RELEASE STATUS — No fake repo links or tutorials yet */}
+          {/* OPEN-SOURCE REPOSITORY — Live on GitHub under Apache 2.0 */}
           <ScrollReveal>
             <section className="border-t border-hairline bg-subtle/45 py-16 sm:py-24">
               <div className="mx-auto max-w-6xl px-4 sm:px-8">
@@ -309,30 +332,66 @@ export function CompilerShowcase() {
                         <span className="font-mono text-xs text-ash">
                           {c.openSourceStatusLabel}
                         </span>
-                        <span className="rounded-full bg-copper/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-copper">
-                          PHASE 01
+                        <span className="rounded-full bg-litho/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-litho">
+                          {NODUS_COMPILER_LICENSE.toUpperCase()}
                         </span>
                       </div>
                       <p className="mt-4 font-display text-lg font-semibold text-silkscreen">
                         {c.openSourceStatusValue}
                       </p>
-                      <p className="mt-2 text-xs leading-relaxed text-ash sm:text-sm">
+
+                      <a
+                        href={NODUS_COMPILER_REPO_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-hairline bg-subtle/80 px-4 py-3 text-xs transition-colors hover:border-copper/50"
+                      >
+                        <span className="flex min-w-0 items-center gap-2.5">
+                          <GitHubIcon
+                            size={18}
+                            className="shrink-0 text-silkscreen"
+                          />
+                          <span className="truncate font-mono font-medium text-silkscreen">
+                            {NODUS_COMPILER_REPO_SLUG}
+                          </span>
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="shrink-0 font-mono text-copper"
+                        >
+                          ↗
+                        </span>
+                      </a>
+
+                      <p className="mt-3 text-xs leading-relaxed text-ash sm:text-sm">
                         {c.openSourceNote}
                       </p>
 
-                      <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-                        <Link
-                          href="/join"
-                          className="inline-flex flex-1 items-center justify-center rounded-full bg-copper px-5 py-2.5 text-xs font-medium text-white transition-all hover:brightness-110"
-                        >
-                          {c.openSourceJoinCta}
-                        </Link>
+                      <div className="mt-5 flex flex-col gap-2.5">
                         <a
-                          href="#compiler-contact"
-                          className="inline-flex flex-1 items-center justify-center rounded-full border border-hairline bg-subtle px-5 py-2.5 text-xs font-medium text-silkscreen transition-colors hover:border-copper/45 hover:text-copper"
+                          href={NODUS_COMPILER_REPO_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-copper px-5 py-2.5 text-xs font-medium text-white transition-all hover:brightness-110"
                         >
-                          {c.openSourceContactCta}
+                          <GitHubIcon size={15} />
+                          <span>{c.githubCta}</span>
+                          <span aria-hidden="true">↗</span>
                         </a>
+                        <div className="flex flex-col gap-2.5 sm:flex-row">
+                          <Link
+                            href="/join"
+                            className="inline-flex flex-1 items-center justify-center rounded-full border border-hairline bg-subtle px-5 py-2.5 text-xs font-medium text-silkscreen transition-colors hover:border-copper/45 hover:text-copper"
+                          >
+                            {c.openSourceJoinCta}
+                          </Link>
+                          <a
+                            href="#compiler-contact"
+                            className="inline-flex flex-1 items-center justify-center rounded-full border border-hairline bg-subtle px-5 py-2.5 text-xs font-medium text-silkscreen transition-colors hover:border-copper/45 hover:text-copper"
+                          >
+                            {c.openSourceContactCta}
+                          </a>
+                        </div>
                       </div>
 
                       <div className="mt-6 border-t border-hairline pt-4">

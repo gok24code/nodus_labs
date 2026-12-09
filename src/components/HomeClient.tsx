@@ -3,11 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import { Navbar } from "./Navbar";
+import { GitHubIcon } from "./BrandMark";
 import { SpatialBackground } from "./SpatialBackground";
 import { ScrollReveal } from "./ScrollReveal";
 import { PartnerSection } from "./PartnerSection";
 import { Footer } from "./Footer";
 import { useLanguage } from "./LanguageProvider";
+import { NODUS_COMPILER_REPO_URL } from "@/lib/site";
 
 export function HomeClient() {
   const { t } = useLanguage();
@@ -55,10 +57,20 @@ export function HomeClient() {
                       <span aria-hidden="true">→</span>
                     </Link>
                     <a
-                      href="#roadmap"
-                      className="inline-flex w-full items-center justify-center rounded-full border border-hairline bg-carbon px-5 py-3 text-sm font-medium text-silkscreen transition-colors hover:border-copper/50 hover:text-copper sm:w-auto"
+                      href={NODUS_COMPILER_REPO_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-hairline bg-carbon px-5 py-3 text-sm font-medium text-silkscreen transition-colors hover:border-copper/50 hover:text-copper sm:w-auto"
                     >
-                      {h.heroSecondaryCta}
+                      <GitHubIcon size={16} />
+                      <span>{h.heroGithubCta}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                    <a
+                      href="#roadmap"
+                      className="inline-flex items-center justify-center gap-1.5 px-2 py-2 text-sm font-medium text-silkscreen transition-colors hover:text-copper sm:justify-start"
+                    >
+                      <span>{h.heroSecondaryCta}</span>
                     </a>
                     <Link
                       href="/join"
@@ -253,7 +265,7 @@ export function HomeClient() {
                         </div>
                       </div>
 
-                      <div className="mt-7 pt-2">
+                      <div className="mt-7 flex flex-col gap-2.5 pt-2">
                         <Link
                           href={phase.href}
                           className={`inline-flex w-full items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-medium transition-all sm:text-sm ${
@@ -265,6 +277,18 @@ export function HomeClient() {
                           <span>{phase.cta}</span>
                           <span aria-hidden="true">→</span>
                         </Link>
+                        {phase.isActive && (
+                          <a
+                            href={NODUS_COMPILER_REPO_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-medium text-[#F5F5F7] transition-colors hover:border-[#2997FF]/60 hover:text-white sm:text-sm"
+                          >
+                            <GitHubIcon size={15} />
+                            <span>{h.heroGithubCta}</span>
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
                       </div>
                     </div>
                   </ScrollReveal>

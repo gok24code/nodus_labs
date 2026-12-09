@@ -3,10 +3,11 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BrandLogo } from "./BrandMark";
+import { BrandLogo, GitHubIcon } from "./BrandMark";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useLanguage } from "./LanguageProvider";
+import { NODUS_COMPILER_REPO_URL } from "@/lib/site";
 
 interface NavItem {
   href: string;
@@ -119,6 +120,17 @@ export function Navbar() {
 
         {/* Right: Desktop Controls */}
         <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
+          <a
+            href={NODUS_COMPILER_REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Nodus Compiler on GitHub (Apache 2.0)"
+            title="Nodus Compiler — GitHub (Apache 2.0)"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-hairline bg-carbon px-3 text-xs font-medium text-silkscreen transition-colors hover:border-copper/50 hover:text-copper"
+          >
+            <GitHubIcon size={15} />
+            <span>{t.nav.github}</span>
+          </a>
           <LanguageSwitcher compact />
           <ThemeToggle compact />
           <Link
@@ -218,13 +230,16 @@ export function Navbar() {
             </Link>
           ))}
           <div className="grid grid-cols-1 gap-2.5 py-4 min-[380px]:grid-cols-2">
-            <Link
-              href="/compiler"
+            <a
+              href={NODUS_COMPILER_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="rounded-full border border-hairline bg-subtle px-4 py-2.5 text-center text-xs font-medium text-silkscreen"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-hairline bg-subtle px-4 py-2.5 text-center text-xs font-medium text-silkscreen transition-colors hover:border-copper/50 hover:text-copper"
             >
-              {t.nav.phase1}
-            </Link>
+              <GitHubIcon size={14} />
+              <span>{t.nav.github} (Apache 2.0)</span>
+            </a>
             <Link
               href="/#contact"
               onClick={() => setMobileOpen(false)}
