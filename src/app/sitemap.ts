@@ -1,9 +1,18 @@
 import type { MetadataRoute } from "next";
-import { getSiteUrl } from "@/lib/site";
+import { getSiteUrl, NODUS_COMPILER_PAPER_URLS } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
   const now = new Date();
+
+  const paperEntries: MetadataRoute.Sitemap = Object.values(
+    NODUS_COMPILER_PAPER_URLS
+  ).map((paperPath) => ({
+    url: `${siteUrl}${paperPath}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: paperPath.endsWith("_en.pdf") || paperPath.endsWith("nodus_documentary.pdf") ? 0.85 : 0.7,
+  }));
 
   return [
     {
@@ -18,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.95,
     },
+    ...paperEntries,
     {
       url: `${siteUrl}/fpga`,
       lastModified: now,

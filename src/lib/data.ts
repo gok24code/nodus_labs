@@ -351,16 +351,16 @@ export const HARDWARE_LINEUP: HardwareItem[] = [
     formFactor: "Target Package: Compact QFN / Edge Module",
     revision: "CONCEPT · TARGET SPEC",
     description:
-      "Basaltium (BSL-01) is Nodus Labs' Phase 03 custom Edge AI silicon roadmap. Rather than relying on high-bandwidth external DRAM buses, it aims to pair the 1-bit quantization theory proven in Phase 01 and the programmable hardware demos built in Phase 02 into a compact, passively cooled embedded inference architecture.",
+      "Basaltium (BSL-01) is Nodus Labs' Phase 03 custom Edge AI silicon roadmap. Rather than relying on high-bandwidth external DRAM buses, it aims to pair the 1.58-bit ternary PTQ theory proven in Phase 01 and the programmable hardware demos built in Phase 02 into a compact, passively cooled embedded inference architecture.",
     parameters: [
       { label: "Model / Roadmap ID", value: "BSL-01 (Basaltium Phase 03 Silicon Concept)" },
       { label: "Current Status", value: "Coming Soon — Follows Phase 01 Compiler & Phase 02 FPGA" },
       { label: "Architecture Goal", value: "On-Chip Weight-Stationary Low-Bit Fabric" },
       { label: "Memory Strategy", value: "Minimal / Eliminated External DRAM Dependency (Target)" },
-      { label: "Precision Target", value: "1-Bit / Binary-Ternary / Ultra-Low-Bit (Nodus Quantizer)" },
+      { label: "Precision Target", value: "1.58-Bit Ternary ({-1, 0, +1}) / Ultra-Low-Bit (Nodus Compiler)" },
       { label: "Thermal Envelope Goal", value: "Low-Power Passive Cooling for Embedded Enclosures" },
       { label: "Latency Objective", value: "Predictable, Deterministic Real-Time Edge Execution" },
-      { label: "Validation Path", value: "Phase 01 TFLite/MCU -> Phase 02 FPGA -> Phase 03 Silicon" },
+      { label: "Validation Path", value: "Phase 01 Freestanding C99/MCU -> Phase 02 FPGA -> Phase 03 Silicon" },
       { label: "Target Environment", value: "Industrial & Offline Embedded Edge Systems" },
     ],
     pinoutSummary: [

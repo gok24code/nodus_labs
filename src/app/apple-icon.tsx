@@ -29,20 +29,25 @@ export default function AppleIcon() {
           xmlns="http://www.w3.org/2000/svg"
         >
           <path
-            d="M16 48V16L25.5 25.5"
+            d="M16 48V16L24.5 24.5"
             stroke="#F5F5F7"
             strokeWidth="5.2"
             strokeLinecap="butt"
             strokeLinejoin="miter"
           />
           <path
-            d="M48 16V48L38.5 38.5"
+            d="M48 16V48L39.5 39.5"
             stroke="#F5F5F7"
             strokeWidth="5.2"
             strokeLinecap="butt"
             strokeLinejoin="miter"
           />
-          <circle cx="32" cy="32" r="4.8" fill="#C9B49A" />
+          <path
+            d="M32 25.3V38.7M26.2 28.65L37.8 35.35M26.2 35.35L37.8 28.65"
+            stroke="#C9B49A"
+            strokeWidth="3.0"
+            strokeLinecap="butt"
+          />
         </svg>
       </div>
     ),

@@ -30,9 +30,9 @@ export const en: TranslationDictionary = {
   },
   home: {
     eyebrow: "Nodus Labs / 3-Phase Roadmap",
-    heroTitle: "From 1-bit open-source LLM compilers to dedicated edge silicon.",
+    heroTitle: "From 1.58-bit open-source ternary compilers to dedicated edge silicon.",
     heroDescription:
-      "We are building edge AI from the ground up in three disciplined stages—starting today with an open-source Model Quantizer and Nodus Compiler engineered to run TensorFlow Lite LLMs on microcontrollers down to 1-bit without losing quality.",
+      "We are building edge AI from the ground up in three disciplined stages—starting today with an open-source Model Quantizer and Nodus Compiler that rehabilitates FP16/FP32 models into 1.58-bit ternary ({-1, 0, +1}) and compiles them into zero-dependency freestanding C99 for microcontrollers.",
     heroPrimaryCta: "Explore Phase 01: Compiler",
     heroGithubCta: "GitHub · Apache 2.0",
     heroSecondaryCta: "View 3-Phase Plan",
@@ -46,14 +46,14 @@ export const en: TranslationDictionary = {
         detail: "Open-source Model Quantizer & Nodus Compiler (Apache 2.0).",
       },
       {
-        value: "1-Bit",
-        label: "Quality-Preserving Target",
-        detail: "Custom Nodus downscaling built to protect LLM fidelity.",
+        value: "1.58-Bit",
+        label: "Ternary PTQ Core",
+        detail: "Block FWHT + Lloyd-Max + Hessian-GPTQ without retraining.",
       },
       {
-        value: "TFLite",
-        label: "MCU-Ready Output",
-        detail: "Targeting TensorFlow Lite execution on microcontrollers.",
+        value: "C99 MCU",
+        label: "Zero-Libc Runtime",
+        detail: "Freestanding, malloc-free, multiplication-free MCU inference.",
       },
       {
         value: "3 Stages",
@@ -72,11 +72,11 @@ export const en: TranslationDictionary = {
         isActive: true,
         title: "Model Quantizer & Nodus Compiler",
         summary:
-          "An open-source, community-extensible tool that compresses LLMs into TensorFlow Lite compatible artifacts using our own downscaling methods—preserving output quality even at 1-bit to run on microcontrollers.",
+          "An open-source PTQ compiler that rehabilitates pre-trained FP16/FP32 models into 1.58-bit ternary ({-1, 0, +1}) via block-diagonal FWHT and Hessian-GPTQ—emitting 2-bit packed .nodus binaries (~16× FP32 compression) and a zero-libc freestanding C99 microcontroller runtime.",
         highlights: [
-          "Proprietary Nodus downscaling & 1-bit quantization research",
-          "TensorFlow Lite compatible pipeline targeting microcontrollers",
-          "Published open-source on GitHub under the Apache 2.0 license",
+          "Block-diagonal FWHT + Lloyd-Max + Cholesky-Schur 1.58-bit GPTQ (no retraining)",
+          "Zero-dependency freestanding C99 runtime with multiplication-free int32 inference",
+          "Published open-source on GitHub under the Apache 2.0 license with full research report",
         ],
         cta: "Inspect Phase 01",
         href: "/compiler",
@@ -119,37 +119,37 @@ export const en: TranslationDictionary = {
     visionPillars: [
       {
         index: "01",
-        tag: "Downscaling",
-        title: "Original Nodus Downscaling Methods",
+        tag: "FWHT Outliers",
+        title: "Block-Diagonal FWHT Outlier Spreading",
         description:
-          "Rather than relying purely on off-the-shelf post-training quantization, we are developing custom downscaling formulations designed specifically for ultra-compact language models.",
+          "Emergent LLM channel outliers collapse naive sub-2-bit quantization. Our O(n log b) Sylvester Walsh-Hadamard transform drops kurtosis from 197.40 to 2.97 and recovers +2.56 effective INT8 bits.",
       },
       {
         index: "02",
-        tag: "1-Bit Fidelity",
-        title: "Quality Retention Down to 1-Bit",
+        tag: "1.58-Bit PTQ",
+        title: "Ternary Rehabilitation Without Retraining",
         description:
-          "Aggressive bit-width reduction typically collapses reasoning and coherence. Our theoretical work focuses on preserving model quality even under 1-bit representations.",
+          "Combining Lloyd-Max optimal thresholds, Cholesky-Schur Hessian-GPTQ, and closed-form γ* scaling achieves 0.9781 cosine similarity (+13.86 dB SNR over naive RTN) under severe 75× outliers.",
       },
       {
         index: "03",
-        tag: "MCU Deployment",
-        title: "TensorFlow Lite for Microcontrollers",
+        tag: "Freestanding C99",
+        title: "Multiplication-Free, Zero-Libc MCU Runtime",
         description:
-          "Models are shaped to export cleanly into TensorFlow Lite compatible representations so developers can target real microcontroller hardware without proprietary lock-in.",
+          "Unlike C++17 runtimes that rely on INT8 MACs, Nodus compiles into 2-bit packed .nodus binaries (~16× FP32) executed by pure freestanding C99 (<stdint.h> & <stddef.h> only) with static NodusArena SRAM.",
       },
       {
         index: "04",
         tag: "Open Source",
-        title: "Open & Extensible on GitHub (Apache 2.0)",
+        title: "Bit-Exact & Open on GitHub (Apache 2.0)",
         description:
-          "Shared openly on GitHub under the Apache 2.0 license so embedded and ML builders can inspect the codebase, run experiments, and extend it directly.",
+          "Verified at 0.0 maximum IEEE-754 difference between the compiled C99 engine and Python simulator—published openly under Apache 2.0 alongside our full research report.",
       },
     ],
     bridgeEyebrow: "Open Research & Collaboration",
-    bridgeTitle: "Interested in 1-bit quantization, TFLite, or embedded LLMs?",
+    bridgeTitle: "Interested in 1.58-bit PTQ, FWHT/GPTQ, or freestanding C99 MCU AI?",
     bridgeDescription:
-      "Nodus Compiler is now live on GitHub under Apache 2.0. Inspect the repository, explore the Phase 01 architecture, or reach out to collaborate as a researcher or engineer.",
+      "Nodus Compiler is live on GitHub under Apache 2.0 with a full mathematical and empirical report. Inspect the codebase, read the PDF paper, or collaborate with our team.",
     bridgePrimaryCta: "Explore Quantizer & Compiler",
     bridgeSecondaryCta: "Join or Collaborate",
   },
@@ -159,95 +159,123 @@ export const en: TranslationDictionary = {
     statusPill: "Open-Source on GitHub · Apache 2.0",
     title: "Model Quantizer & Nodus Compiler.",
     subtitle:
-      "An open-source toolkit licensed under Apache 2.0 designed to downscale and quantize LLMs into TensorFlow Lite compatible formats—using Nodus Labs' own downscaling methods to preserve quality down to 1-bit and bring language models to microcontrollers.",
+      "An Apache 2.0 post-training quantization (PTQ) compiler that rehabilitates pre-trained FP16/FP32 linear layers into 1.58-bit ternary ({-1, 0, +1}) using block-diagonal FWHT and Hessian-GPTQ—compiling directly into 2-bit packed .nodus binaries and a zero-libc, malloc-free, multiplication-free freestanding C99 runtime for microcontrollers.",
     githubCta: "View on GitHub",
+    paperCta: "Research Report (PDF)",
+    paperShortLabel: "nodus_documentary_en.pdf · Research Report (EN)",
     primaryCta: "Collaborate on Phase 01",
     secondaryCta: "Contact the team",
     specsStrip: [
-      { label: "Target Precision", value: "Down to 1-Bit" },
-      { label: "Runtime Format", value: "TensorFlow Lite" },
-      { label: "Target Hardware", value: "Microcontrollers" },
+      { label: "Quantization", value: "1.58-Bit Ternary PTQ" },
+      { label: "Runtime Engine", value: "Freestanding C99 (No libc)" },
+      { label: "Flash Compression", value: "~16× FP32 (.nodus v1)" },
       { label: "License Model", value: "Apache 2.0 (GitHub)" },
     ],
-    pipelineEyebrow: "Architecture",
-    pipelineTitle: "How the Nodus downscaling pipeline is designed.",
+    pipelineEyebrow: "Verified Architecture",
+    pipelineTitle: "End-to-end 1.58-bit PTQ rehabilitation and C99 lowering.",
     pipelineSubtitle:
-      "Explore the open-source Nodus Compiler repository on GitHub as we continue refining the mathematical, quantization, and lowering passes across every stage.",
-    pipelineBadge: "OPEN-SOURCE PIPELINE · APACHE 2.0",
+      "Every stage below is mathematically proven, source-code audited, and verified at 0.0 max IEEE-754 error between the Python simulator and compiled freestanding C99 runtime.",
+    pipelineBadge: "W1.58A8 · ZERO-LIBC C99 · APACHE 2.0",
     pipelineStages: [
       {
         step: "01",
-        title: "Base LLM Graph",
-        detail: "Pre-trained language model intake & layer sensitivity analysis",
+        title: ".safetensors & .onnx",
+        detail: "Pure Python frontend (FP32/FP16/BF16) with ModelIR & static SRAM budget planning",
       },
       {
         step: "02",
-        title: "Nodus Downscaling",
-        detail: "Custom structural & weight downscaling methods developed in-house",
+        title: "Block-Diagonal FWHT",
+        detail: "O(n log b) Sylvester Hadamard rotation spreading outliers (κ: 197.40 → 2.97)",
       },
       {
         step: "03",
-        title: "1-Bit Quantizer",
-        detail: "Quality-preserving ultra-low-bit compression without collapse",
+        title: "Lloyd-Max + GPTQ",
+        detail: "Optimal ternary threshold (1.224σ), Cholesky-Schur Hessian-GPTQ & closed-form γ*",
       },
       {
         step: "04",
-        title: "TFLite Export",
-        detail: "TensorFlow Lite compatible graph lowering for constrained memory",
+        title: ".nodus 2-Bit Pack",
+        detail: "32-byte aligned .nodus v1 binary (~16× FP32 compression) & static NodusArena",
       },
       {
         step: "05",
-        title: "MCU Runtime",
-        detail: "Deterministic LLM execution targeting embedded microcontrollers",
+        title: "Freestanding C99",
+        detail: "Zero-libc, malloc-free, multiplication-free int32 (+ / -) engine for MCUs",
       },
     ],
-    pillarsEyebrow: "Core Design Goals",
-    pillarsTitle: "What makes this toolkit different.",
+    benchmarksEyebrow: "Research Report & Empirical Ablation",
+    benchmarksTitle: "Audited source code and 10-seed ablation results.",
+    benchmarksSubtitle:
+      "Measured directly on the real Nodus Compiler pipeline and compiled C99 runtime under dynamic INT8 activations (ESP32, STM32, RP2040, ARM Cortex-M, RISC-V). Open the full 9-page PDF report for proofs, theorems, and ablation tables.",
+    benchmarks: [
+      {
+        metric: "0.9781",
+        label: "Cosine @ 75× Outliers",
+        detail: "14.22 ± 0.82 dB SNR (+13.86 dB over naive 1.58b RTN at 0.6590); 0.00017 unseen gap.",
+      },
+      {
+        metric: "15.99×",
+        label: "FP32 Flash Compression",
+        detail: "2-bit packed, 32B-aligned .nodus v1 binary (up to 16.00× on 40M–358M models; ~8× FP16).",
+      },
+      {
+        metric: "0.0",
+        label: "Max |C99 − Python|",
+        detail: "100% IEEE-754 bit-exact match across 4 geometries; 0 warnings with -ffreestanding.",
+      },
+      {
+        metric: "0 MACs",
+        label: "No MatMul Multiplies",
+        detail: "Pure int32_t add/subtract inner loop, proven overflow-safe up to d_in ≤ 16,909,320.",
+      },
+    ],
+    pillarsEyebrow: "Core Engineering Foundations",
+    pillarsTitle: "What makes Nodus Compiler different.",
     pillarsSubtitle:
-      "Built as an open, extensible foundation—not a closed black box—with a single clear target: meaningful LLM inference on microcontroller-class hardware.",
+      "Built as a mathematically grounded, zero-dependency compiler stack—bridging pre-trained FP16/FP32 weights to real microcontroller memory and energy budgets without retraining.",
     pillars: [
       {
         index: "01",
-        tag: "Quality at 1-Bit",
-        title: "1-Bit Compression Without Losing Quality",
+        tag: "No Retraining (PTQ)",
+        title: "1.58-Bit Ternary Without QAT From Scratch",
         description:
-          "Standard aggressive quantization degrades language coherence sharply below 4 bits. Our core research centers on keeping model capability intact all the way down to 1-bit precision.",
+          "Unlike BitNet b1.58 which requires training from scratch over billions of tokens, Nodus rehabilitates existing FP16/FP32 layers via block-diagonal FWHT + Lloyd-Max + Hessian-GPTQ.",
       },
       {
         index: "02",
-        tag: "Custom Methodology",
-        title: "Proprietary Nodus Downscaling Techniques",
+        tag: "Outlier Resilience",
+        title: "FWHT Gaussianization & Cholesky-Schur GPTQ",
         description:
-          "We are formulating our own downscaling approach that pairs weight representation, scaling factors, and operator friendliness specifically for ultra-small edge targets.",
+          "Block-diagonal Sylvester FWHT suppresses 75×/55× activation and 18× weight outliers (kurtosis 197.40 → 2.97), unlocking stable Cholesky-Schur GPTQ compensation and +2.56 effective INT8 bits.",
       },
       {
         index: "03",
-        tag: "TensorFlow Lite",
-        title: "Built for TensorFlow Lite & Microcontrollers",
+        tag: "Zero-Libc C99",
+        title: "Freestanding C99 & Multiplication-Free Inference",
         description:
-          "Compatibility with TensorFlow Lite lets embedded developers bridge directly into microcontroller ecosystems instead of waiting for custom silicon to start experimenting.",
+          "Requires only <stdint.h> and <stddef.h>—no libc, no C++17 runtime, no malloc. Ternary weights replace MatMul multiplications with int32_t add/sub inside a static NodusArena SRAM buffer.",
       },
       {
         index: "04",
-        tag: "Apache 2.0",
-        title: "Open-Source & Extensible on GitHub",
+        tag: "Bit-Exact & Open",
+        title: "100% IEEE-754 Verified Under Apache 2.0",
         description:
-          "Published openly on GitHub under the Apache 2.0 license so developers and researchers can inspect every pass, build custom passes, and contribute improvements directly.",
+          "Every compiled C99 kernel matches the Python simulator with 0.0 maximum difference and passes strict -std=c99 -Wall -Wextra -Werror -pedantic -ffreestanding checks on GitHub.",
       },
     ],
-    openSourceEyebrow: "Open-Source Repository",
-    openSourceTitle: "Now open-source on GitHub under Apache 2.0.",
+    openSourceEyebrow: "Open-Source Repository & Technical Paper",
+    openSourceTitle: "Open-source on GitHub with full academic documentation.",
     openSourceBody:
-      "The Nodus Compiler repository is now publicly available on GitHub under the Apache 2.0 license. Clone the codebase, inspect our quantization and compilation work, open issues, or submit pull requests as we iterate toward microcontroller-ready releases.",
+      "The Nodus Compiler source code is publicly available on GitHub under Apache 2.0 alongside our complete 9-page research report covering mathematical proofs (Theorems 1–4), source-code verification audit, and 10-seed ablation benchmarks.",
     openSourcePoints: [
-      "Public GitHub repository live at github.com/gok24code/nodus_compiler",
-      "Permissive Apache 2.0 license for research, embedded projects, and commercial use",
-      "Open to external contributors, benchmarks, issues, and custom compiler passes",
+      "Public GitHub repository live at github.com/gok24code/nodus_compiler (Apache 2.0)",
+      "Full 9-page research report (nodus_documentary.pdf) with theorems, code audit & ablation charts",
+      "Open to external contributors working on autoregressive C99 Transformer kernels & real-LLM benchmarks",
     ],
     openSourceStatusLabel: "GitHub Repository · Apache 2.0",
-    openSourceStatusValue: "Publicly available on GitHub",
+    openSourceStatusValue: "Source code & research report live",
     openSourceNote:
-      "Star the repo, inspect the source code, or reach out directly if you want to collaborate on 1-bit quantization and compiler engineering.",
+      "Explore the source code on GitHub, open the 9-page technical report PDF in a new tab, or reach out to collaborate on 1.58-bit PTQ and freestanding C99 kernels.",
     openSourceJoinCta: "Join as a contributor",
     openSourceContactCta: "Get in touch",
     nextPhasesTitle: "What follows after Phase 01",
@@ -258,13 +286,13 @@ export const en: TranslationDictionary = {
     eyebrow: "Phase 02 / Hardware Prototyping",
     title: "FPGA Demos on the road to Basaltium.",
     subtitle:
-      "Translating Nodus Labs' compilation and ultra-low-bit quantization methods onto programmable FPGA hardware boards.",
+      "Translating Nodus Labs' 1.58-bit ternary compilation and multiplication-free datapaths onto programmable FPGA hardware boards.",
     cards: [
       {
         tag: "DEMO 01",
-        title: "1-Bit Systolic Inference on FPGA",
+        title: "1.58-Bit Ternary Inference on FPGA",
         metric: "RTL · Bitstream",
-        detail: "Hardware verification of custom quantized datapaths on evaluation FPGA boards.",
+        detail: "Hardware verification of multiplication-free ternary datapaths on evaluation FPGA boards.",
       },
       {
         tag: "DEMO 02",
@@ -308,7 +336,7 @@ export const en: TranslationDictionary = {
       {
         id: "BSL-01 Early Access",
         label: "Phase 01 & Research",
-        desc: "Quantizer, compiler, 1-bit LLM & TFLite collaboration",
+        desc: "Quantizer, compiler, 1.58-bit PTQ & freestanding C99",
       },
       {
         id: "Investment & Strategic",
@@ -348,9 +376,9 @@ export const en: TranslationDictionary = {
   join: {
     breadcrumbCurrent: "Join & Collaborate",
     eyebrow: "Nodus Labs / Careers & Collaborations",
-    title: "Build from 1-bit compilers to custom silicon.",
+    title: "Build from 1.58-bit compilers to custom silicon.",
     description:
-      "We are a focused engineering team currently building Phase 01—our open-source Model Quantizer & Nodus Compiler for microcontrollers—on the road to FPGA demos and Basaltium silicon. If you enjoy hard problems from first principles, we would like to hear from you.",
+      "We are a focused engineering team currently building Phase 01—our open-source 1.58-bit ternary Model Quantizer & Nodus Compiler for microcontrollers—on the road to FPGA demos and Basaltium silicon. If you enjoy hard problems from first principles, we would like to hear from you.",
     primaryCta: "Apply or collaborate",
     secondaryCta: "Explore Phase 01",
     principles: [
@@ -362,7 +390,7 @@ export const en: TranslationDictionary = {
       {
         title: "Full-stack depth",
         detail:
-          "Work across 1-bit LLM theory, TensorFlow Lite lowering, embedded MCU runtimes, and our future FPGA and silicon stages.",
+          "Work across 1.58-bit ternary PTQ theory, FWHT/Hessian-GPTQ lowering, freestanding C99 MCU runtimes, and our future FPGA and silicon stages.",
       },
       {
         title: "Open to builders",
@@ -394,7 +422,7 @@ export const en: TranslationDictionary = {
     profile: "GitHub, LinkedIn, or portfolio",
     noteLabel: "What have you built, or how would you like to contribute?",
     notePlaceholder:
-      "Share a concrete project (quantization research, compiler pass, TFLite/MCU work, FPGA/RTL, or ML paper)...",
+      "Share a concrete project (quantization research, compiler pass, freestanding C99/MCU work, FPGA/RTL, or ML paper)...",
     footerNote: "Read directly by Nodus Labs founders. No automated screening.",
     sendBtn: "Send application",
     sendingBtn: "Sending...",
@@ -438,7 +466,7 @@ export const en: TranslationDictionary = {
   },
   footer: {
     tagline:
-      "Three-phase edge AI engineering: open-source 1-bit LLM compiler, FPGA hardware demos, and future Basaltium silicon.",
+      "Three-phase edge AI engineering: open-source 1.58-bit ternary compiler, FPGA hardware demos, and future Basaltium silicon.",
     rights: "Nodus Labs. All rights reserved.",
     roadmapBadge: "Phase 01 Active · Phase 02 & 03 Coming Soon",
   },
@@ -480,9 +508,9 @@ export const tr: TranslationDictionary = {
   },
   home: {
     eyebrow: "Nodus Labs / 3 Aşamalı Yol Haritası",
-    heroTitle: "1-bit açık kaynak LLM derleyicilerinden özel uç yapay zeka silikonuna.",
+    heroTitle: "1.58-bit açık kaynak ternary derleyicilerden özel uç yapay zeka silikonuna.",
     heroDescription:
-      "Uç yapay zekayı üç disiplinli aşamada sıfırdan inşa ediyoruz: İlk adımda, LLM modellerini TensorFlow Lite uyumlu biçimde 1 bitte bile kalite kaybetmeden küçülterek mikrodenetleyicilerde çalıştırmayı hedefleyen açık kaynak Model Quantizer ve Nodus Compiler aracı üzerinde çalışıyoruz.",
+      "Uç yapay zekayı üç disiplinli aşamada sıfırdan inşa ediyoruz: İlk adımda, önceden eğitilmiş FP16/FP32 modelleri yeniden eğitim gerektirmeden 1.58-bit ternary ({-1, 0, +1}) uzayına rehabilite edip sıfır bağımlılıklı freestanding C99 ile mikrodenetleyicilerde çalıştıran açık kaynak Model Quantizer ve Nodus Compiler üzerinde çalışıyoruz.",
     heroPrimaryCta: "Aşama 01'i İncele: Compiler",
     heroGithubCta: "GitHub · Apache 2.0",
     heroSecondaryCta: "3 Aşamalı Planı Gör",
@@ -496,14 +524,14 @@ export const tr: TranslationDictionary = {
         detail: "Apache 2.0 açık kaynak Model Quantizer & Nodus Compiler.",
       },
       {
-        value: "1-Bit",
-        label: "Kalite Koruyan Hedef",
-        detail: "LLM kalitesini koruyan özgün Nodus downscale yöntemleri.",
+        value: "1.58-Bit",
+        label: "Ternary PTQ Çekirdeği",
+        detail: "Blok FWHT + Lloyd-Max + Hessian-GPTQ ile eğitimsiz rehabilitasyon.",
       },
       {
-        value: "TFLite",
-        label: "MCU Uyumlu Çıktı",
-        detail: "Mikrodenetleyiciler üzerinde TensorFlow Lite hedefi.",
+        value: "C99 MCU",
+        label: "Sıfır-Libc Çalışma Zamanı",
+        detail: "Malloc ve çarpma içermeyen bağımsız freestanding C99 motoru.",
       },
       {
         value: "3 Aşama",
@@ -522,11 +550,11 @@ export const tr: TranslationDictionary = {
         isActive: true,
         title: "Model Quantizer & Nodus Compiler",
         summary:
-          "LLM modellerini kendimize özgü downscale yöntemleriyle TensorFlow Lite uyumlu biçimde küçülten, 1 bitte dahi kalite kaybını önlemeyi hedefleyen ve mikrodenetleyicilerde LLM çalıştırmaya odaklanan açık kaynak araç.",
+          "Önceden eğitilmiş FP16/FP32 modelleri blok-diyagonal FWHT ve Hessian-GPTQ ile yeniden eğitim gerektirmeden 1.58-bit ternary ({-1, 0, +1}) uzayına rehabilite eden; 2-bit paketli .nodus ikilisi (~16× FP32 sıkıştırma) ve sıfır bağımlılıklı freestanding C99 MCU çalışma zamanı üreten açık kaynak derleyici.",
         highlights: [
-          "Özgün Nodus downscale & 1-bit kuantizasyon araştırması",
-          "Mikrodenetleyicileri hedefleyen TensorFlow Lite uyumlu yapı",
-          "Apache 2.0 lisansıyla GitHub'da açık kaynak olarak yayında",
+          "Blok-diyagonal FWHT + Lloyd-Max + Cholesky-Schur 1.58-bit GPTQ (eğitimsiz PTQ)",
+          "Sıfır libc, malloc-free ve çarpma içermeyen (int32 + / -) freestanding C99 motoru",
+          "Apache 2.0 lisansıyla GitHub'da açık kaynak ve 9 sayfalık akademik araştırma raporuyla yayında",
         ],
         cta: "Aşama 01'i İncele",
         href: "/compiler",
@@ -569,37 +597,37 @@ export const tr: TranslationDictionary = {
     visionPillars: [
       {
         index: "01",
-        tag: "Downscale",
-        title: "Kendimize Özgü Downscale Yöntemleri",
+        tag: "FWHT Aykırı Değer",
+        title: "Blok-Diyagonal FWHT Aykırı Değer Yayılımı",
         description:
-          "Standart hazır sıkıştırma yaklaşımlarıyla yetinmeden, ultra kompakt dil modelleri için özgün downscale formülasyonları geliştiriyoruz.",
+          "Transformer aktivasyonlarındaki sistematik aykırı değerler klasik 2-bit altı kuantalamayı çökertir. O(n log b) Sylvester FWHT dönüşümü basıklığı κ: 197.40 → 2.97 düzeyine indirip +2.56 efektif INT8 bit kazandırır.",
       },
       {
         index: "02",
-        tag: "1-Bit Kalite",
-        title: "1 Bitte Bile Kaliteyi Koruma Hedefi",
+        tag: "1.58-Bit PTQ",
+        title: "Yeniden Eğitim Gerektirmeyen Ternary Rehabilitasyon",
         description:
-          "Aşırı bit düşürme genellikle model tutarlılığını bozar. Teorik çalışmalarımız, 1-bit seviyesinde dahi dil kalitesini korumaya odaklanıyor.",
+          "Lloyd-Max optimal eşiği, Cholesky-Schur Hessian-GPTQ ve kapalı-form γ* ince ayarı şiddetli 75× aykırı değerlerde 0.9781 kosinüs benzerliği (+13.86 dB SNR kazancı) sağlar.",
       },
       {
         index: "03",
-        tag: "MCU Çalıştırma",
-        title: "Mikrodenetleyiciler İçin TensorFlow Lite",
+        tag: "Freestanding C99",
+        title: "Çarpma-İçermeyen, Sıfır-Libc MCU Çalışma Zamanı",
         description:
-          "Modellerin TensorFlow Lite uyumlu biçime dönüştürülmesiyle geliştiricilerin doğrudan mikrodenetleyiciler üzerinde LLM çalıştırabilmesini hedefliyoruz.",
+          "INT8 MAC kullanan C++17 çalışma zamanları yerine yalnızca <stdint.h> ve <stddef.h> kullanan saf C99 kodu ve 2-bit paketli .nodus ikilisi (~16× FP32) ile statik NodusArena SRAM üzerinde çalışır.",
       },
       {
         index: "04",
         tag: "Açık Kaynak",
-        title: "Apache 2.0 ile GitHub'da Geliştirilmeye Açık",
+        title: "Bit-Doğru ve Apache 2.0 ile GitHub'da Açık",
         description:
-          "Nodus Compiler, Apache 2.0 lisansıyla GitHub'da açık kaynak olarak paylaşıldı; geliştiriciler ve araştırmacılar kodu inceleyip doğrudan katkı sunabiliyor.",
+          "Derlenmiş freestanding C99 motoru Python simülatörüyle 0.0 maksimum farkla (%100 IEEE-754) örtüşür; kaynak kod ve 9 sayfalık akademik rapor herkese açıktır.",
       },
     ],
     bridgeEyebrow: "Açık Araştırma & İş Birliği",
-    bridgeTitle: "1-bit kuantizasyon, TFLite veya gömülü LLM ile mi ilgileniyorsunuz?",
+    bridgeTitle: "1.58-bit PTQ, FWHT/GPTQ veya freestanding C99 gömülü yapay zeka ile mi ilgileniyorsunuz?",
     bridgeDescription:
-      "Nodus Compiler şimdi Apache 2.0 lisansıyla GitHub'da yayında. Repoyu inceleyin, Aşama 01 mimarisine göz atın ya da araştırmacı/mühendis olarak bizimle iş birliği yapın.",
+      "Nodus Compiler şimdi Apache 2.0 lisansıyla GitHub'da ve tam akademik araştırma raporuyla yayında. Repoyu inceleyin, PDF raporu okuyun ya da ekibimizle iş birliği yapın.",
     bridgePrimaryCta: "Quantizer & Compiler'ı İncele",
     bridgeSecondaryCta: "Katıl veya İş Birliği Yap",
   },
@@ -609,95 +637,123 @@ export const tr: TranslationDictionary = {
     statusPill: "GitHub'da Açık Kaynak · Apache 2.0",
     title: "Model Quantizer & Nodus Compiler.",
     subtitle:
-      "LLM modellerini kendimize özgü downscale yöntemleriyle TensorFlow Lite uyumlu şekilde küçültüp 1 bitte bile kalitesini koruyarak mikrodenetleyicilerde çalıştırmayı hedefleyen, Apache 2.0 lisanslı açık kaynak aracımız.",
+      "QAT ile eğitilmemiş FP16/FP32 doğrusal katmanlarını yeniden eğitim gerektirmeden blok-diyagonal FWHT ve Hessian-GPTQ ile 1.58-bit ternary ({-1, 0, +1}) uzayına rehabilite eden; 2-bit paketli .nodus ikilisine ve sıfır bağımlılıklı, malloc ve çarpma içermeyen freestanding C99 koduna derleyen Apache 2.0 açık kaynak derleyici.",
     githubCta: "GitHub'da İncele",
+    paperCta: "Araştırma Raporu (PDF)",
+    paperShortLabel: "nodus_documentary.pdf · 9 Sayfalık Ar-Ge Raporu",
     primaryCta: "Aşama 01'e Katkı Sağla",
     secondaryCta: "Ekiple İletişime Geç",
     specsStrip: [
-      { label: "Hedef Hassasiyet", value: "1-Bit'e Kadar" },
-      { label: "Çalışma Biçimi", value: "TensorFlow Lite" },
-      { label: "Hedef Donanım", value: "Mikrodenetleyiciler" },
+      { label: "Kuantalama", value: "1.58-Bit Ternary PTQ" },
+      { label: "Çalışma Zamanı", value: "Freestanding C99 (Libc Yok)" },
+      { label: "Flash Sıkıştırma", value: "~16× FP32 (.nodus v1)" },
       { label: "Lisans Modeli", value: "Apache 2.0 (GitHub)" },
     ],
-    pipelineEyebrow: "Mimari",
-    pipelineTitle: "Nodus downscale ve derleme hattı nasıl tasarlanıyor?",
+    pipelineEyebrow: "Doğrulanmış Mimari",
+    pipelineTitle: "Uçtan uca 1.58-bit PTQ rehabilitasyon ve C99 derleme hattı.",
     pipelineSubtitle:
-      "Açık kaynak Nodus Compiler reposunu GitHub üzerinden inceleyebilir, her aşamadaki kuantizasyon ve derleme adımlarının gelişimini takip edebilirsiniz.",
-    pipelineBadge: "AÇIK KAYNAK AKIŞ · APACHE 2.0",
+      "Aşağıdaki her aşama teoremlerle ispatlanmış, kaynak kod bazında satır satır denetlenmiş ve Python simülatörüyle 0.0 maksimum IEEE-754 farkla doğrulanmıştır.",
+    pipelineBadge: "W1.58A8 · SIFIR-LIBC C99 · APACHE 2.0",
     pipelineStages: [
       {
         step: "01",
-        title: "Temel LLM Grafiği",
-        detail: "Önceden eğitilmiş dil modelinin alınması ve katman duyarlılık analizi",
+        title: ".safetensors & .onnx",
+        detail: "Saf Python ön-uç (FP32/FP16/BF16), ModelIR ve statik SRAM bütçe planlaması",
       },
       {
         step: "02",
-        title: "Nodus Downscale",
-        detail: "Nodus Labs'e özgü yapısal ve ağırlık küçültme yöntemleri",
+        title: "Blok-Diyagonal FWHT",
+        detail: "O(n log b) Sylvester Hadamard rotasyonu ile aykırı değer yayılımı (κ: 197.40 → 2.97)",
       },
       {
         step: "03",
-        title: "1-Bit Quantizer",
-        detail: "Kalite çöküşü olmadan ultra düşük bit seviyesinde sıkıştırma",
+        title: "Lloyd-Max + GPTQ",
+        detail: "Optimal ternary eşik (1.224σ), Cholesky-Schur Hessian-GPTQ ve kapalı-form γ*",
       },
       {
         step: "04",
-        title: "TFLite Dönüşümü",
-        detail: "Kısıtlı bellekler için TensorFlow Lite uyumlu grafik üretimi",
+        title: ".nodus 2-Bit Paket",
+        detail: "32B hizalı .nodus v1 ikilisi (~16× FP32 sıkıştırma) ve statik NodusArena",
       },
       {
         step: "05",
-        title: "MCU Çalıştırma",
-        detail: "Gömülü mikrodenetleyiciler üzerinde deterministik LLM çalıştırma",
+        title: "Freestanding C99",
+        detail: "Sıfır libc, malloc-free ve çarpma içermeyen int32 (+ / -) MCU çıkarım motoru",
       },
     ],
-    pillarsEyebrow: "Temel Tasarım Hedefleri",
-    pillarsTitle: "Bu aracı farklı kılan yaklaşım.",
+    benchmarksEyebrow: "Araştırma Raporu & Ampirik Ablasyon",
+    benchmarksTitle: "Kaynak kod denetimi ve 10 bağımsız tohumlu ablasyon sonuçları.",
+    benchmarksSubtitle:
+      "Gerçek Nodus Compiler hattı ve derlenmiş freestanding C99 ikilisi üzerinde dinamik INT8 aktivasyonlarla ölçülmüştür (ESP32, STM32, RP2040, ARM Cortex-M, RISC-V). Teoremler, ispatlar ve ablasyon grafikleri için 9 sayfalık PDF raporu yeni sekmede açın.",
+    benchmarks: [
+      {
+        metric: "0.9781",
+        label: "Kosinüs @ 75× Outlier",
+        detail: "14.22 ± 0.82 dB SNR (düz 1.58b RTN 0.6590'a karşı +13.86 dB); test boşluğu 0.00017.",
+      },
+      {
+        metric: "15.99×",
+        label: "FP32 Flash Sıkıştırma",
+        detail: "2-bit paketli, 32B hizalı .nodus v1 ikilisi (40M–358M ağlarda 16.00×; FP16'ya ~8×).",
+      },
+      {
+        metric: "0.0",
+        label: "Maks. |C99 − Python|",
+        detail: "4 farklı geometride %100 IEEE-754 bit eşleşmesi; -ffreestanding ile 0 derleyici uyarısı.",
+      },
+      {
+        metric: "0 Çarpma",
+        label: "MatMul Çarpmasız",
+        detail: "Yalnızca int32_t toplama/çıkarma iç döngüsü; d_in ≤ 16.909.320 taşma sınırı ispatlı.",
+      },
+    ],
+    pillarsEyebrow: "Temel Mühendislik Dayanakları",
+    pillarsTitle: "Nodus Compiler'ı farklı kılan yaklaşım.",
     pillarsSubtitle:
-      "Kapalı bir kara kutu değil; geliştirilmeye açık, net hedefli bir temel: mikrodenetleyici sınıfı donanımlarda gerçek LLM çıkarımı.",
+      "Teoremlerle kanıtlanmış, sıfır bağımlılıklı bir derleyici yığını: mevcut FP16/FP32 modelleri yeniden eğitim gerektirmeden gerçek mikrodenetleyici Flash/SRAM bütçelerine indirir.",
     pillars: [
       {
         index: "01",
-        tag: "1-Bit Kalite",
-        title: "1 Bitte Dahi Kalite Kaybını Önleme",
+        tag: "Eğitimsiz PTQ",
+        title: "Sıfırdan QAT Gerektirmeyen 1.58-Bit Rehabilitasyon",
         description:
-          "Klasik agresif kuantizasyon yöntemleri 4 bitin altında model tutarlılığını ciddi biçimde bozar. Temel araştırmamız, 1-bit düzeyinde bile kaliteyi korumaya odaklanır.",
+          "BitNet b1.58 milyarlarca token ile sıfırdan QAT eğitimi gerektirirken Nodus, mevcut FP16/FP32 katmanlarını blok-diyagonal FWHT + Lloyd-Max + Hessian-GPTQ ile doğrudan 1.58-bit ternary uzayına taşır.",
       },
       {
         index: "02",
-        tag: "Özgün Yöntem",
-        title: "Nodus'a Özgü Downscale Mimarisi",
+        tag: "Aykırı Değer Direnci",
+        title: "FWHT Gausslaştırma ve Cholesky-Schur GPTQ",
         description:
-          "Ağırlık temsili, ölçekleme stratejisi ve operatör verimliliğini küçük uç cihazlar için bir araya getiren kendi downscale yöntemlerimizi geliştiriyoruz.",
+          "Blok-diyagonal Sylvester FWHT, 75×/55× aktivasyon ve 18× ağırlık aykırı değerlerini bastırır (κ: 197.40 → 2.97), +2.56 efektif INT8 bit kazandırır ve Hessian-GPTQ telafisini kararlı kılar.",
       },
       {
         index: "03",
-        tag: "TensorFlow Lite",
-        title: "TensorFlow Lite ve Mikrodenetleyici Uyumu",
+        tag: "Sıfır-Libc C99",
+        title: "Freestanding C99 ve Çarpma-İçermeyen Çıkarım",
         description:
-          "TensorFlow Lite uyumluluğu sayesinde geliştiriciler özel çipleri beklemeden doğrudan mevcut mikrodenetleyici ekosistemlerinde deneme yapabilecek.",
+          "Yalnızca <stdint.h> ve <stddef.h> kullanır; libc, C++17 çalışma zamanı ve malloc yoktur. Statik NodusArena SRAM içinde donanım çarpması olmadan int32_t (+ / -) akümülasyonu yürütür.",
       },
       {
         index: "04",
-        tag: "Apache 2.0",
-        title: "GitHub'da Açık Kaynak ve Geliştirilmeye Açık",
+        tag: "Bit-Doğru & Açık",
+        title: "%100 IEEE-754 Doğrulanmış Apache 2.0 Mimari",
         description:
-          "Apache 2.0 lisansıyla GitHub'da herkese açık olarak paylaşıldı; araştırmacılar ve gömülü sistem geliştiricileri kodu inceleyip kendi katkılarını ekleyebiliyor.",
+          "Derlenmiş C99 motoru Python simülatörüyle 0.0 maksimum farkla örtüşür ve -std=c99 -Wall -Wextra -Werror -pedantic -ffreestanding bayraklarıyla 0 uyarı ile derlenir.",
       },
     ],
-    openSourceEyebrow: "Açık Kaynak Deposu",
-    openSourceTitle: "Apache 2.0 lisansıyla GitHub'da yayında.",
+    openSourceEyebrow: "Açık Kaynak Deposu & Teknik Rapor",
+    openSourceTitle: "GitHub'da açık kaynak ve tam akademik dokümantasyon.",
     openSourceBody:
-      "Nodus Compiler deposu artık Apache 2.0 lisansıyla GitHub üzerinde herkese açık. Kaynak kodu inceleyin, klonlayın, issue açın veya pull request göndererek mikrodenetleyici odaklı 1-bit derleyici geliştirmesine doğrudan katılın.",
+      "Nodus Compiler kaynak kodu Apache 2.0 lisansıyla GitHub'da herkese açık; matematiksel teoremleri (Teorem 1–4), kaynak kod doğrulama denetimini ve 10 bağımsız tohumlu ablasyon sonuçlarını içeren 9 sayfalık akademik raporumuzla birlikte sunuluyor.",
     openSourcePoints: [
-      "github.com/gok24code/nodus_compiler adresinde herkese açık GitHub reposu",
-      "Araştırma, gömülü projeler ve ticari kullanım için Apache 2.0 lisansı",
-      "Topluluk katkısına, issue/PR desteğine ve yeni optimizasyon adımlarına açık mimari",
+      "github.com/gok24code/nodus_compiler adresinde herkese açık Apache 2.0 GitHub reposu",
+      "Teoremler, kaynak kod denetimi ve ablasyon grafiklerini içeren 9 sayfalık PDF rapor (nodus_documentary.pdf)",
+      "Tam autoregressive C99 Transformer çekirdeği ve gerçek dil modeli perplexity testleri için katkıya açık",
     ],
     openSourceStatusLabel: "GitHub Reposu · Apache 2.0",
-    openSourceStatusValue: "GitHub'da herkese açık",
+    openSourceStatusValue: "Kaynak kod ve Ar-Ge raporu yayında",
     openSourceNote:
-      "Repoyu inceleyip yıldızlayabilir veya 1-bit kuantizasyon ve derleyici geliştirme sürecinde katkı sağlamak için ekibimizle iletişime geçebilirsiniz.",
+      "GitHub reposunu inceleyin, 9 sayfalık akademik araştırma raporunu yeni sekmede açın veya 1.58-bit PTQ ve freestanding C99 çekirdekleri için ekibimizle iletişime geçin.",
     openSourceJoinCta: "Katkıcı Olarak Başvur",
     openSourceContactCta: "İletişime Geç",
     nextPhasesTitle: "Aşama 01'den sonraki adımlar",
@@ -708,13 +764,13 @@ export const tr: TranslationDictionary = {
     eyebrow: "Aşama 02 / Donanım Prototipleme",
     title: "Basaltium yolunda FPGA demoları.",
     subtitle:
-      "Nodus Labs'in derleyici ve düşük bit kuantizasyon yöntemlerinin programlanabilir FPGA kartları üzerindeki gerçek donanım doğrulamaları.",
+      "Nodus Labs'in 1.58-bit ternary derleyici ve çarpma-içermeyen veri yolu mimarisinin programlanabilir FPGA kartları üzerindeki gerçek donanım doğrulamaları.",
     cards: [
       {
         tag: "DEMO 01",
-        title: "FPGA Üzerinde 1-Bit Çıkarım",
+        title: "FPGA Üzerinde 1.58-Bit Ternary Çıkarım",
         metric: "RTL · Bitstream",
-        detail: "Özgün kuantize veri yollarının FPGA geliştirme kartlarında doğrulanması.",
+        detail: "Çarpma-içermeyen ternary veri yollarının FPGA geliştirme kartlarında doğrulanması.",
       },
       {
         tag: "DEMO 02",
@@ -758,7 +814,7 @@ export const tr: TranslationDictionary = {
       {
         id: "BSL-01 Early Access",
         label: "Aşama 01 & Araştırma",
-        desc: "Quantizer, compiler, 1-bit LLM ve TFLite iş birliği",
+        desc: "Quantizer, compiler, 1.58-bit PTQ ve freestanding C99",
       },
       {
         id: "Investment & Strategic",
@@ -798,9 +854,9 @@ export const tr: TranslationDictionary = {
   join: {
     breadcrumbCurrent: "Katıl & İş Birliği",
     eyebrow: "Nodus Labs / Kariyer & İş Birliği",
-    title: "1-bit derleyicilerden özel silikona birlikte inşa edin.",
+    title: "1.58-bit derleyicilerden özel silikona birlikte inşa edin.",
     description:
-      "Şu anda Aşama 01 kapsamında mikrodenetleyiciler için açık kaynak Model Quantizer & Nodus Compiler aracımızı geliştiriyoruz; sırada FPGA demoları ve Basaltium var. Zor problemleri ilk ilkelerden çözmeyi seviyorsanız sizinle tanışmak isteriz.",
+      "Şu anda Aşama 01 kapsamında mikrodenetleyiciler için açık kaynak 1.58-bit ternary Model Quantizer & Nodus Compiler aracımızı geliştiriyoruz; sırada FPGA demoları ve Basaltium var. Zor problemleri ilk ilkelerden çözmeyi seviyorsanız sizinle tanışmak isteriz.",
     primaryCta: "Başvur veya iş birliği yap",
     secondaryCta: "Aşama 01'i incele",
     principles: [
@@ -812,7 +868,7 @@ export const tr: TranslationDictionary = {
       {
         title: "Uçtan uca derinlik",
         detail:
-          "1-bit LLM teorisi, TensorFlow Lite dönüşümü, gömülü MCU çalışma zamanları ve gelecekteki FPGA/silikon aşamalarında birlikte çalışın.",
+          "1.58-bit ternary PTQ teorisi, FWHT/Hessian-GPTQ derleme katmanları, freestanding C99 MCU çalışma zamanları ve gelecekteki FPGA/silikon aşamalarında birlikte çalışın.",
       },
       {
         title: "Üreticilere açık",
@@ -844,7 +900,7 @@ export const tr: TranslationDictionary = {
     profile: "GitHub, LinkedIn veya portföy",
     noteLabel: "Neler ürettiniz veya nasıl katkı sağlamak istersiniz?",
     notePlaceholder:
-      "Somut bir çalışmanızı paylaşın (kuantizasyon araştırması, compiler, TFLite/MCU, FPGA/RTL veya ML makalesi)...",
+      "Somut bir çalışmanızı paylaşın (kuantizasyon araştırması, compiler, freestanding C99/MCU, FPGA/RTL veya ML makalesi)...",
     footerNote: "Doğrudan Nodus Labs kurucuları tarafından okunur. Otomatik eleme yoktur.",
     sendBtn: "Başvuruyu gönder",
     sendingBtn: "Gönderiliyor...",
@@ -888,7 +944,7 @@ export const tr: TranslationDictionary = {
   },
   footer: {
     tagline:
-      "Üç aşamalı uç yapay zeka mühendisliği: açık kaynak 1-bit LLM derleyici, FPGA donanım demoları ve gelecekteki Basaltium silikonu.",
+      "Üç aşamalı uç yapay zeka mühendisliği: açık kaynak 1.58-bit ternary derleyici, FPGA donanım demoları ve gelecekteki Basaltium silikonu.",
     rights: "Nodus Labs. Tüm hakları saklıdır.",
     roadmapBadge: "Aşama 01 Aktif · Aşama 02 & 03 Yakında",
   },

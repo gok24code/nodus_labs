@@ -25,18 +25,21 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Nodus Labs | 1-Bit LLM Compiler, FPGA Demos & Edge AI Silicon",
+    default: "Nodus Labs | 1.58-Bit Ternary Compiler, FPGA Demos & Edge AI Silicon",
     template: "%s | Nodus Labs",
   },
   description:
-    "Nodus Labs builds edge AI in three phases: Phase 01 open-source Model Quantizer & Nodus Compiler for 1-bit TensorFlow Lite LLMs on microcontrollers, followed by Phase 02 FPGA demos and Phase 03 Basaltium silicon.",
+    "Nodus Labs builds edge AI in three phases: Phase 01 open-source Model Quantizer & Nodus Compiler for 1.58-bit ternary PTQ (FWHT + Hessian-GPTQ) and freestanding C99 on microcontrollers, followed by Phase 02 FPGA demos and Phase 03 Basaltium silicon.",
   keywords: [
     "Nodus Labs",
     "Model Quantizer",
     "Nodus Compiler",
-    "1-Bit LLM",
-    "TensorFlow Lite",
-    "Microcontroller LLM",
+    "1.58-Bit Ternary",
+    "Post-Training Quantization",
+    "FWHT",
+    "Hessian GPTQ",
+    "Freestanding C99",
+    "Microcontroller AI",
     "FPGA Demos",
     "Basaltium",
     "Edge AI",
@@ -54,15 +57,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "Nodus Labs",
-    title: "Nodus Labs | 1-Bit LLM Compiler, FPGA Demos & Basaltium Roadmap",
+    title: "Nodus Labs | 1.58-Bit Ternary Compiler, FPGA Demos & Basaltium Roadmap",
     description:
-      "Three-phase Edge AI engineering: Phase 01 open-source Model Quantizer & Nodus Compiler for 1-bit TensorFlow Lite LLMs on microcontrollers, Phase 02 FPGA demos, and Phase 03 Basaltium silicon.",
+      "Three-phase Edge AI engineering: Phase 01 open-source 1.58-bit ternary PTQ compiler (FWHT + Hessian-GPTQ) and zero-libc freestanding C99 runtime for microcontrollers, Phase 02 FPGA demos, and Phase 03 Basaltium silicon.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nodus Labs | 1-Bit LLM Compiler, FPGA Demos & Basaltium Roadmap",
+    title: "Nodus Labs | 1.58-Bit Ternary Compiler, FPGA Demos & Basaltium Roadmap",
     description:
-      "Phase 01 active: open-source 1-bit LLM downscaling & TensorFlow Lite compilation for microcontrollers. Phase 02 FPGA & Phase 03 Basaltium coming soon.",
+      "Phase 01 active: open-source 1.58-bit ternary PTQ compiler (FWHT + Hessian-GPTQ) emitting zero-libc freestanding C99 for microcontrollers. Phase 02 FPGA & Phase 03 Basaltium coming soon.",
   },
   robots: {
     index: true,

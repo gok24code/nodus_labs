@@ -17,20 +17,26 @@ export function SiliconNodeIcon({ size = 28, className = "" }: BrandMarkProps) {
       className={className}
     >
       <path
-        d="M14 50V14L25 25"
+        d="M14 50V14L24 24"
         stroke="currentColor"
         strokeWidth="5.5"
         strokeLinecap="butt"
         strokeLinejoin="miter"
       />
       <path
-        d="M50 14V50L39 39"
+        d="M50 14V50L40 40"
         stroke="currentColor"
         strokeWidth="5.5"
         strokeLinecap="butt"
         strokeLinejoin="miter"
       />
-      <circle cx="32" cy="32" r="5" fill="currentColor" />
+      {/* Pointer dereference asterisk (*) — linked-list node & C pointer nod */}
+      <path
+        d="M32 24.8V39.2M25.76 28.4L38.24 35.6M25.76 35.6L38.24 28.4"
+        stroke="currentColor"
+        strokeWidth="3.1"
+        strokeLinecap="butt"
+      />
     </svg>
   );
 }

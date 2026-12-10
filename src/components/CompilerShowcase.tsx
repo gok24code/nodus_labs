@@ -11,14 +11,43 @@ import { Footer } from "./Footer";
 import { AcademicSupportNotice } from "./AcademicSupportNotice";
 import { useLanguage } from "./LanguageProvider";
 import {
+  getCompilerPaperUrl,
   NODUS_COMPILER_LICENSE,
   NODUS_COMPILER_REPO_SLUG,
   NODUS_COMPILER_REPO_URL,
 } from "@/lib/site";
 
+function DocumentIcon({ size = 16, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <polyline points="14 2 14 8 20 8" />
+      <line x1="8" y1="13" x2="16" y2="13" />
+      <line x1="8" y1="17" x2="13" y2="17" />
+    </svg>
+  );
+}
+
+const TERNARY_LATTICE: readonly (-1 | 0 | 1)[] = [
+  1, 0, -1, 0, 1, 1, 0, -1, 0, 0, 1, -1,
+  0, -1, 1, 0, 0, -1, 1, 0, -1, 0, 1, 0,
+];
+
 export function CompilerShowcase() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const c = t.compiler;
+  const paperUrl = getCompilerPaperUrl(locale);
 
   return (
     <div id="top" className="relative min-h-screen bg-obsidian text-silkscreen">
@@ -81,6 +110,16 @@ export function CompilerShowcase() {
                       <span>{c.githubCta}</span>
                       <span aria-hidden="true">↗</span>
                     </a>
+                    <a
+                      href={paperUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-copper/45 bg-copper/10 px-5 py-3 text-sm font-medium text-silkscreen transition-colors hover:border-copper hover:bg-copper/15 hover:text-copper sm:w-auto"
+                    >
+                      <DocumentIcon size={16} className="text-copper" />
+                      <span>{c.paperCta}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
                     <Link
                       href="/join"
                       className="inline-flex w-full items-center justify-center rounded-full border border-hairline bg-carbon px-5 py-3 text-sm font-medium text-silkscreen transition-colors hover:border-copper/50 hover:text-copper sm:w-auto"
@@ -97,15 +136,15 @@ export function CompilerShowcase() {
                   </div>
                 </div>
 
-                {/* Right: Precision Visual Card depicting 1-Bit Downscaling -> TFLite -> MCU */}
+                {/* Right: Precision Visual Card depicting 1.58-Bit Ternary PTQ -> .nodus -> Freestanding C99 */}
                 <div className="lg:col-span-5">
                   <div className="rounded-3xl border border-hairline bg-[#0E1014] p-5 text-[#F5F5F7] shadow-xl sm:p-6">
                     <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
                       <span className="font-mono text-[11px] tracking-[0.08em] text-[#98989D] uppercase">
-                        NODUS QUANTIZER · CONCEPT
+                        NODUS COMPILER · PTQ ENGINE
                       </span>
                       <span className="rounded-full bg-[#32D74B]/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#32D74B]">
-                        1-BIT TARGET
+                        1.58-BIT TERNARY
                       </span>
                     </div>
 
@@ -113,58 +152,57 @@ export function CompilerShowcase() {
                     <div className="mt-5 space-y-3">
                       <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5">
                         <div className="flex items-center justify-between font-mono text-[11px]">
-                          <span className="text-[#98989D]">FP16 / BF16 LLM</span>
-                          <span className="text-[#98989D]">16-bit weights</span>
+                          <span className="text-[#98989D]">FP32 / FP16 / BF16</span>
+                          <span className="text-[#98989D]">.safetensors · .onnx</span>
                         </div>
                         <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
                           <div className="h-full w-full rounded-full bg-white/30" />
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-center font-mono text-[10px] tracking-[0.12em] text-[#2997FF] uppercase">
-                        ↓ NODUS CUSTOM DOWNSCALING ↓
+                      <div className="flex items-center justify-center font-mono text-[10px] tracking-[0.1em] text-[#2997FF] uppercase">
+                        ↓ BLOCK FWHT + LLOYD-MAX + HESSIAN-GPTQ ↓
                       </div>
 
                       <div className="rounded-2xl border border-[#2997FF]/35 bg-[#2997FF]/[0.08] p-3.5">
                         <div className="flex items-center justify-between font-mono text-[11px]">
                           <span className="font-semibold text-white">
-                            1-Bit Quality-Preserved Core
+                            {"1.58-Bit Ternary {-1, 0, +1}"}
                           </span>
-                          <span className="text-[#2997FF]">TFLite Compatible</span>
+                          <span className="text-[#2997FF]">~16× FP32 · .nodus</span>
                         </div>
                         <div className="mt-2 flex items-center gap-2">
                           <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
-                            <div className="h-full w-[12%] rounded-full bg-[#2997FF]" />
+                            <div className="h-full w-[8%] rounded-full bg-[#2997FF]" />
                           </div>
                           <span className="font-mono text-[10px] text-[#32D74B]">
-                            MCU Footprint
+                            0 MatMul Mults
                           </span>
                         </div>
                       </div>
                     </div>
 
-                    {/* Bit lattice illustration */}
+                    {/* Ternary weight lattice illustration */}
                     <div className="mt-4 rounded-2xl border border-white/10 bg-[#08090C] p-3.5">
                       <div className="grid grid-cols-12 gap-1">
-                        {Array.from({ length: 24 }, (_, idx) => {
-                          const one = (idx * 7 + 3) % 3 !== 0;
-                          return (
-                            <div
-                              key={`bit-${idx}`}
-                              className={`flex h-6 items-center justify-center rounded font-mono text-[10px] font-semibold ${
-                                one
-                                  ? "border border-[#2997FF]/45 bg-[#2997FF]/18 text-[#7CC0FF]"
+                        {TERNARY_LATTICE.map((trit, idx) => (
+                          <div
+                            key={`trit-${idx}`}
+                            className={`flex h-6 items-center justify-center rounded font-mono text-[10px] font-semibold ${
+                              trit === 1
+                                ? "border border-[#2997FF]/45 bg-[#2997FF]/18 text-[#7CC0FF]"
+                                : trit === -1
+                                  ? "border border-[#C9B49A]/40 bg-[#C9B49A]/15 text-[#E5D3BC]"
                                   : "border border-white/10 bg-white/[0.03] text-[#6E6E73]"
-                              }`}
-                            >
-                              {one ? "1" : "0"}
-                            </div>
-                          );
-                        })}
+                            }`}
+                          >
+                            {trit === 1 ? "+1" : trit === -1 ? "-1" : "0"}
+                          </div>
+                        ))}
                       </div>
                       <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] text-[#86868B]">
-                        <span>TFLITE MICRO COMPATIBLE</span>
-                        <span className="text-[#32D74B]">APACHE 2.0 · OPEN-SOURCE</span>
+                        <span>FREESTANDING C99 · ZERO LIBC</span>
+                        <span className="text-[#32D74B]">0.0 IEEE-754 DIFF</span>
                       </div>
                     </div>
                   </div>
@@ -254,6 +292,52 @@ export function CompilerShowcase() {
                       </div>
                     </div>
                   ))}
+                </div>
+
+                {/* Verified Research Benchmarks Strip + Direct PDF Report CTA */}
+                <div className="mt-10 rounded-3xl border border-white/10 bg-[#12141A] p-6 sm:p-8">
+                  <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 md:flex-row md:items-end">
+                    <div className="max-w-2xl">
+                      <p className="font-mono text-xs tracking-[0.08em] text-[#2997FF] uppercase">
+                        {c.benchmarksEyebrow}
+                      </p>
+                      <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-white sm:text-2xl">
+                        {c.benchmarksTitle}
+                      </h3>
+                      <p className="mt-2 text-xs leading-relaxed text-[#98989D] sm:text-sm">
+                        {c.benchmarksSubtitle}
+                      </p>
+                    </div>
+                    <a
+                      href={paperUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-[#2997FF]/45 bg-[#2997FF]/15 px-5 py-2.5 text-xs font-medium text-white transition-colors hover:border-[#2997FF] hover:bg-[#2997FF]/25 sm:text-sm"
+                    >
+                      <DocumentIcon size={15} className="text-[#7CC0FF]" />
+                      <span>{c.paperCta}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+
+                  <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {c.benchmarks.map((item) => (
+                      <div
+                        key={item.label}
+                        className="rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+                      >
+                        <div className="font-display text-2xl font-semibold tracking-[-0.03em] text-white sm:text-[26px]">
+                          {item.metric}
+                        </div>
+                        <div className="mt-1.5 font-mono text-[11px] font-medium text-[#7CC0FF] uppercase">
+                          {item.label}
+                        </div>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#98989D]">
+                          {item.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </section>
@@ -367,6 +451,29 @@ export function CompilerShowcase() {
                         </span>
                       </a>
 
+                      <a
+                        href={paperUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2.5 flex items-center justify-between gap-3 rounded-2xl border border-copper/35 bg-copper/[0.06] px-4 py-3 text-xs transition-colors hover:border-copper/70 hover:bg-copper/10"
+                      >
+                        <span className="flex min-w-0 items-center gap-2.5">
+                          <DocumentIcon
+                            size={18}
+                            className="shrink-0 text-copper"
+                          />
+                          <span className="truncate font-mono font-medium text-silkscreen">
+                            {c.paperShortLabel}
+                          </span>
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="shrink-0 font-mono text-copper"
+                        >
+                          PDF ↗
+                        </span>
+                      </a>
+
                       <p className="mt-3 text-xs leading-relaxed text-ash sm:text-sm">
                         {c.openSourceNote}
                       </p>
@@ -380,6 +487,16 @@ export function CompilerShowcase() {
                         >
                           <GitHubIcon size={15} />
                           <span>{c.githubCta}</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                        <a
+                          href={paperUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-copper/45 bg-copper/10 px-5 py-2.5 text-xs font-medium text-silkscreen transition-colors hover:border-copper hover:text-copper"
+                        >
+                          <DocumentIcon size={15} className="text-copper" />
+                          <span>{c.paperCta}</span>
                           <span aria-hidden="true">↗</span>
                         </a>
                         <div className="flex flex-col gap-2.5 sm:flex-row">

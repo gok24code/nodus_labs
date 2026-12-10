@@ -34,7 +34,7 @@ export function FpgaDemosClient() {
                 <div>
                   <span className="block text-ash">DATAPATH</span>
                   <span className="mt-1 block text-base font-semibold text-litho">
-                    1-Bit MAC
+                    1.58-Bit Ternary
                   </span>
                 </div>
                 <div>

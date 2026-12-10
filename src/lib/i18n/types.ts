@@ -103,6 +103,8 @@ export interface TranslationDictionary {
     title: string;
     subtitle: string;
     githubCta: string;
+    paperCta: string;
+    paperShortLabel: string;
     primaryCta: string;
     secondaryCta: string;
     specsStrip: {
@@ -116,6 +118,14 @@ export interface TranslationDictionary {
     pipelineStages: {
       step: string;
       title: string;
+      detail: string;
+    }[];
+    benchmarksEyebrow: string;
+    benchmarksTitle: string;
+    benchmarksSubtitle: string;
+    benchmarks: {
+      metric: string;
+      label: string;
       detail: string;
     }[];
     pillarsEyebrow: string;

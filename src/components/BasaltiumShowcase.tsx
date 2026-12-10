@@ -449,20 +449,25 @@ export function BasaltiumShowcase() {
                     aria-hidden="true"
                   >
                     <path
-                      d="M14 50V14L25 25"
+                      d="M14 50V14L24 24"
                       stroke="#F5F5F7"
                       strokeWidth="4.6"
                       strokeLinecap="butt"
                       strokeLinejoin="miter"
                     />
                     <path
-                      d="M50 14V50L39 39"
+                      d="M50 14V50L40 40"
                       stroke="#F5F5F7"
                       strokeWidth="4.6"
                       strokeLinecap="butt"
                       strokeLinejoin="miter"
                     />
-                    <circle cx="32" cy="32" r="4.5" fill="#C9B49A" />
+                    <path
+                      d="M32 24.8V39.2M25.76 28.4L38.24 35.6M25.76 35.6L38.24 28.4"
+                      stroke="#C9B49A"
+                      strokeWidth="3.0"
+                      strokeLinecap="butt"
+                    />
                   </svg>
 
                   <span className="mt-3.5 font-display text-[15px] font-semibold tracking-[0.22em] text-[#F5F5F7]">
