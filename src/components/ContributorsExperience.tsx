@@ -7,7 +7,7 @@ import {
   buildCountryDensityMap,
   type ContributorEntry,
 } from "@/lib/contributors";
-import { CircularWorldMap } from "./CircularWorldMap";
+import { CircularWorldMap, type MapViewMode } from "./CircularWorldMap";
 import { ContributorLogo } from "./ContributorLogo";
 import { useLanguage } from "./LanguageProvider";
 
@@ -26,6 +26,7 @@ export function ContributorsExperience({
   const [groupFilter, setGroupFilter] = useState<FilterGroup>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCityKey, setSelectedCityKey] = useState<string | null>(null);
+  const [mapViewMode, setMapViewMode] = useState<MapViewMode>("global");
 
   const mapSectionRef = useRef<HTMLDivElement | null>(null);
 
@@ -98,6 +99,7 @@ export function ContributorsExperience({
   const handleFocusCityFromCard = (entry: ContributorEntry) => {
     const key = `${entry.city}__${entry.countryIsoNumeric}`;
     setSelectedCityKey(key);
+    setMapViewMode("detailed");
     mapSectionRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "nearest",
@@ -220,6 +222,12 @@ export function ContributorsExperience({
             selectedCityKey={effectiveSelectedCityKey}
             onSelectCity={setSelectedCityKey}
             accentMode={groupFilter}
+            viewMode={mapViewMode}
+            onViewModeChange={setMapViewMode}
+            viewLabels={{
+              global: c.globalView,
+              detailed: c.detailedView,
+            }}
           />
         </div>
 
@@ -237,13 +245,24 @@ export function ContributorsExperience({
               </h2>
             </div>
             {activeCluster && (
-              <button
-                type="button"
-                onClick={() => setSelectedCityKey(null)}
-                className="rounded-full border border-hairline bg-subtle px-3 py-1 font-mono text-[11px] text-ash transition-colors hover:text-silkscreen"
-              >
-                {c.allCities}
-              </button>
+              <div className="flex items-center gap-1.5">
+                {mapViewMode === "global" && (
+                  <button
+                    type="button"
+                    onClick={() => setMapViewMode("detailed")}
+                    className="rounded-full border border-copper/40 bg-copper/10 px-3 py-1 font-mono text-[11px] text-copper transition-colors hover:bg-copper/15"
+                  >
+                    {c.zoomToCity}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setSelectedCityKey(null)}
+                  className="rounded-full border border-hairline bg-subtle px-3 py-1 font-mono text-[11px] text-ash transition-colors hover:text-silkscreen"
+                >
+                  {c.allCities}
+                </button>
+              </div>
             )}
           </div>
 

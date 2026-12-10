@@ -431,7 +431,10 @@ export const en: TranslationDictionary = {
     noMatchSub: "Try clearing your search term or switching back to All Network.",
     locate: "Locate →",
     mapHint:
-      "Select any city hub or click a node on the globe to inspect its location and filter the directory below.",
+      "Switch between Global View and Detailed View to zoom into countries and inspect individual city hubs.",
+    globalView: "Global View",
+    detailedView: "Detailed View",
+    zoomToCity: "Zoom in",
   },
   footer: {
     tagline:
@@ -878,7 +881,10 @@ export const tr: TranslationDictionary = {
     noMatchSub: "Arama kelimesini temizleyin veya Tüm Ağ sekmesine dönün.",
     locate: "Konumu Gör →",
     mapHint:
-      "Aşağıdaki listeyi filtrelemek ve konumunu incelemek için bir şehir merkezi seçin veya haritadaki düğümlere tıklayın.",
+      "Ülkelerdeki şehirlere yakınlaşmak ve merkezleri detaylı incelemek için Global Görünüm ile Detaylı Görünüm arasında geçiş yapın.",
+    globalView: "Global Görünüm",
+    detailedView: "Detaylı Görünüm",
+    zoomToCity: "Yakınlaş",
   },
   footer: {
     tagline:

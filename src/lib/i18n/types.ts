@@ -257,6 +257,9 @@ export interface TranslationDictionary {
     noMatchSub: string;
     locate: string;
     mapHint: string;
+    globalView: string;
+    detailedView: string;
+    zoomToCity: string;
   };
   footer: {
     tagline: string;
