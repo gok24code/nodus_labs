@@ -303,6 +303,12 @@ export const de: TranslationDictionary = {
     rights: "Nodus Labs. Alle Rechte vorbehalten.",
     roadmapBadge: "Phase 01 Aktiv · Phase 02 & 03 Coming Soon",
   },
+  academicSupport: {
+    badge: "Akademische Unterstützung",
+    shortInstitution: "ISUBÜ · Fachbereich Computertechnik",
+    statement:
+      "Dieses Projekt wird akademisch vom Fachbereich Computertechnik der Fakultät für Technologie der Isparta University of Applied Sciences unterstützt.",
+  },
 };
 
 export const es: TranslationDictionary = {
@@ -608,6 +614,12 @@ export const es: TranslationDictionary = {
     rights: "Nodus Labs. Todos los derechos reservados.",
     roadmapBadge: "Fase 01 Activa · Fases 02 & 03 Coming Soon",
   },
+  academicSupport: {
+    badge: "Apoyo Académico",
+    shortInstitution: "ISUBÜ · Depto. de Ingeniería Informática",
+    statement:
+      "Este proyecto cuenta con el apoyo académico del Departamento de Ingeniería Informática de la Facultad de Tecnología de la Universidad de Ciencias Aplicadas de Isparta.",
+  },
 };
 
 export const fr: TranslationDictionary = {
@@ -912,5 +924,11 @@ export const fr: TranslationDictionary = {
     tagline: "Ingénierie Edge AI en trois phases : compilateur LLM 1 bit open-source, démos FPGA et futur silicium Basaltium.",
     rights: "Nodus Labs. Tous droits réservés.",
     roadmapBadge: "Phase 01 Active · Phases 02 & 03 Coming Soon",
+  },
+  academicSupport: {
+    badge: "Soutien Académique",
+    shortInstitution: "ISUBÜ · Dép. Génie Informatique",
+    statement:
+      "Ce projet bénéficie du soutien académique du Département de Génie Informatique de la Faculté de Technologie de l'Université des Sciences Appliquées d'Isparta.",
   },
 };

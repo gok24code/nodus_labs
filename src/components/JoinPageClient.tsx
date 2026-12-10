@@ -6,6 +6,7 @@ import { Navbar } from "./Navbar";
 import { SpatialBackground } from "./SpatialBackground";
 import { JoinApplicationSection } from "./JoinApplicationSection";
 import { Footer } from "./Footer";
+import { AcademicSupportNotice } from "./AcademicSupportNotice";
 import { useLanguage } from "./LanguageProvider";
 
 export function JoinPageClient() {
@@ -63,7 +64,9 @@ export function JoinPageClient() {
                 </div>
               </div>
 
-              <div className="mt-12 grid grid-cols-1 divide-y divide-hairline border-y border-hairline sm:mt-16 md:grid-cols-3 md:divide-x md:divide-y-0">
+              <AcademicSupportNotice variant="inline" className="mt-10 sm:mt-12" />
+
+              <div className="mt-8 grid grid-cols-1 divide-y divide-hairline border-y border-hairline sm:mt-10 md:grid-cols-3 md:divide-x md:divide-y-0">
                 {j.principles.map((item, idx) => (
                   <div
                     key={item.title}

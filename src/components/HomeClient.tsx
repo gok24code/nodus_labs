@@ -8,6 +8,7 @@ import { SpatialBackground } from "./SpatialBackground";
 import { ScrollReveal } from "./ScrollReveal";
 import { PartnerSection } from "./PartnerSection";
 import { Footer } from "./Footer";
+import { AcademicSupportNotice } from "./AcademicSupportNotice";
 import { useLanguage } from "./LanguageProvider";
 import { NODUS_COMPILER_REPO_URL } from "@/lib/site";
 
@@ -159,8 +160,13 @@ export function HomeClient() {
                 </div>
               </div>
 
+              {/* Academic Support Notice */}
+              <ScrollReveal className="mt-10 sm:mt-14">
+                <AcademicSupportNotice variant="inline" />
+              </ScrollReveal>
+
               {/* Hairline Editorial Metric Strip */}
-              <ScrollReveal className="mt-14 border-y border-hairline sm:mt-20">
+              <ScrollReveal className="mt-8 border-y border-hairline sm:mt-10">
                 <div className="grid grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-hairline">
                   {h.metrics.map((item, idx) => (
                     <div

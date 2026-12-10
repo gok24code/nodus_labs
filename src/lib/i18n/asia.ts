@@ -341,6 +341,11 @@ export const zh: TranslationDictionary = {
     rights: "Nodus Labs. 保留所有权利。",
     roadmapBadge: "阶段 01 活跃 · 阶段 02 & 03 即将推出",
   },
+  academicSupport: {
+    badge: "学术支持",
+    shortInstitution: "ISUBÜ · 计算机工程系",
+    statement: "本项目由伊斯帕尔塔应用科学大学技术学院计算机工程系提供学术支持。",
+  },
 };
 
 export const ja: TranslationDictionary = {
@@ -644,6 +649,11 @@ export const ja: TranslationDictionary = {
     rights: "Nodus Labs. All rights reserved.",
     roadmapBadge: "フェーズ 01 進行中 · フェーズ 02 & 03 Coming Soon",
   },
+  academicSupport: {
+    badge: "学術支援",
+    shortInstitution: "ISUBÜ · コンピュータ工学科",
+    statement: "本プロジェクトは、イスパルタ応用科学大学 工学部 コンピュータ工学科より学術的支援を受けています。",
+  },
 };
 
 export const ko: TranslationDictionary = {
@@ -946,5 +956,10 @@ export const ko: TranslationDictionary = {
     tagline: "3단계 엣지 AI 엔지니어링: 오픈소스 1-bit LLM 컴파일러, FPGA 데모, 그리고 향후 Basaltium 실리콘.",
     rights: "Nodus Labs. All rights reserved.",
     roadmapBadge: "Phase 01 진행 중 · Phase 02 & 03 Coming Soon",
+  },
+  academicSupport: {
+    badge: "학술 지원",
+    shortInstitution: "ISUBÜ · 컴퓨터공학과",
+    statement: "본 프로젝트는 이스파르타 응용과학대학교 기술학부 컴퓨터공학과의 학술적 지원을 받고 있습니다.",
   },
 };

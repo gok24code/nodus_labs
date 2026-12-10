@@ -7,6 +7,7 @@ import { BrandLogo, GitHubIcon } from "./BrandMark";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useLanguage } from "./LanguageProvider";
+import { AcademicSupportNotice } from "./AcademicSupportNotice";
 import { NODUS_COMPILER_REPO_URL } from "@/lib/site";
 
 interface NavItem {
@@ -71,6 +72,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-hairline/80 bg-obsidian/86 backdrop-blur-2xl">
+      <AcademicSupportNotice variant="topbar" />
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:gap-5 sm:px-8 lg:gap-6 lg:px-10">
         {/* Left: Brand Wordmark */}
         <Link
@@ -185,7 +187,7 @@ export function Navbar() {
       {/* Mobile & Tablet Navigation Drawer */}
       <div
         id="mobile-nav-panel"
-        className={`max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-hairline bg-carbon/96 backdrop-blur-xl lg:hidden ${
+        className={`max-h-[calc(100dvh-96px)] overflow-y-auto border-t border-hairline bg-carbon/96 backdrop-blur-xl lg:hidden ${
           mobileOpen ? "block" : "hidden"
         }`}
       >

@@ -97,6 +97,12 @@ const STRUCTURED_DATA = {
       name: "Nodus Labs",
       url: siteUrl,
       sameAs: [NODUS_COMPILER_REPO_URL],
+      sponsor: {
+        "@type": "CollegeOrUniversity",
+        name: "Isparta Uygulamalı Bilimler Üniversitesi Teknoloji Fakültesi Bilgisayar Mühendisliği Bölümü",
+        alternateName:
+          "Department of Computer Engineering, Faculty of Technology, Isparta University of Applied Sciences",
+      },
       description:
         "Hardware company designing hardwired Edge AI silicon (Basaltium BSL-01) and vertically integrated PCB, SoM, firmware, and embedded systems.",
       knowsAbout: [

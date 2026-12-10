@@ -8,6 +8,7 @@ import { SpatialBackground } from "./SpatialBackground";
 import { ScrollReveal } from "./ScrollReveal";
 import { PartnerSection } from "./PartnerSection";
 import { Footer } from "./Footer";
+import { AcademicSupportNotice } from "./AcademicSupportNotice";
 import { useLanguage } from "./LanguageProvider";
 import {
   NODUS_COMPILER_LICENSE,
@@ -170,8 +171,11 @@ export function CompilerShowcase() {
                 </div>
               </div>
 
+              {/* Academic Support Notice */}
+              <AcademicSupportNotice variant="inline" className="mt-10 sm:mt-12" />
+
               {/* Clean Hairline Spec Strip */}
-              <div className="mt-12 grid grid-cols-2 border-y border-hairline sm:mt-16 lg:grid-cols-4 lg:divide-x lg:divide-hairline">
+              <div className="mt-8 grid grid-cols-2 border-y border-hairline sm:mt-10 lg:grid-cols-4 lg:divide-x lg:divide-hairline">
                 {c.specsStrip.map((item, idx) => (
                   <div
                     key={item.label}

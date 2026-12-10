@@ -162,6 +162,12 @@ export function PartnerSection({
                     </dd>
                   </div>
                 ))}
+                <div className="flex items-center justify-between gap-3 py-3.5">
+                  <dt className="text-ash">{t.academicSupport.badge}</dt>
+                  <dd className="text-right font-mono text-xs font-medium text-copper">
+                    {t.academicSupport.shortInstitution}
+                  </dd>
+                </div>
               </dl>
             </div>
 

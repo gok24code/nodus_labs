@@ -6,6 +6,7 @@ import type { ContributorEntry } from "@/lib/contributors";
 import { Navbar } from "./Navbar";
 import { SpatialBackground } from "./SpatialBackground";
 import { Footer } from "./Footer";
+import { AcademicSupportNotice } from "./AcademicSupportNotice";
 import { ContributorsExperience } from "./ContributorsExperience";
 import { useLanguage } from "./LanguageProvider";
 
@@ -53,6 +54,8 @@ export function ContributorsPageClient({
                   {c.description}
                 </p>
               </div>
+
+              <AcademicSupportNotice variant="card" className="mt-7 sm:mt-8" />
             </div>
           </section>
 

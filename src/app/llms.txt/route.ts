@@ -8,6 +8,9 @@ export async function GET() {
 
 > Nodus Labs is building Edge AI in three phases—starting with an Apache 2.0 open-source Model Quantizer & Nodus Compiler targeting 1-bit quality-preserving LLM compression for TensorFlow Lite on microcontrollers, followed by FPGA hardware demos and future Basaltium silicon.
 
+## Academic Support
+- This project is academically supported by the Department of Computer Engineering, Faculty of Technology, Isparta University of Applied Sciences (Isparta Uygulamalı Bilimler Üniversitesi Teknoloji Fakültesi Bilgisayar Mühendisliği Bölümü).
+
 ## Three-Phase Roadmap
 1. **Phase 01 — Model Quantizer & Nodus Compiler (Active · Apache 2.0 Open-Source)** ([${siteUrl}/compiler](${siteUrl}/compiler)):
    - Public GitHub repository (Apache 2.0): [${NODUS_COMPILER_REPO_URL}](${NODUS_COMPILER_REPO_URL}).

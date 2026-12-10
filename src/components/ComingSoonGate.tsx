@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import { Navbar } from "./Navbar";
 import { SpatialBackground } from "./SpatialBackground";
+import { AcademicSupportNotice } from "./AcademicSupportNotice";
 import { useLanguage } from "./LanguageProvider";
 
 interface ComingSoonGateProps {
@@ -100,6 +101,8 @@ export function ComingSoonGate({ phase, children }: ComingSoonGateProps) {
                 {t.comingSoon.backOverview}
               </Link>
             </div>
+
+            <AcademicSupportNotice variant="compact" className="mt-6" />
           </div>
         </div>
       </div>

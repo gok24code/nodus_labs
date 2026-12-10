@@ -263,4 +263,9 @@ export interface TranslationDictionary {
     rights: string;
     roadmapBadge: string;
   };
+  academicSupport: {
+    badge: string;
+    shortInstitution: string;
+    statement: string;
+  };
 }

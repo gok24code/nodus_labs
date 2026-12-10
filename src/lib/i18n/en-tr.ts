@@ -439,6 +439,12 @@ export const en: TranslationDictionary = {
     rights: "Nodus Labs. All rights reserved.",
     roadmapBadge: "Phase 01 Active · Phase 02 & 03 Coming Soon",
   },
+  academicSupport: {
+    badge: "Academic Support",
+    shortInstitution: "ISUBÜ · Dept. of Computer Engineering",
+    statement:
+      "This project is academically supported by the Department of Computer Engineering, Faculty of Technology, Isparta University of Applied Sciences.",
+  },
 };
 
 export const tr: TranslationDictionary = {
@@ -879,5 +885,11 @@ export const tr: TranslationDictionary = {
       "Üç aşamalı uç yapay zeka mühendisliği: açık kaynak 1-bit LLM derleyici, FPGA donanım demoları ve gelecekteki Basaltium silikonu.",
     rights: "Nodus Labs. Tüm hakları saklıdır.",
     roadmapBadge: "Aşama 01 Aktif · Aşama 02 & 03 Yakında",
+  },
+  academicSupport: {
+    badge: "Akademik Destek",
+    shortInstitution: "ISUBÜ · Teknoloji Fak. Bilgisayar Müh.",
+    statement:
+      "Bu Proje, Isparta Uygulamalı Bilimler Üniversitesi Teknoloji Fakültesi Bilgisayar Mühendisliği Bölümü Tarafından akademik olarak desteklenmektedir.",
   },
 };

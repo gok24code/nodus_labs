@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { BrandLogo, GitHubIcon } from "./BrandMark";
 import { useLanguage } from "./LanguageProvider";
+import { AcademicSupportNotice } from "./AcademicSupportNotice";
 import { NODUS_COMPILER_REPO_URL } from "@/lib/site";
 
 export function Footer() {
@@ -79,6 +80,8 @@ export function Footer() {
             </Link>
           </nav>
         </div>
+
+        <AcademicSupportNotice variant="card" className="mt-6" />
 
         <div className="mt-6 flex flex-col justify-between gap-3 text-xs text-ash sm:flex-row sm:items-center">
           <span className="font-mono text-silkscreen">
